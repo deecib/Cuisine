@@ -71,7 +71,10 @@
       cursor: pointer;
     }
     .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
-    .search-row input[type="search"] { flex: 1; min-width: 190px; }
+    .search-row input[type="search"] { flex: 1 1 240px; min-width: 0; width: 100%; }
+    @media (max-width: 600px) {
+      .search-row input[type="search"] { flex: 1 1 100%; }
+    }
     details.filters-drawer {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -463,7 +466,7 @@
 
     let recipes = [];
     let activeTabs = new Set(["all"]);
-    let pillMode = "any";
+    let pillMode = "all";
     let searchQuery = "";
     let sourceFilter = "ALL";
     let nutriFilter = "ALL";
@@ -537,11 +540,16 @@
       return (Number(r?.macros?.p) || 0) >= 30;
     }
 
+    function hasAnySeasonData() {
+      return recipes.some(r => Array.isArray(r?.seasons) && r.seasons.length > 0);
+    }
+
     function isSeasonal(r) {
       const seasons = r?.seasons;
       if (!Array.isArray(seasons) || !seasons.length) return false;
-      if (seasons.includes("all") || seasons.includes("toute_annee")) return true;
-      return seasons.includes(currentSeason);
+      const norm = seasons.map(s => String(s).toLowerCase().trim());
+      if (norm.includes("all") || norm.includes("toute_annee") || norm.includes("année")) return true;
+      return norm.includes(currentSeason);
     }
 
     function matchesFood(r, key) {
@@ -668,7 +676,8 @@
         localStorage.setItem(HIST_KEY, JSON.stringify(historyMap));
         localStorage.setItem(PANTRY_KEY, JSON.stringify([...pantrySet]));
       } catch {}
-      setStatus(`Saison : ${currentSeason} · Socle : ${baseRecipes.length} · Perso : ${(localState.customRecipes || []).length} · Garde-manger : ${pantrySet.size} · Historique : ${Object.keys(historyMap || {}).length}.`);
+      const seasonInfo = hasAnySeasonData() ? currentSeason : `${currentSeason} (sans champ seasons)`;
+      setStatus(`Saison : ${seasonInfo} · Socle : ${baseRecipes.length} · Perso : ${(localState.customRecipes || []).length} · Garde-manger : ${pantrySet.size} · Historique : ${Object.keys(historyMap || {}).length}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -769,28 +778,22 @@
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
-      const hasSelectedPills = [...activeTabs].some(t => !["all", "week", "cart"].includes(t));
-
       const pillsHtml = TABS.map(([k, label]) => {
         let count = 0;
         if (k === "week") count = (weekState.ids || []).length;
         else if (k === "cart") count = Object.keys(cart.items || {}).length;
         else if (k === "all") count = getBasePoolForFacet("tabs", new Set(["all"])).length;
         else {
-          const simTabs = new Set(activeTabs);
-          simTabs.delete("all");
-          simTabs.delete("week");
-          simTabs.delete("cart");
+          const simTabs = new Set([...activeTabs].filter(t => !["all", "week", "cart"].includes(t)));
           if (pillMode === "all") {
             simTabs.add(k);
             count = getBasePoolForFacet("tabs", simTabs).length;
           } else {
-            const basePool = getBasePoolForFacet("tabs", new Set(["all"]));
-            if (hasSelectedPills && !activeTabs.has(k)) {
-              const inter = basePool.filter(r => matchesSingleTab(r, k) && [...activeTabs].some(t => !["all","week","cart"].includes(t) && matchesSingleTab(r, t)));
-              count = inter.length;
+            if (activeTabs.has(k)) {
+              count = getBasePoolForFacet("tabs", activeTabs).length;
             } else {
-              count = basePool.filter(r => matchesSingleTab(r, k)).length;
+              simTabs.add(k);
+              count = getBasePoolForFacet("tabs", simTabs).length;
             }
           }
         }
@@ -799,7 +802,7 @@
         return `<button type="button" class="tab ${isActive?"active":""} ${isZero?"zero":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
       });
 
-      pillsHtml.push(`<button type="button" class="mode-pill" id="btn-pill-mode" title="Basculer entre OU (large) et ET (strict)">${pillMode === "any" ? "OU" : "ET"}</button>`);
+      pillsHtml.push(`<button type="button" class="mode-pill" id="btn-pill-mode" title="Basculer entre ET (strict) et OU (large)">${pillMode === "all" ? "ET" : "OU"}</button>`);
       box.innerHTML = pillsHtml.join("");
 
       box.querySelectorAll(".tab").forEach(btn => {
@@ -824,7 +827,7 @@
         };
       });
       document.getElementById("btn-pill-mode").onclick = () => {
-        pillMode = pillMode === "any" ? "all" : "any";
+        pillMode = pillMode === "all" ? "any" : "all";
         renderAll();
       };
     }
@@ -921,7 +924,10 @@
       const grid = document.getElementById("recipes-grid");
       const list = getFilteredRecipes();
       if (!list.length) {
-        grid.innerHTML = `<div class="empty">Aucune recette ne correspond à ce filtre.</div>`;
+        const extra = activeTabs.has("season") && !hasAnySeasonData()
+          ? " (aucun champ « seasons » n'est renseigné dans recipes.json)"
+          : "";
+        grid.innerHTML = `<div class="empty">Aucune recette ne correspond à ce filtre${esc(extra)}.</div>`;
         return;
       }
       grid.innerHTML = list.map(r => {
@@ -954,7 +960,7 @@
               <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>
-                <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double (restes)">×2</button>
+                <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double">×2</button>
                 <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses"}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
               </div>
@@ -1045,7 +1051,7 @@
           ${weekFallbackNotice ? `<div class="warn-box">Aucune recette ne combinait exactement ces envies et contraintes : proposition complétée avec anti-doublon sur le reste du catalogue.</div>` : ""}
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <span class="sub">Batch cooking : envoie la sélection, puis ajuste avec ×2 dans Courses.</span>
+            <span class="sub">Envoie la sélection vers Courses, puis ajuste avec ×2 si besoin.</span>
             <button type="button" class="btn btn-primary btn-sm" id="wk-to-cart">Envoyer la sélection en courses</button>
           </div>
 
@@ -1312,7 +1318,7 @@
         <h2 style="margin-top:14px;">Étapes</h2><ol>${(r.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="m-cart">+ Courses</button>
-          <button type="button" class="btn-ghost" id="m-batch">×2 Restes</button>
+          <button type="button" class="btn-ghost" id="m-batch">×2 Portions</button>
           <button type="button" class="btn-ghost" id="m-cooked">Marquer fait</button>
           <button type="button" class="btn-ghost" id="m-fav">${r.favorite ? "Retirer favori" : "Favori ★"}</button>
         </div>
@@ -1423,7 +1429,7 @@
 
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeTabs = new Set(["all"]);
-      pillMode = "any";
+      pillMode = "all";
       pantrySet.clear();
       sourceFilter = "ALL";
       nutriFilter = "ALL";
