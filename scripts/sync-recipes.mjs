@@ -7,10 +7,6 @@ const SOURCES_PATH = path.join(ROOT, "sources.txt");
 const RECIPES_PATH = path.join(ROOT, "recipes.json");
 const MANUAL_LOG_PATH = path.join(ROOT, "needs-manual-paste.log");
 
-// ---------------------------------------------------------------------------
-// Nettoyage URL, IDs & source par site
-// ---------------------------------------------------------------------------
-
 export function cleanSourceUrl(rawLine) {
   if (!rawLine) return "";
   let s = String(rawLine)
@@ -64,10 +60,6 @@ export function detectSource(urlOrObj) {
   return "perso";
 }
 
-// ---------------------------------------------------------------------------
-// Nettoyage HTML & entités
-// ---------------------------------------------------------------------------
-
 const NAMED_ENTITIES = {
   "&amp;": "&",
   "&lt;": "<",
@@ -115,10 +107,6 @@ function stripHtmlToLines(htmlOrText) {
 function cleanText(val) {
   return stripHtmlToLines(val).join(" ").trim();
 }
-
-// ---------------------------------------------------------------------------
-// Garde-fou qualité : recettes complètes & en français
-// ---------------------------------------------------------------------------
 
 const EN_MARKERS =
   /\b(tbsp|tsp|tablespoons?|teaspoons?|ounces?|shredded|preheat|simmer|boil the|handful of|cup of|chopped|sliced|diced|stir fry)\b/i;
@@ -169,10 +157,6 @@ function mergeTags(existingTags, source) {
   if (source) set.add(source);
   return [...set];
 }
-
-// ---------------------------------------------------------------------------
-// Extraction JSON-LD Recipe
-// ---------------------------------------------------------------------------
 
 function extractJsonLdRecipes(html) {
   const results = [];
@@ -311,11 +295,8 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
       favorite: false,
       tags: mergeTags([source], source),
       macros: { kcal, p, c, f },
-      micros: {
-        fibres: "—",
-        fer: "—",
-        potassium: "—",
-      },
+      macrosEstimated: !(kcal || p || c || f),
+      micros: { fibres: "—", fer: "—", potassium: "—" },
       ingredients,
       steps,
       syncStatus: "auto_ldjson",
@@ -332,10 +313,6 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
     clearTimeout(timer);
   }
 }
-
-// ---------------------------------------------------------------------------
-// Lecture sources.txt & fusion sécurisée avec recipes.json
-// ---------------------------------------------------------------------------
 
 async function readSources() {
   const raw = await fs.readFile(SOURCES_PATH, "utf8");
@@ -419,9 +396,7 @@ async function main() {
 
   for (const url of urls) {
     const id = recipeIdFromUrl(url);
-    if (seenIds.has(id) || seenUrls.has(url)) {
-      continue;
-    }
+    if (seenIds.has(id) || seenUrls.has(url)) continue;
 
     try {
       const recipe = await fetchRecipeFromUrl(url);
@@ -439,18 +414,10 @@ async function main() {
     }
   }
 
-  await fs.writeFile(
-    RECIPES_PATH,
-    `${JSON.stringify(cleanedExisting, null, 2)}\n`,
-    "utf8"
-  );
+  await fs.writeFile(RECIPES_PATH, `${JSON.stringify(cleanedExisting, null, 2)}\n`, "utf8");
 
   if (manualFailures.length > 0) {
-    await fs.writeFile(
-      MANUAL_LOG_PATH,
-      `${manualFailures.join("\n")}\n`,
-      "utf8"
-    );
+    await fs.writeFile(MANUAL_LOG_PATH, `${manualFailures.join("\n")}\n`, "utf8");
   }
 
   console.log(
