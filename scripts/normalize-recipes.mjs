@@ -15,6 +15,20 @@ function parseServings(val) {
   return Number.isFinite(n) && n > 0 ? Math.round(n) : 2;
 }
 
+function detectSourceFromRaw(safeRaw, url) {
+  if (url.includes("hellofresh")) return "hellofresh";
+  if (url.includes("marmiton")) return "marmiton";
+  if (url.includes("bbcgoodfood")) return "bbcgoodfood";
+  if (url.includes("750g")) return "750g";
+  if (url.includes("cuisineaz")) return "cuisineaz";
+  if (url.includes("delhaize")) return "delhaize";
+  if (url.includes("colruyt")) return "colruyt";
+  if (url.includes("basicfit")) return "basicfit";
+  if (safeRaw.source) return String(safeRaw.source);
+  if (url) return "web";
+  return safeRaw.syncStatus ? "hellofresh" : "perso";
+}
+
 function estimateBxlPrice(recipe) {
   const servings = parseServings(recipe.servings ?? recipe.recipeYield);
   const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
@@ -42,15 +56,14 @@ function estimateBxlPrice(recipe) {
 export function normalizeRecipe(raw) {
   const safeRaw = raw && typeof raw === "object" ? raw : {};
   const url = String(safeRaw.sourceUrl || safeRaw.url || "").toLowerCase();
+  const source = detectSourceFromRaw(safeRaw, url);
 
-  const source = safeRaw.source
-    || (url.includes("hellofresh") ? "hellofresh"
-      : url.includes("marmiton") ? "marmiton"
-      : url.includes("750g") ? "750g"
-      : url.includes("cuisineaz") ? "cuisineaz"
-      : url.includes("delhaize") ? "delhaize"
-      : url.includes("colruyt") ? "colruyt"
-      : safeRaw.syncStatus ? "hellofresh" : "perso");
+  const tagsSet = new Set(
+    (Array.isArray(safeRaw.tags) ? safeRaw.tags : [])
+      .map((t) => String(t || "").trim().toLowerCase())
+      .filter(Boolean)
+  );
+  tagsSet.add(source);
 
   const rawTime = Number(safeRaw.timeMin);
   const timeMin = Number.isFinite(rawTime) && rawTime > 0
@@ -82,6 +95,7 @@ export function normalizeRecipe(raw) {
   return {
     ...safeRaw,
     source,
+    tags: [...tagsSet],
     timeMin,
     servings,
     macros,
