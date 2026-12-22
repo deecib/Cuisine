@@ -46,26 +46,64 @@
       letter-spacing: 0.04em;
     }
     .sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tab {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       border-radius: 999px;
-      padding: 8px 13px;
+      padding: 7px 12px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
     .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-    .toolbar input[type="search"] { flex: 1; min-width: 200px; }
-    .toolbar select, .toolbar input[type="number"] { max-width: 195px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+    .pill-meta { font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-right: 2px; }
+    .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .search-row input[type="search"] { flex: 1; }
+    details.filters-drawer {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    details.filters-drawer > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.filters-drawer > summary::-webkit-details-marker { display: none; }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
     .check-inline {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 0.82rem; font-weight: 700; color: var(--text);
-      background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 11px; cursor: pointer; user-select: none;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 11px; cursor: pointer; user-select: none;
     }
     .check-inline input { width: auto; margin: 0; accent-color: var(--accent); }
     input, select, textarea {
@@ -78,6 +116,7 @@
       font-size: 0.92rem;
       font-family: inherit;
     }
+    .compact-select { width: auto; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; border-radius: 999px; }
     textarea { min-height: 76px; resize: vertical; }
     .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .btn-primary { background: var(--accent); color: #fff; }
@@ -208,52 +247,67 @@
 
     <section class="card">
       <div class="tabs" id="cat-tabs"></div>
+
       <div id="catalog-view">
-        <div class="toolbar">
+        <div class="filter-pills" id="food-pills" aria-label="Filtres aliments (multi-sélection)">
+          <span class="pill-meta">Aliments :</span>
+          <button type="button" class="pill" data-food="poisson">Poisson</button>
+          <button type="button" class="pill" data-food="porc">Porc</button>
+          <button type="button" class="pill" data-food="epice">Épicé</button>
+          <button type="button" class="pill" data-food="pates">Pâtes</button>
+          <button type="button" class="pill" data-food="riz">Riz & céréales</button>
+          <button type="button" class="pill" data-food="oeufs_fromage">Œufs & fromage</button>
+          <select id="food-mode" class="compact-select" aria-label="Logique aliments">
+            <option value="any">OU</option>
+            <option value="all">ET</option>
+          </select>
+          <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters" style="display:none;">Réinitialiser</button>
+        </div>
+
+        <div class="search-row">
           <input type="search" id="search-input" placeholder="Rechercher un plat, un ingrédient, une source..." />
-          <select id="food-filter" aria-label="Type d'aliment">
-            <option value="ALL">Tous aliments</option>
-            <option value="poisson">Poisson & fruits de mer</option>
-            <option value="porc">Porc</option>
-            <option value="epice">Épicé / relevé</option>
-            <option value="pates">Pâtes & nouilles</option>
-            <option value="riz">Riz & céréales</option>
-            <option value="oeufs_fromage">Œufs & fromage</option>
-          </select>
-          <select id="source-filter" aria-label="Filtrer par source"><option value="ALL">Toutes les sources</option></select>
         </div>
-        <div class="toolbar">
-          <select id="max-time-filter" aria-label="Temps max">
-            <option value="ALL">Temps : tous</option>
-            <option value="15">≤ 15 min</option>
-            <option value="25">≤ 25 min</option>
-            <option value="40">≤ 40 min</option>
-          </select>
-          <select id="max-price-filter" aria-label="Budget max BXL">
-            <option value="ALL">Budget : tous</option>
-            <option value="6">≤ 6 €</option>
-            <option value="9">≤ 9 €</option>
-            <option value="12">≤ 12 €</option>
-          </select>
-          <select id="diff-filter" aria-label="Difficulté">
-            <option value="ALL">Difficulté : toutes</option>
-            <option value="1">Facile</option>
-            <option value="2">Moyen</option>
-            <option value="3">Difficile</option>
-          </select>
-          <select id="sort-select" aria-label="Trier par">
-            <option value="default">Tri par défaut</option>
-            <option value="seasonFirst">Saison d'abord</option>
-            <option value="priceAsc">Prix croissant (€)</option>
-            <option value="timeAsc">Plus rapide (min)</option>
-            <option value="protDesc">Plus riche en protéines</option>
-            <option value="kcalAsc">Moins calorique</option>
-          </select>
-          <label class="check-inline">
-            <input type="checkbox" id="hide-recent-filter" />
-            <span>Masquer vus récemment</span>
-          </label>
-        </div>
+
+        <details class="filters-drawer" id="filters-drawer">
+          <summary>
+            <span id="drawer-summary-label">Filtres & tri</span>
+            <span style="font-size:0.78rem;color:var(--muted);">▾</span>
+          </summary>
+          <div class="drawer-grid">
+            <select id="source-filter" aria-label="Filtrer par source"><option value="ALL">Toutes les sources</option></select>
+            <select id="max-time-filter" aria-label="Temps max">
+              <option value="ALL">Temps : tous</option>
+              <option value="15">≤ 15 min</option>
+              <option value="25">≤ 25 min</option>
+              <option value="40">≤ 40 min</option>
+            </select>
+            <select id="max-price-filter" aria-label="Budget max BXL">
+              <option value="ALL">Budget : tous</option>
+              <option value="6">≤ 6 €</option>
+              <option value="9">≤ 9 €</option>
+              <option value="12">≤ 12 €</option>
+            </select>
+            <select id="diff-filter" aria-label="Difficulté">
+              <option value="ALL">Difficulté : toutes</option>
+              <option value="1">Facile</option>
+              <option value="2">Moyen</option>
+              <option value="3">Difficile</option>
+            </select>
+            <select id="sort-select" aria-label="Trier par">
+              <option value="default">Tri par défaut</option>
+              <option value="seasonFirst">Saison d'abord</option>
+              <option value="priceAsc">Prix croissant (€)</option>
+              <option value="timeAsc">Plus rapide (min)</option>
+              <option value="protDesc">Plus riche en protéines</option>
+              <option value="kcalAsc">Moins calorique</option>
+            </select>
+            <label class="check-inline">
+              <input type="checkbox" id="hide-recent-filter" />
+              <span>Masquer vus récemment</span>
+            </label>
+          </div>
+        </details>
+
         <div class="grid-recipes" id="recipes-grid"></div>
       </div>
       <div id="week-view" style="display:none;"></div>
@@ -331,7 +385,7 @@
     ];
 
     const FOOD_PATTERNS = {
-      poisson: /\b(saumon|cabillaud|thon|crevette|crevettes|cabillaud|colin|morue|maquereau|sardine|truite|moules|calamar|poisson|fruits de mer)\b/i,
+      poisson: /\b(saumon|cabillaud|thon|crevette|crevettes|colin|morue|maquereau|sardine|truite|moules|calamar|poisson|fruits de mer)\b/i,
       porc: /\b(porc|filet mignon|travers|jambon|lardons|bacon|chorizo|saucisse)\b/i,
       epice: /\b(piment|harissa|sriracha|cayenne|jalapeno|jalapeño|curry fort|chili|tabasco|épicé|epice)\b/i,
       pates: /\b(pâtes|pates|spaghetti|penne|tagliatelle|fusilli|nouilles|ramen|soba|macaroni)\b/i,
@@ -362,7 +416,7 @@
     let baseRecipes = readJson(CACHE_KEY, []);
     let localState = readJson(LOCAL_KEY, { customRecipes: [], favorites: {}, deletedIds: [] });
     let cart = readJson(CART_KEY, { items: {}, checked: [] });
-    let historyMap = readJson(HIST_KEY, {}); // { [recipeId]: timestampMs }
+    let historyMap = readJson(HIST_KEY, {});
     let weekState = {
       count: rawWeek.count ?? 5,
       tags: Array.isArray(rawWeek.tags)
@@ -377,9 +431,11 @@
     let weekFallbackNotice = false;
 
     let recipes = [];
-    let activeTab = "all";
+    let activeTabs = new Set(["all"]);
+    let tabMode = "any";
+    let selectedFoods = new Set();
+    let foodMode = "any";
     let searchQuery = "";
-    let foodFilter = "ALL";
     let sourceFilter = "ALL";
     let maxTimeFilter = "ALL";
     let maxPriceFilter = "ALL";
@@ -394,8 +450,14 @@
       return seasons.includes(currentSeason);
     }
 
+    function matchesSingleTab(r, k) {
+      if (k === "all") return true;
+      if (k === "fav") return Boolean(r.favorite);
+      if (k === "season") return isSeasonal(r);
+      return (r.tags || []).includes(k);
+    }
+
     function matchesFood(r, key) {
-      if (key === "ALL") return true;
       const tags = (r.tags || []).map(t => String(t).toLowerCase());
       if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage"))) return true;
       if (tags.includes(key)) return true;
@@ -525,13 +587,39 @@
         .join("");
     }
 
+    function updateDrawerSummary() {
+      const activeCount = [
+        sourceFilter !== "ALL",
+        maxTimeFilter !== "ALL",
+        maxPriceFilter !== "ALL",
+        diffFilter !== "ALL",
+        sortMode !== "default",
+        hideRecentFilter
+      ].filter(Boolean).length;
+      const lbl = document.getElementById("drawer-summary-label");
+      if (lbl) lbl.textContent = activeCount ? `Filtres & tri (${activeCount} actif${activeCount > 1 ? "s" : ""})` : "Filtres & tri";
+      const resetBtn = document.getElementById("btn-reset-filters");
+      const hasAny = selectedFoods.size > 0 || activeCount > 0 || !(activeTabs.size === 1 && activeTabs.has("all"));
+      if (resetBtn) resetBtn.style.display = hasAny ? "" : "none";
+    }
+
     function getFilteredRecipes() {
       const q = searchQuery.trim().toLowerCase();
+      const filterTabs = [...activeTabs].filter(t => t !== "all");
       let list = recipes.filter(r => {
-        if (activeTab === "fav" && !r.favorite) return false;
-        if (activeTab === "season" && !isSeasonal(r)) return false;
-        if (!["all", "season", "week", "cart", "fav"].includes(activeTab) && !(r.tags || []).includes(activeTab)) return false;
-        if (!matchesFood(r, foodFilter)) return false;
+        if (filterTabs.length) {
+          const ok = tabMode === "all"
+            ? filterTabs.every(t => matchesSingleTab(r, t))
+            : filterTabs.some(t => matchesSingleTab(r, t));
+          if (!ok) return false;
+        }
+        if (selectedFoods.size) {
+          const foods = [...selectedFoods];
+          const ok = foodMode === "all"
+            ? foods.every(f => matchesFood(r, f))
+            : foods.some(f => matchesFood(r, f));
+          if (!ok) return false;
+        }
         if (sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
         if (maxTimeFilter !== "ALL" && Number(r.timeMin) > Number(maxTimeFilter)) return false;
         if (maxPriceFilter !== "ALL" && Number(r.priceBxlMin) > Number(maxPriceFilter)) return false;
@@ -552,7 +640,7 @@
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
-      box.innerHTML = TABS.map(([k, label]) => {
+      const pills = TABS.map(([k, label]) => {
         let count = 0;
         if (k === "all") count = recipes.length;
         else if (k === "season") count = recipes.filter(isSeasonal).length;
@@ -560,10 +648,45 @@
         else if (k === "cart") count = Object.keys(cart.items || {}).length;
         else if (k === "fav") count = recipes.filter(r => r.favorite).length;
         else count = recipes.filter(r => (r.tags || []).includes(k)).length;
-        return `<button type="button" class="tab ${activeTab===k?"active":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
-      }).join("");
+        const isActive = activeTabs.has(k);
+        return `<button type="button" class="tab ${isActive?"active":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
+      });
+      pills.push(`
+        <select id="tab-mode" class="compact-select" aria-label="Logique filtres">
+          <option value="any" ${tabMode==="any"?"selected":""}>OU</option>
+          <option value="all" ${tabMode==="all"?"selected":""}>ET</option>
+        </select>
+      `);
+      box.innerHTML = pills.join("");
+
       box.querySelectorAll(".tab").forEach(btn => {
-        btn.onclick = () => { activeTab = btn.dataset.tab; renderAll(); };
+        btn.onclick = () => {
+          const k = btn.dataset.tab;
+          if (k === "week" || k === "cart") {
+            activeTabs = new Set([k]);
+            renderAll();
+            return;
+          }
+          activeTabs.delete("week");
+          activeTabs.delete("cart");
+          if (k === "all") {
+            activeTabs = new Set(["all"]);
+          } else {
+            activeTabs.delete("all");
+            if (activeTabs.has(k)) activeTabs.delete(k);
+            else activeTabs.add(k);
+            if (!activeTabs.size) activeTabs.add("all");
+          }
+          renderAll();
+        };
+      });
+      const modeSel = document.getElementById("tab-mode");
+      if (modeSel) modeSel.onchange = e => { tabMode = e.target.value === "all" ? "all" : "any"; renderGrid(); };
+    }
+
+    function renderFoodPills() {
+      document.querySelectorAll("#food-pills [data-food]").forEach(btn => {
+        btn.classList.toggle("active", selectedFoods.has(btn.dataset.food));
       });
     }
 
@@ -651,6 +774,8 @@
     }
 
     function renderGrid() {
+      renderFoodPills();
+      updateDrawerSummary();
       const grid = document.getElementById("recipes-grid");
       const list = getFilteredRecipes();
       if (!list.length) {
@@ -812,7 +937,7 @@
           const base = Math.max(1, Number(r.servings) || 2);
           if (!cart.items[r.id]) cart.items[r.id] = base;
         }
-        activeTab = "cart";
+        activeTabs = new Set(["cart"]);
         saveState();
         renderAll();
       };
@@ -1043,17 +1168,47 @@
 
     function renderAll() {
       renderTabs();
-      document.getElementById("catalog-view").style.display = activeTab === "week" || activeTab === "cart" ? "none" : "";
-      document.getElementById("week-view").style.display = activeTab === "week" ? "" : "none";
-      document.getElementById("cart-view").style.display = activeTab === "cart" ? "" : "none";
-      if (activeTab === "week") renderWeek();
-      else if (activeTab === "cart") renderCart();
+      const isWeek = activeTabs.size === 1 && activeTabs.has("week");
+      const isCart = activeTabs.size === 1 && activeTabs.has("cart");
+      document.getElementById("catalog-view").style.display = isWeek || isCart ? "none" : "";
+      document.getElementById("week-view").style.display = isWeek ? "" : "none";
+      document.getElementById("cart-view").style.display = isCart ? "" : "none";
+      if (isWeek) renderWeek();
+      else if (isCart) renderCart();
       else renderGrid();
       saveState();
     }
 
+    document.querySelectorAll("#food-pills [data-food]").forEach(btn => {
+      btn.onclick = () => {
+        const f = btn.dataset.food;
+        if (selectedFoods.has(f)) selectedFoods.delete(f);
+        else selectedFoods.add(f);
+        renderGrid();
+      };
+    });
+    document.getElementById("food-mode").addEventListener("change", e => { foodMode = e.target.value === "all" ? "all" : "any"; renderGrid(); });
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      activeTabs = new Set(["all"]);
+      selectedFoods.clear();
+      sourceFilter = "ALL";
+      maxTimeFilter = "ALL";
+      maxPriceFilter = "ALL";
+      diffFilter = "ALL";
+      sortMode = "default";
+      hideRecentFilter = false;
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("source-filter").value = "ALL";
+      document.getElementById("max-time-filter").value = "ALL";
+      document.getElementById("max-price-filter").value = "ALL";
+      document.getElementById("diff-filter").value = "ALL";
+      document.getElementById("sort-select").value = "default";
+      document.getElementById("hide-recent-filter").checked = false;
+      renderAll();
+    });
+
     document.getElementById("search-input").addEventListener("input", e => { searchQuery = e.target.value; renderGrid(); });
-    document.getElementById("food-filter").addEventListener("change", e => { foodFilter = e.target.value; renderGrid(); });
     document.getElementById("source-filter").addEventListener("change", e => { sourceFilter = e.target.value; renderGrid(); });
     document.getElementById("max-time-filter").addEventListener("change", e => { maxTimeFilter = e.target.value; renderGrid(); });
     document.getElementById("max-price-filter").addEventListener("change", e => { maxPriceFilter = e.target.value; renderGrid(); });
