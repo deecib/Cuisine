@@ -17,9 +17,22 @@ function parseServings(val) {
 
 function estimateBxlPrice(recipe) {
   const servings = parseServings(recipe.servings ?? recipe.recipeYield);
-  const count = Array.isArray(recipe.ingredients) ? recipe.ingredients.length : 0;
-  const baseMin = Math.max(3.5, servings * 1.8 + count * 0.25);
-  const baseMax = Math.max(baseMin + 1.5, baseMin * 1.35);
+  const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+  const text = ingredients.join(" ").toLowerCase();
+
+  let extra = 0;
+  if (/(saumon|cabillaud|thon|crevette|bœuf|boeuf|steak|agneau|canard)/.test(text)) {
+    extra += 2.2;
+  } else if (/(poulet|dinde|porc|jambon|lardons|tofu|seitan|steak végétarien)/.test(text)) {
+    extra += 1.2;
+  }
+  if (/(avocat|burrata|feta|parmesan|fromage|noix|pignon|huile d'olive)/.test(text)) {
+    extra += 0.8;
+  }
+
+  const baseMin = Math.max(4.2, servings * 2.0 + ingredients.length * 0.2 + extra);
+  const baseMax = Math.max(baseMin + 1.8, baseMin * 1.32);
+
   return {
     priceBxlMin: Number(baseMin.toFixed(2)),
     priceBxlMax: Number(baseMax.toFixed(2))
@@ -27,58 +40,69 @@ function estimateBxlPrice(recipe) {
 }
 
 export function normalizeRecipe(raw) {
-  const url = String(raw.sourceUrl || raw.url || "").toLowerCase();
-  const source = raw.source
+  const safeRaw = raw && typeof raw === "object" ? raw : {};
+  const url = String(safeRaw.sourceUrl || safeRaw.url || "").toLowerCase();
+
+  const source = safeRaw.source
     || (url.includes("hellofresh") ? "hellofresh"
       : url.includes("marmiton") ? "marmiton"
       : url.includes("750g") ? "750g"
       : url.includes("cuisineaz") ? "cuisineaz"
       : url.includes("delhaize") ? "delhaize"
       : url.includes("colruyt") ? "colruyt"
-      : raw.syncStatus ? "hellofresh" : "perso");
+      : safeRaw.syncStatus ? "hellofresh" : "perso");
 
-  const rawTime = Number(raw.timeMin);
+  const rawTime = Number(safeRaw.timeMin);
   const timeMin = Number.isFinite(rawTime) && rawTime > 0
     ? Math.round(rawTime)
-    : (parseIsoMinutes(raw.totalTime) ?? parseIsoMinutes(raw.prepTime) ?? 25);
+    : (parseIsoMinutes(safeRaw.totalTime) ?? parseIsoMinutes(safeRaw.prepTime) ?? 25);
 
-  const servings = parseServings(raw.servings ?? raw.recipeYield);
+  const servings = parseServings(safeRaw.servings ?? safeRaw.recipeYield);
 
-  const nutrition = raw.nutrition || {};
+  const nutrition = safeRaw.nutrition || {};
   const macros = {
-    kcal: Number(raw.macros?.kcal ?? parseFloat(nutrition.calories) ?? 0) || 0,
-    p: Number(raw.macros?.p ?? parseFloat(nutrition.proteinContent) ?? 0) || 0,
-    c: Number(raw.macros?.c ?? parseFloat(nutrition.carbohydrateContent) ?? 0) || 0,
-    f: Number(raw.macros?.f ?? parseFloat(nutrition.fatContent) ?? 0) || 0
+    kcal: Number(safeRaw.macros?.kcal ?? parseFloat(nutrition.calories) ?? 0) || 0,
+    p: Number(safeRaw.macros?.p ?? parseFloat(nutrition.proteinContent) ?? 0) || 0,
+    c: Number(safeRaw.macros?.c ?? parseFloat(nutrition.carbohydrateContent) ?? 0) || 0,
+    f: Number(safeRaw.macros?.f ?? parseFloat(nutrition.fatContent) ?? 0) || 0
   };
 
-  const minVal = Number(raw.priceBxlMin);
-  const maxVal = Number(raw.priceBxlMax);
-  const hasPrices = Number.isFinite(minVal) && Number.isFinite(maxVal);
+  const minVal = Number(safeRaw.priceBxlMin);
+  const maxVal = Number(safeRaw.priceBxlMax);
+  const hasPrices =
+    Number.isFinite(minVal) &&
+    Number.isFinite(maxVal) &&
+    minVal > 0 &&
+    maxVal >= minVal;
+
   const prices = hasPrices
     ? { priceBxlMin: minVal, priceBxlMax: maxVal }
-    : estimateBxlPrice({ ...raw, servings });
+    : estimateBxlPrice({ ...safeRaw, servings });
 
   return {
-    ...raw,
+    ...safeRaw,
     source,
     timeMin,
     servings,
     macros,
-    micros: raw.micros || { fibres: "—", fer: "—", potassium: "—" },
+    micros: safeRaw.micros || { fibres: "—", fer: "—", potassium: "—" },
     ...prices
   };
 }
 
 export function normalizeRecipesFile(filePath = "recipes.json") {
-  const data = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  const rawText = fs.readFileSync(filePath, "utf8");
+  const data = JSON.parse(rawText);
   if (!Array.isArray(data)) throw new Error("recipes.json doit contenir un tableau");
   const normalized = data.map(normalizeRecipe);
   fs.writeFileSync(filePath, JSON.stringify(normalized, null, 2) + "\n", "utf8");
   return normalized.length;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+const isDirectRun =
+  process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
+
+if (isDirectRun) {
   const count = normalizeRecipesFile(process.argv[2] || "recipes.json");
   console.log(`Normalisées : ${count} recettes.`);
 }
