@@ -1,5 +1,5 @@
-const CACHE_NAME = "cuisine-bxl-v3";
-const ASSETS = ["./", "./index.html", "./recipes.json", "./manifest.json"];
+const CACHE_NAME = "cuisine-bxl-v4";
+const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
