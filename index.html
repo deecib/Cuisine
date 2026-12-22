@@ -485,32 +485,40 @@
       if (!/<[a-z][\s\S]*>/i.test(raw)) {
         return esc(raw);
       }
-
       const tpl = document.createElement("template");
       tpl.innerHTML = raw;
-
       tpl.content.querySelectorAll("p").forEach(p => {
         if (/le saviez-vous/i.test(p.textContent || "")) p.remove();
       });
-
-      tpl.content
-        .querySelectorAll("script, style, iframe, object, embed")
-        .forEach(el => el.remove());
-
+      tpl.content.querySelectorAll("script, style, iframe, object, embed").forEach(el => el.remove());
       tpl.content.querySelectorAll("*").forEach(el => {
         for (const attr of [...el.attributes]) {
-          if (attr.name.toLowerCase().startsWith("on")) {
-            el.removeAttribute(attr.name);
-          }
+          if (attr.name.toLowerCase().startsWith("on")) el.removeAttribute(attr.name);
         }
       });
-
       return tpl.innerHTML;
     }
 
     function renderRecipeSteps(steps) {
       if (!Array.isArray(steps) || !steps.length) return "";
       return `<ol>${steps.map(s => `<li class="step-html">${renderStepHtml(s)}</li>`).join("")}</ol>`;
+    }
+
+    function hasValidPriceRange(r) {
+      const min = Number(r?.priceBxlMin);
+      const max = Number(r?.priceBxlMax);
+      return Number.isFinite(min) && Number.isFinite(max);
+    }
+
+    function formatPriceRange(r) {
+      if (!hasValidPriceRange(r)) return "Prix : —";
+      return `~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €`;
+    }
+
+    function resolveSourceKey(r) {
+      if (r?.source && SOURCES[r.source]) return r.source;
+      if (r?.syncStatus || String(r?.sourceUrl || "").includes("hellofresh")) return "hellofresh";
+      return "perso";
     }
 
     function readJson(key, fallback) {
@@ -927,9 +935,12 @@
       let minTotal = 0, maxTotal = 0, minRemaining = 0, maxRemaining = 0, totalPortions = 0;
 
       for (const { recipe: r, portions } of entries) {
-        const factor = portions / Math.max(1, Number(r.servings) || 2);
-        const rMin = (Number(r.priceBxlMin) || 0) * factor;
-        const rMax = (Number(r.priceBxlMax) || 0) * factor;
+        const serv = Number(r.servings);
+        const factor = portions / (Number.isFinite(serv) && serv > 0 ? serv : 2);
+        const hasPriceMin = Number.isFinite(Number(r.priceBxlMin));
+        const hasPriceMax = Number.isFinite(Number(r.priceBxlMax));
+        const rMin = hasPriceMin ? Number(r.priceBxlMin) * factor : 0;
+        const rMax = hasPriceMax ? Number(r.priceBxlMax) * factor : 0;
         totalPortions += portions;
         minTotal += rMin;
         maxTotal += rMax;
@@ -1214,13 +1225,13 @@
             <div>
               <div class="rcp-head">
                 <div>
-                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(r.source)}${renderNutriBadge(r)}</div>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}</div>
                   <div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div>
                 </div>
                 <button type="button" class="fav-btn ${r.favorite?"on":""}" data-fav="${esc(r.id)}">${r.favorite ? "★" : "☆"}</button>
               </div>
               <div class="meta-row" style="margin-top:8px;">
-                <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
+                <span>⏱ ${r.timeMin ?? "—"} min</span><span>🍽 ${r.servings ?? "—"} pers.</span>${renderDifficulty(r)}
                 ${inMeals ? `<span class="chip chip-accent">Mes repas</span>` : ""}
                 ${seasonal ? `<span class="chip chip-accent">Saison</span>` : ""}
                 ${pHits ? `<span class="chip chip-accent">Placard ${pHits}/${pantrySet.size}</span>` : ""}
@@ -1232,7 +1243,7 @@
               </div>
             </div>
             <div class="rcp-actions">
-              <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
+              <span class="price-tag">${formatPriceRange(r)}</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 ${cooked && inCookedTab ? `<button type="button" class="btn-ghost btn-sm" data-rm-cooked="${esc(r.id)}" style="color:var(--danger);">Retirer fait</button>` : ""}
                 ${inMeals ? `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button><button type="button" class="btn-ghost btn-sm" data-rm-meal="${esc(r.id)}" style="color:var(--danger);">Retirer repas</button>` : `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>`}
@@ -1254,7 +1265,7 @@
         };
       });
       grid.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
-      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rm-cooked); });
+      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rmCooked); });
       grid.querySelectorAll("[data-rm-meal]").forEach(btn => { btn.onclick = () => removeFromMyMeals(btn.dataset.rmMeal); });
       grid.querySelectorAll("[data-batch]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.batch, 2); });
       grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
@@ -1340,11 +1351,11 @@
             return `
               <div class="week-slot">
                 <div>
-                  ${renderSourceBadge(r.source)} ${renderNutriBadge(r)}
+                  ${renderSourceBadge(resolveSourceKey(r))} ${renderNutriBadge(r)}
                   <strong style="margin-left:6px;">${esc(r.title)}</strong>
                   <div class="meta-row" style="margin-top:4px;">
                     <span>⏱ ${r.timeMin} min</span>${renderDifficulty(r)}<span>${r.macros?.kcal ?? 0} kcal</span><span>${r.macros?.p ?? 0} g prot.</span>
-                    <span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
+                    <span>${formatPriceRange(r)}</span>
                     ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
                   </div>
                 </div>
@@ -1449,7 +1460,7 @@
               return `
                 <div class="cart-rcp-row">
                   <div>
-                    ${renderSourceBadge(r.source)} <strong style="margin-left:6px;">${esc(r.title)}</strong>
+                    ${renderSourceBadge(resolveSourceKey(r))} <strong style="margin-left:6px;">${esc(r.title)}</strong>
                     <span class="shop-src" style="margin-left:6px;">(${remCount}/${totCount} restants)</span>
                   </div>
                   <div class="qty-ctrl">
@@ -1594,11 +1605,11 @@
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
           <div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(r.source)}${renderNutriBadge(r)}</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}</div>
             <h2 style="margin-top:8px;">${esc(r.title)}</h2>
             <p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
-              <span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
+              <span>⏱ ${r.timeMin ?? "—"} min</span><span>🍽 ${r.servings ?? "—"} pers.</span>${renderDifficulty(r)}
+              <span>${formatPriceRange(r)}</span>
               ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
             </p>
           </div>
@@ -1809,7 +1820,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=8").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=9").catch(() => {});
       });
     }
   </script>
