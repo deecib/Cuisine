@@ -46,7 +46,7 @@
       letter-spacing: 0.04em;
     }
     .sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
     .tab {
       border: 1px solid var(--border);
       background: var(--card);
@@ -56,22 +56,9 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
-    }
-    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
-    .pill {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
       user-select: none;
     }
-    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
-    .pill-meta { font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-right: 2px; }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
     .search-row input[type="search"] { flex: 1; }
     details.filters-drawer {
@@ -116,7 +103,6 @@
       font-size: 0.92rem;
       font-family: inherit;
     }
-    .compact-select { width: auto; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; border-radius: 999px; }
     textarea { min-height: 76px; resize: vertical; }
     .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .btn-primary { background: var(--accent); color: #fff; }
@@ -249,23 +235,9 @@
       <div class="tabs" id="cat-tabs"></div>
 
       <div id="catalog-view">
-        <div class="filter-pills" id="food-pills" aria-label="Filtres aliments (multi-sélection)">
-          <span class="pill-meta">Aliments :</span>
-          <button type="button" class="pill" data-food="poisson">Poisson</button>
-          <button type="button" class="pill" data-food="porc">Porc</button>
-          <button type="button" class="pill" data-food="epice">Épicé</button>
-          <button type="button" class="pill" data-food="pates">Pâtes</button>
-          <button type="button" class="pill" data-food="riz">Riz & céréales</button>
-          <button type="button" class="pill" data-food="oeufs_fromage">Œufs & fromage</button>
-          <select id="food-mode" class="compact-select" aria-label="Logique aliments">
-            <option value="any">OU</option>
-            <option value="all">ET</option>
-          </select>
-          <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters" style="display:none;">Réinitialiser</button>
-        </div>
-
         <div class="search-row">
           <input type="search" id="search-input" placeholder="Rechercher un plat, un ingrédient, une source..." />
+          <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters" style="display:none;">Réinitialiser</button>
         </div>
 
         <details class="filters-drawer" id="filters-drawer">
@@ -361,7 +333,13 @@
       ["plaisir", "Plaisir"],
       ["masse", "Prise de masse"],
       ["seche", "Sèche"],
-      ["rapide", "Facile & rapide"]
+      ["rapide", "Facile & rapide"],
+      ["poisson", "Poisson"],
+      ["porc", "Porc"],
+      ["epice", "Épicé"],
+      ["pates", "Pâtes"],
+      ["riz", "Riz & céréales"],
+      ["oeufs_fromage", "Œufs & fromage"]
     ];
 
     const ENVIES = [
@@ -432,9 +410,6 @@
 
     let recipes = [];
     let activeTabs = new Set(["all"]);
-    let tabMode = "any";
-    let selectedFoods = new Set();
-    let foodMode = "any";
     let searchQuery = "";
     let sourceFilter = "ALL";
     let maxTimeFilter = "ALL";
@@ -450,19 +425,20 @@
       return seasons.includes(currentSeason);
     }
 
-    function matchesSingleTab(r, k) {
-      if (k === "all") return true;
-      if (k === "fav") return Boolean(r.favorite);
-      if (k === "season") return isSeasonal(r);
-      return (r.tags || []).includes(k);
-    }
-
     function matchesFood(r, key) {
       const tags = (r.tags || []).map(t => String(t).toLowerCase());
       if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage"))) return true;
       if (tags.includes(key)) return true;
       const hay = `${r.title || ""} ${(r.ingredients || []).join(" ")}`;
       return Boolean(FOOD_PATTERNS[key]?.test(hay));
+    }
+
+    function matchesSingleTab(r, k) {
+      if (k === "all") return true;
+      if (k === "fav") return Boolean(r.favorite);
+      if (k === "season") return isSeasonal(r);
+      if (FOOD_PATTERNS[k]) return matchesFood(r, k);
+      return (r.tags || []).includes(k);
     }
 
     function getFamilyKey(r) {
@@ -599,7 +575,7 @@
       const lbl = document.getElementById("drawer-summary-label");
       if (lbl) lbl.textContent = activeCount ? `Filtres & tri (${activeCount} actif${activeCount > 1 ? "s" : ""})` : "Filtres & tri";
       const resetBtn = document.getElementById("btn-reset-filters");
-      const hasAny = selectedFoods.size > 0 || activeCount > 0 || !(activeTabs.size === 1 && activeTabs.has("all"));
+      const hasAny = activeCount > 0 || !(activeTabs.size === 1 && activeTabs.has("all"));
       if (resetBtn) resetBtn.style.display = hasAny ? "" : "none";
     }
 
@@ -607,19 +583,7 @@
       const q = searchQuery.trim().toLowerCase();
       const filterTabs = [...activeTabs].filter(t => t !== "all");
       let list = recipes.filter(r => {
-        if (filterTabs.length) {
-          const ok = tabMode === "all"
-            ? filterTabs.every(t => matchesSingleTab(r, t))
-            : filterTabs.some(t => matchesSingleTab(r, t));
-          if (!ok) return false;
-        }
-        if (selectedFoods.size) {
-          const foods = [...selectedFoods];
-          const ok = foodMode === "all"
-            ? foods.every(f => matchesFood(r, f))
-            : foods.some(f => matchesFood(r, f));
-          if (!ok) return false;
-        }
+        if (filterTabs.length && !filterTabs.every(t => matchesSingleTab(r, t))) return false;
         if (sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
         if (maxTimeFilter !== "ALL" && Number(r.timeMin) > Number(maxTimeFilter)) return false;
         if (maxPriceFilter !== "ALL" && Number(r.priceBxlMin) > Number(maxPriceFilter)) return false;
@@ -640,24 +604,18 @@
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
-      const pills = TABS.map(([k, label]) => {
+      box.innerHTML = TABS.map(([k, label]) => {
         let count = 0;
         if (k === "all") count = recipes.length;
         else if (k === "season") count = recipes.filter(isSeasonal).length;
         else if (k === "week") count = (weekState.ids || []).length;
         else if (k === "cart") count = Object.keys(cart.items || {}).length;
         else if (k === "fav") count = recipes.filter(r => r.favorite).length;
+        else if (FOOD_PATTERNS[k]) count = recipes.filter(r => matchesFood(r, k)).length;
         else count = recipes.filter(r => (r.tags || []).includes(k)).length;
         const isActive = activeTabs.has(k);
         return `<button type="button" class="tab ${isActive?"active":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
-      });
-      pills.push(`
-        <select id="tab-mode" class="compact-select" aria-label="Logique filtres">
-          <option value="any" ${tabMode==="any"?"selected":""}>OU</option>
-          <option value="all" ${tabMode==="all"?"selected":""}>ET</option>
-        </select>
-      `);
-      box.innerHTML = pills.join("");
+      }).join("");
 
       box.querySelectorAll(".tab").forEach(btn => {
         btn.onclick = () => {
@@ -679,14 +637,6 @@
           }
           renderAll();
         };
-      });
-      const modeSel = document.getElementById("tab-mode");
-      if (modeSel) modeSel.onchange = e => { tabMode = e.target.value === "all" ? "all" : "any"; renderGrid(); };
-    }
-
-    function renderFoodPills() {
-      document.querySelectorAll("#food-pills [data-food]").forEach(btn => {
-        btn.classList.toggle("active", selectedFoods.has(btn.dataset.food));
       });
     }
 
@@ -774,7 +724,6 @@
     }
 
     function renderGrid() {
-      renderFoodPills();
       updateDrawerSummary();
       const grid = document.getElementById("recipes-grid");
       const list = getFilteredRecipes();
@@ -1179,18 +1128,8 @@
       saveState();
     }
 
-    document.querySelectorAll("#food-pills [data-food]").forEach(btn => {
-      btn.onclick = () => {
-        const f = btn.dataset.food;
-        if (selectedFoods.has(f)) selectedFoods.delete(f);
-        else selectedFoods.add(f);
-        renderGrid();
-      };
-    });
-    document.getElementById("food-mode").addEventListener("change", e => { foodMode = e.target.value === "all" ? "all" : "any"; renderGrid(); });
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeTabs = new Set(["all"]);
-      selectedFoods.clear();
       sourceFilter = "ALL";
       maxTimeFilter = "ALL";
       maxPriceFilter = "ALL";
