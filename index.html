@@ -38,7 +38,13 @@
     }
     h1 { margin: 0 0 4px; font-size: 1.38rem; }
     h2 { margin: 0 0 10px; font-size: 1.08rem; }
-    h3 { margin: 12px 0 6px; font-size: 0.92rem; color: var(--accent-dark); }
+    h3.aisle-title {
+      margin: 12px 0 6px;
+      font-size: 0.92rem;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
     .sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab {
@@ -52,9 +58,16 @@
       cursor: pointer;
     }
     .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
     .toolbar input[type="search"] { flex: 1; min-width: 200px; }
-    .toolbar select, .toolbar input[type="number"] { max-width: 210px; }
+    .toolbar select, .toolbar input[type="number"] { max-width: 195px; }
+    .check-inline {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 700; color: var(--text);
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 11px; cursor: pointer; user-select: none;
+    }
+    .check-inline input { width: auto; margin: 0; accent-color: var(--accent); }
     input, select, textarea {
       width: 100%;
       padding: 9px 12px;
@@ -126,12 +139,10 @@
     .rcp-actions { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     .week-box { display: flex; flex-direction: column; gap: 12px; }
     .week-controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
     }
-    .week-tags {
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1;
-    }
+    .week-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1; }
     .tag-check {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
       border-radius: 999px; border: 1px solid var(--border); background: #fff;
@@ -154,7 +165,6 @@
     }
     .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
     .qty-ctrl span { min-width: 58px; text-align: center; font-weight: 700; font-size: 0.84rem; }
-    .aisle-group { display: flex; flex-direction: column; gap: 6px; }
     .shop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .shop-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -190,7 +200,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
           <h1>Cuisine BXL</h1>
-          <p class="sub">Socle recipes.json · Semaine anti-doublon · Rayons BXL · Historique</p>
+          <p class="sub" id="header-sub">Socle recipes.json · Propositions hebdo · Rayons Bruxelles · Historique</p>
         </div>
         <button class="btn btn-primary" id="btn-open-add" type="button">+ Ajouter une recette</button>
       </div>
@@ -201,15 +211,48 @@
       <div id="catalog-view">
         <div class="toolbar">
           <input type="search" id="search-input" placeholder="Rechercher un plat, un ingrédient, une source..." />
+          <select id="food-filter" aria-label="Type d'aliment">
+            <option value="ALL">Tous aliments</option>
+            <option value="poisson">Poisson & fruits de mer</option>
+            <option value="porc">Porc</option>
+            <option value="epice">Épicé / relevé</option>
+            <option value="pates">Pâtes & nouilles</option>
+            <option value="riz">Riz & céréales</option>
+            <option value="oeufs_fromage">Œufs & fromage</option>
+          </select>
           <select id="source-filter" aria-label="Filtrer par source"><option value="ALL">Toutes les sources</option></select>
+        </div>
+        <div class="toolbar">
+          <select id="max-time-filter" aria-label="Temps max">
+            <option value="ALL">Temps : tous</option>
+            <option value="15">≤ 15 min</option>
+            <option value="25">≤ 25 min</option>
+            <option value="40">≤ 40 min</option>
+          </select>
+          <select id="max-price-filter" aria-label="Budget max BXL">
+            <option value="ALL">Budget : tous</option>
+            <option value="6">≤ 6 €</option>
+            <option value="9">≤ 9 €</option>
+            <option value="12">≤ 12 €</option>
+          </select>
+          <select id="diff-filter" aria-label="Difficulté">
+            <option value="ALL">Difficulté : toutes</option>
+            <option value="1">Facile</option>
+            <option value="2">Moyen</option>
+            <option value="3">Difficile</option>
+          </select>
           <select id="sort-select" aria-label="Trier par">
             <option value="default">Tri par défaut</option>
+            <option value="seasonFirst">Saison d'abord</option>
             <option value="priceAsc">Prix croissant (€)</option>
             <option value="timeAsc">Plus rapide (min)</option>
             <option value="protDesc">Plus riche en protéines</option>
             <option value="kcalAsc">Moins calorique</option>
-            <option value="recentDesc">Récemment cuisinés</option>
           </select>
+          <label class="check-inline">
+            <input type="checkbox" id="hide-recent-filter" />
+            <span>Masquer vus récemment</span>
+          </label>
         </div>
         <div class="grid-recipes" id="recipes-grid"></div>
       </div>
@@ -254,6 +297,7 @@
 
     const TABS = [
       ["all", "Toutes"],
+      ["season", "De saison"],
       ["week", "Semaine"],
       ["cart", "Courses"],
       ["fav", "Favorites ★"],
@@ -279,11 +323,21 @@
     const AISLE_ORDER = [
       "Fruits & légumes",
       "Boucherie & Volaille",
+      "Poissonnerie",
       "Frais & Crèmerie",
       "Épicerie sèche",
       "Surgelés",
       "Autres"
     ];
+
+    const FOOD_PATTERNS = {
+      poisson: /\b(saumon|cabillaud|thon|crevette|crevettes|cabillaud|colin|morue|maquereau|sardine|truite|moules|calamar|poisson|fruits de mer)\b/i,
+      porc: /\b(porc|filet mignon|travers|jambon|lardons|bacon|chorizo|saucisse)\b/i,
+      epice: /\b(piment|harissa|sriracha|cayenne|jalapeno|jalapeño|curry fort|chili|tabasco|épicé|epice)\b/i,
+      pates: /\b(pâtes|pates|spaghetti|penne|tagliatelle|fusilli|nouilles|ramen|soba|macaroni)\b/i,
+      riz: /\b(riz|quinoa|boulgour|semoule|orge|avoine|épeautre|epeautre)\b/i,
+      oeufs_fromage: /\b(œuf|oeuf|oeufs|omelette|shakshuka|feta|mozzarella|parmesan|cheddar|comté|comte|chèvre|chevre|ricotta|fromage)\b/i
+    };
 
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
@@ -294,12 +348,21 @@
       } catch { return fallback; }
     }
 
-    const rawWeek = readJson(WEEK_KEY, { count: 5, tags: [], tagMode: "all", maxPrice: 12, ids: [], history: [] });
+    function getCurrentSeason() {
+      const m = new Date().getMonth() + 1;
+      if (m === 12 || m <= 2) return "hiver";
+      if (m <= 5) return "printemps";
+      if (m <= 8) return "ete";
+      return "automne";
+    }
+
+    const currentSeason = getCurrentSeason();
+    const rawWeek = readJson(WEEK_KEY, { count: 5, tags: [], tagMode: "all", maxPrice: 12, maxTime: 0, seasonOnly: false, ids: [] });
 
     let baseRecipes = readJson(CACHE_KEY, []);
     let localState = readJson(LOCAL_KEY, { customRecipes: [], favorites: {}, deletedIds: [] });
     let cart = readJson(CART_KEY, { items: {}, checked: [] });
-    let cookedHistory = readJson(HIST_KEY, {}); // { [id]: { count, lastAt } }
+    let historyMap = readJson(HIST_KEY, {}); // { [recipeId]: timestampMs }
     let weekState = {
       count: rawWeek.count ?? 5,
       tags: Array.isArray(rawWeek.tags)
@@ -307,42 +370,60 @@
         : (rawWeek.tag && rawWeek.tag !== "all" ? [rawWeek.tag] : []),
       tagMode: rawWeek.tagMode === "any" ? "any" : "all",
       maxPrice: rawWeek.maxPrice ?? 12,
-      ids: rawWeek.ids || [],
-      history: rawWeek.history || []
+      maxTime: Number(rawWeek.maxTime) || 0,
+      seasonOnly: Boolean(rawWeek.seasonOnly),
+      ids: rawWeek.ids || []
     };
     let weekFallbackNotice = false;
 
     let recipes = [];
     let activeTab = "all";
     let searchQuery = "";
+    let foodFilter = "ALL";
     let sourceFilter = "ALL";
+    let maxTimeFilter = "ALL";
+    let maxPriceFilter = "ALL";
+    let diffFilter = "ALL";
+    let hideRecentFilter = false;
     let sortMode = "default";
 
-    function formatDateShort(iso) {
-      if (!iso) return "";
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return "";
-      return d.toLocaleDateString("fr-BE", { day: "2-digit", month: "2-digit" });
+    function isSeasonal(r) {
+      const seasons = r?.seasons;
+      if (!Array.isArray(seasons) || !seasons.length) return false;
+      if (seasons.includes("all") || seasons.includes("toute_annee")) return true;
+      return seasons.includes(currentSeason);
     }
 
-    function markCooked(id) {
-      const prev = cookedHistory[id] || { count: 0, lastAt: null };
-      cookedHistory[id] = { count: prev.count + 1, lastAt: new Date().toISOString() };
-      saveState();
-      renderAll();
+    function matchesFood(r, key) {
+      if (key === "ALL") return true;
+      const tags = (r.tags || []).map(t => String(t).toLowerCase());
+      if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage"))) return true;
+      if (tags.includes(key)) return true;
+      const hay = `${r.title || ""} ${(r.ingredients || []).join(" ")}`;
+      return Boolean(FOOD_PATTERNS[key]?.test(hay));
     }
 
-    function getRecipeFamily(r) {
-      const tags = new Set((r?.tags || []).map(t => String(t).toLowerCase()));
-      if (tags.has("boeuf") || tags.has("bœuf")) return "boeuf";
-      if (tags.has("poulet") || tags.has("volaille")) return "poulet";
-      if (tags.has("poisson") || tags.has("saumon") || tags.has("thon")) return "poisson";
-      if (tags.has("vegetarien") || tags.has("végétarien")) return "vegetarien";
-      const txt = `${r?.title || ""} ${(r?.ingredients || []).join(" ")}`.toLowerCase();
-      if (/\b(b[oœ]uf|steak|hach[eé]|viande rouge)\b/.test(txt)) return "boeuf";
-      if (/\b(poulet|dinde|volaille)\b/.test(txt)) return "poulet";
-      if (/\b(saumon|cabillaud|thon|crevette|poisson)\b/.test(txt)) return "poisson";
-      return "autre";
+    function getFamilyKey(r) {
+      const tags = new Set((r.tags || []).map(t => String(t).toLowerCase()));
+      if (tags.has("poulet") || /\bpoulet|dinde\b/i.test(r.title || "")) return "poulet";
+      if (tags.has("boeuf") || /\bbœuf|boeuf|steak|haché\b/i.test(r.title || "")) return "boeuf";
+      if (matchesFood(r, "poisson")) return "poisson";
+      if (matchesFood(r, "porc")) return "porc";
+      if (tags.has("vegetarien")) return "vegetarien";
+      if (matchesFood(r, "pates")) return "pates";
+      if (matchesFood(r, "riz")) return "riz";
+      return r.id;
+    }
+
+    function getAisle(label) {
+      const s = String(label || "").toLowerCase();
+      if (/\b(saumon|cabillaud|thon|crevette|moules|calamar|poisson|colin|truite)\b/.test(s)) return "Poissonnerie";
+      if (/\b(poulet|dinde|bœuf|boeuf|porc|steak|lardons|jambon|bacon|saucisse|viande)\b/.test(s)) return "Boucherie & Volaille";
+      if (/\b(lait|yaourt|crème|creme|beurre|fromage|feta|mozzarella|parmesan|cheddar|œuf|oeuf|oeufs|skyr)\b/.test(s)) return "Frais & Crèmerie";
+      if (/\b(surgelé|surgele|glace|petits pois surgelés)\b/.test(s)) return "Surgelés";
+      if (/\b(tomate|oignon|ail|poireau|carotte|courgette|brocoli|épinard|epinard|salade|citron|avocat|pomme de terre|poivron|champignon|concombre|herbe|coriandre|persil|basilic|fruit|légume|legume)\b/.test(s)) return "Fruits & légumes";
+      if (/\b(riz|pâtes|pates|spaghetti|penne|quinoa|lentille|pois chiche|farine|huile|vinaigre|sauce|conserve|épice|epice|sel|poivre|avoine|boulgour)\b/.test(s)) return "Épicerie sèche";
+      return "Autres";
     }
 
     function getDifficulty(r) {
@@ -358,10 +439,29 @@
     function renderDifficulty(r) {
       const lvl = getDifficulty(r);
       const labels = { 1: "Facile", 2: "Moyen", 3: "Difficile" };
-      const bars = [1, 2, 3]
-        .map(i => `<span class="diff-bar ${i <= lvl ? "on" : ""}"></span>`)
-        .join("");
+      const bars = [1, 2, 3].map(i => `<span class="diff-bar ${i <= lvl ? "on" : ""}"></span>`).join("");
       return `<span class="diff-box diff-${lvl}" title="Difficulté : ${labels[lvl]}"><span class="diff-bars">${bars}</span>${labels[lvl]}</span>`;
+    }
+
+    function formatLastCooked(id) {
+      const ts = historyMap?.[id];
+      if (!ts) return "";
+      const days = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+      if (days === 0) return "Fait aujourd'hui";
+      if (days === 1) return "Fait hier";
+      return `Fait il y a ${days} j`;
+    }
+
+    function isRecent(id, daysLimit = 14) {
+      const ts = historyMap?.[id];
+      if (!ts) return false;
+      return (Date.now() - ts) <= daysLimit * 86400000;
+    }
+
+    function markCooked(id) {
+      historyMap[id] = Date.now();
+      saveState();
+      renderAll();
     }
 
     function mergeCatalog() {
@@ -407,10 +507,9 @@
         localStorage.setItem(LOCAL_KEY, JSON.stringify(localState));
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
         localStorage.setItem(WEEK_KEY, JSON.stringify(weekState));
-        localStorage.setItem(HIST_KEY, JSON.stringify(cookedHistory));
+        localStorage.setItem(HIST_KEY, JSON.stringify(historyMap));
       } catch {}
-      const cookedCount = Object.values(cookedHistory || {}).reduce((s, x) => s + (Number(x?.count) || 0), 0);
-      setStatus(`Socle : ${baseRecipes.length} recettes · Perso : ${(localState.customRecipes || []).length} · Fait : ${cookedCount} · Courses : ${Object.keys(cart.items || {}).length}.`);
+      setStatus(`Saison : ${currentSeason} · Socle : ${baseRecipes.length} · Perso : ${(localState.customRecipes || []).length} · Historique : ${Object.keys(historyMap || {}).length}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -430,22 +529,24 @@
       const q = searchQuery.trim().toLowerCase();
       let list = recipes.filter(r => {
         if (activeTab === "fav" && !r.favorite) return false;
-        if (!["all", "week", "cart", "fav"].includes(activeTab) && !(r.tags || []).includes(activeTab)) return false;
+        if (activeTab === "season" && !isSeasonal(r)) return false;
+        if (!["all", "season", "week", "cart", "fav"].includes(activeTab) && !(r.tags || []).includes(activeTab)) return false;
+        if (!matchesFood(r, foodFilter)) return false;
         if (sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
+        if (maxTimeFilter !== "ALL" && Number(r.timeMin) > Number(maxTimeFilter)) return false;
+        if (maxPriceFilter !== "ALL" && Number(r.priceBxlMin) > Number(maxPriceFilter)) return false;
+        if (diffFilter !== "ALL" && getDifficulty(r) !== Number(diffFilter)) return false;
+        if (hideRecentFilter && isRecent(r.id, 14)) return false;
         if (!q) return true;
         const srcName = (SOURCES[r.source]?.name || "").toLowerCase();
         const ingTxt = (r.ingredients || []).join(" ").toLowerCase();
         return r.title.toLowerCase().includes(q) || srcName.includes(q) || ingTxt.includes(q);
       });
-      if (sortMode === "priceAsc") list = [...list].sort((a, b) => a.priceBxlMin - b.priceBxlMin);
+      if (sortMode === "seasonFirst") list = [...list].sort((a, b) => Number(isSeasonal(b)) - Number(isSeasonal(a)));
+      else if (sortMode === "priceAsc") list = [...list].sort((a, b) => a.priceBxlMin - b.priceBxlMin);
       else if (sortMode === "timeAsc") list = [...list].sort((a, b) => a.timeMin - b.timeMin);
       else if (sortMode === "protDesc") list = [...list].sort((a, b) => (b.macros?.p || 0) - (a.macros?.p || 0));
       else if (sortMode === "kcalAsc") list = [...list].sort((a, b) => (a.macros?.kcal || 0) - (b.macros?.kcal || 0));
-      else if (sortMode === "recentDesc") list = [...list].sort((a, b) => {
-        const ta = cookedHistory[a.id]?.lastAt ? Date.parse(cookedHistory[a.id].lastAt) : 0;
-        const tb = cookedHistory[b.id]?.lastAt ? Date.parse(cookedHistory[b.id].lastAt) : 0;
-        return tb - ta;
-      });
       return list;
     }
 
@@ -454,6 +555,7 @@
       box.innerHTML = TABS.map(([k, label]) => {
         let count = 0;
         if (k === "all") count = recipes.length;
+        else if (k === "season") count = recipes.filter(isSeasonal).length;
         else if (k === "week") count = (weekState.ids || []).length;
         else if (k === "cart") count = Object.keys(cart.items || {}).length;
         else if (k === "fav") count = recipes.filter(r => r.favorite).length;
@@ -476,9 +578,12 @@
       renderAll();
     }
 
-    function pickCandidate(excludeIds, familyCounts = new Map(), trackFallback = false, maxPerFamily = 1) {
+    function pickCandidate(excludeIds, familyCounts, trackFallback = false) {
       const selectedTags = weekState.tags || [];
-      const matchesFilter = r => {
+      const pool = recipes.filter(r => {
+        if (excludeIds.has(r.id)) return false;
+        if (weekState.seasonOnly && !isSeasonal(r)) return false;
+        if (weekState.maxTime > 0 && Number(r.timeMin) > weekState.maxTime) return false;
         const rTags = r.tags || [];
         if (selectedTags.length) {
           const match = weekState.tagMode === "any"
@@ -488,78 +593,59 @@
         }
         if (Number(r.priceBxlMin) > Number(weekState.maxPrice || 99)) return false;
         return true;
-      };
-
-      const basePool = recipes.filter(r => !excludeIds.has(r.id) && matchesFilter(r));
-      const noDupFamilyPool = basePool.filter(r => (familyCounts.get(getRecipeFamily(r)) || 0) < maxPerFamily);
-
-      let candidates = noDupFamilyPool;
-      let usedFallback = false;
-      if (!candidates.length && basePool.length) {
-        candidates = basePool;
-        usedFallback = true;
-      } else if (!candidates.length) {
-        const fallbackAll = recipes.filter(r => !excludeIds.has(r.id));
-        const fallbackFamily = fallbackAll.filter(r => (familyCounts.get(getRecipeFamily(r)) || 0) < maxPerFamily);
-        candidates = fallbackFamily.length ? fallbackFamily : fallbackAll;
-        usedFallback = true;
-      }
-
-      if (trackFallback) weekFallbackNotice = usedFallback;
+      });
+      const fallback = recipes.filter(r => !excludeIds.has(r.id));
+      const candidates = pool.length ? pool : fallback;
+      if (trackFallback) weekFallbackNotice = !pool.length && Boolean(fallback.length);
       if (!candidates.length) return null;
 
-      const histSet = new Set(weekState.history || []);
-      const now = Date.now();
-      const scored = candidates.map(r => {
-        const h = cookedHistory[r.id];
-        const daysSince = h?.lastAt ? (now - Date.parse(h.lastAt)) / 86400000 : 999;
-        const recentPenalty = daysSince < 14 ? 0.9 : (daysSince < 30 ? 0.45 : 0);
-        return {
-          r,
-          score: Math.random() + (r.favorite ? 0.35 : 0) - (histSet.has(r.id) ? 0.6 : 0) - recentPenalty
-        };
+      const noFamilyDup = candidates.filter(r => (familyCounts[getFamilyKey(r)] || 0) === 0);
+      const finalPool = noFamilyDup.length ? noFamilyDup : candidates;
+
+      const scored = finalPool.map(r => {
+        const fam = getFamilyKey(r);
+        const famPenalty = (familyCounts[fam] || 0) * 1.2;
+        const recentPenalty = isRecent(r.id, 14) ? 0.9 : (historyMap[r.id] ? 0.35 : 0);
+        const seasonBonus = isSeasonal(r) ? 0.25 : 0;
+        const favBonus = r.favorite ? 0.3 : 0;
+        return { r, score: Math.random() + seasonBonus + favBonus - famPenalty - recentPenalty };
       }).sort((a, b) => b.score - a.score);
       return scored[0].r;
     }
 
-    function generateWeek(recordHistory = true) {
+    function generateWeek(recordHistory = false) {
       const count = Math.min(7, Math.max(3, Number(weekState.count) || 5));
       const picked = [];
       const used = new Set();
-      const familyCounts = new Map();
+      const familyCounts = {};
       weekFallbackNotice = false;
-
       for (let i = 0; i < count; i++) {
-        const c = pickCandidate(used, familyCounts, true, 1);
+        const c = pickCandidate(used, familyCounts, true);
         if (!c) break;
         picked.push(c.id);
         used.add(c.id);
-        const fam = getRecipeFamily(c);
-        familyCounts.set(fam, (familyCounts.get(fam) || 0) + 1);
+        const fam = getFamilyKey(c);
+        familyCounts[fam] = (familyCounts[fam] || 0) + 1;
+        if (recordHistory) historyMap[c.id] = Date.now();
       }
       weekState.ids = picked;
-      if (recordHistory) {
-        weekState.history = [...picked, ...(weekState.history || [])].slice(0, 14);
-      }
       saveState();
     }
 
     function rerollWeekSlot(index) {
-      const currentId = weekState.ids[index];
       const used = new Set(weekState.ids || []);
-      const familyCounts = new Map();
-      (weekState.ids || []).forEach((id, idx) => {
-        if (idx === index) return;
+      const familyCounts = {};
+      (weekState.ids || []).forEach((id, i) => {
+        if (i === index) return;
         const r = recipes.find(x => x.id === id);
         if (r) {
-          const fam = getRecipeFamily(r);
-          familyCounts.set(fam, (familyCounts.get(fam) || 0) + 1);
+          const fam = getFamilyKey(r);
+          familyCounts[fam] = (familyCounts[fam] || 0) + 1;
         }
       });
-      const c = pickCandidate(used, familyCounts, false, 1);
-      if (!c || c.id === currentId) return;
+      const c = pickCandidate(used, familyCounts, false);
+      if (!c) return;
       weekState.ids[index] = c.id;
-      weekState.history = [c.id, ...(weekState.history || [])].slice(0, 14);
       saveState();
       renderAll();
     }
@@ -573,8 +659,8 @@
       }
       grid.innerHTML = list.map(r => {
         const inCart = Boolean(cart.items[r.id]);
-        const h = cookedHistory[r.id];
-        const histLabel = h?.count ? `Fait ×${h.count}${h.lastAt ? ` (${formatDateShort(h.lastAt)})` : ""}` : "";
+        const histLabel = formatLastCooked(r.id);
+        const seasonal = isSeasonal(r);
         return `
           <article class="rcp-card">
             <div>
@@ -584,8 +670,8 @@
               </div>
               <div class="meta-row" style="margin-top:8px;">
                 <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
+                ${seasonal ? `<span class="chip chip-accent">Saison</span>` : ""}
                 ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
-                ${(r.tags || []).slice(0, 3).map(t => `<span class="chip chip-accent">${esc(t)}</span>`).join("")}
               </div>
               <div class="macro-bar" style="margin-top:10px;">
                 <div><strong>${r.macros?.kcal ?? 0}</strong>kcal</div><div><strong>${r.macros?.p ?? 0} g</strong>Prot.</div>
@@ -644,6 +730,12 @@
               <label>Prix max / plat BXL (€)</label>
               <input type="number" step="0.5" id="wk-price" value="${esc(weekState.maxPrice ?? 12)}" />
             </div>
+            <div class="field">
+              <label>Temps max (min)</label>
+              <select id="wk-time">
+                ${[[0,"Tous"],[15,"≤ 15 min"],[25,"≤ 25 min"],[40,"≤ 40 min"]].map(([v,l]) => `<option value="${v}" ${Number(weekState.maxTime)===v?"selected":""}>${l}</option>`).join("")}
+              </select>
+            </div>
             <div class="field" style="justify-content:flex-end;">
               <button type="button" class="btn btn-primary" id="wk-gen">Proposer ma semaine</button>
             </div>
@@ -654,11 +746,15 @@
                   <span>${esc(lbl)}</span>
                 </label>
               `).join("")}
+              <label class="tag-check">
+                <input type="checkbox" id="wk-season-only" ${weekState.seasonOnly ? "checked" : ""} />
+                <span>Saison (${esc(currentSeason)})</span>
+              </label>
               <button type="button" class="btn-ghost btn-sm" id="wk-clear-tags">Tout décocher</button>
             </div>
           </div>
 
-          ${weekFallbackNotice ? `<div class="warn-box">Filtre strict : anti-doublon ou budget assoupli automatiquement pour compléter la semaine.</div>` : ""}
+          ${weekFallbackNotice ? `<div class="warn-box">Aucune recette ne combinait exactement ces envies et contraintes : proposition complétée avec anti-doublon sur le reste du catalogue.</div>` : ""}
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <span class="price-tag">Budget semaine estimé : ~${minB.toFixed(2)}–${maxB.toFixed(2)} €</span>
@@ -666,7 +762,7 @@
           </div>
 
           ${items.length ? items.map((r, idx) => {
-            const h = cookedHistory[r.id];
+            const histLabel = formatLastCooked(r.id);
             return `
               <div class="week-slot">
                 <div>
@@ -675,7 +771,7 @@
                   <div class="meta-row" style="margin-top:4px;">
                     <span>⏱ ${r.timeMin} min</span>${renderDifficulty(r)}<span>${r.macros?.kcal ?? 0} kcal</span><span>${r.macros?.p ?? 0} g prot.</span>
                     <span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
-                    ${h?.count ? `<span class="chip chip-hist">Fait ×${h.count}</span>` : ""}
+                    ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
                   </div>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -692,6 +788,8 @@
       document.getElementById("wk-count").onchange = e => { weekState.count = Number(e.target.value); saveState(); };
       document.getElementById("wk-tag-mode").onchange = e => { weekState.tagMode = e.target.value === "any" ? "any" : "all"; saveState(); };
       document.getElementById("wk-price").onchange = e => { weekState.maxPrice = Number(e.target.value) || 99; saveState(); };
+      document.getElementById("wk-time").onchange = e => { weekState.maxTime = Number(e.target.value) || 0; saveState(); };
+      document.getElementById("wk-season-only").onchange = e => { weekState.seasonOnly = e.target.checked; saveState(); };
       box.querySelectorAll("[data-wk-tag]").forEach(chk => {
         chk.onchange = () => {
           const set = new Set(weekState.tags || []);
@@ -703,11 +801,12 @@
       });
       document.getElementById("wk-clear-tags").onclick = () => {
         weekState.tags = [];
+        weekState.seasonOnly = false;
         weekFallbackNotice = false;
         saveState();
         renderWeek();
       };
-      document.getElementById("wk-gen").onclick = () => { generateWeek(true); renderAll(); };
+      document.getElementById("wk-gen").onclick = () => { generateWeek(false); renderAll(); };
       document.getElementById("wk-to-cart").onclick = () => {
         for (const r of items) {
           const base = Math.max(1, Number(r.servings) || 2);
@@ -720,16 +819,6 @@
       box.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
       box.querySelectorAll("[data-reroll]").forEach(btn => { btn.onclick = () => rerollWeekSlot(Number(btn.dataset.reroll)); });
       box.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
-    }
-
-    function detectAisle(label) {
-      const s = String(label || "").toLowerCase();
-      if (/\b(surgel[eé]|glace|frites surgel[eé]es)\b/.test(s)) return "Surgelés";
-      if (/\b(poulet|dinde|b[oœ]uf|steak|hach[eé]|porc|veau|saumon|cabillaud|thon|crevette|jambon|lardons|viande)\b/.test(s)) return "Boucherie & Volaille";
-      if (/\b(lait|yaourt|skyr|fromage|parmesan|mozzarella|feta|cr[eè]me|beurre|[oœ]ufs?|p[aâ]te [àa] tarte)\b/.test(s)) return "Frais & Crèmerie";
-      if (/\b(tomate|oignon|ail|carotte|courgette|poivron|brocoli|épinard|epinard|salade|citron|avocat|pomme de terre|herbe|basilic|persil|champignon|concombre|poireau)\b/.test(s)) return "Fruits & légumes";
-      if (/\b(riz|p[aâ]tes|spaghetti|lentille|pois chiche|haricot|farine|huile|vinaigre|sauce|conserve|coulis|sel|poivre|épice|epice|avoine|noix|amande)\b/.test(s)) return "Épicerie sèche";
-      return "Autres";
     }
 
     function parseIngredientLine(line) {
@@ -769,8 +858,7 @@
             if (!ex.sources.includes(r.title)) ex.sources.push(r.title);
           } else {
             const k = ex ? `${p.key}__${r.id}` : p.key;
-            const label = p.qty !== null ? p.label : line;
-            map.set(k, { id: k, qty: p.qty !== null ? p.qty * factor : null, unit: p.unit, label, aisle: detectAisle(label), sources: [r.title] });
+            map.set(k, { id: k, qty: p.qty !== null ? p.qty * factor : null, unit: p.unit, label: p.qty !== null ? p.label : line, sources: [r.title] });
           }
         }
       }
@@ -782,15 +870,26 @@
             : `${Math.round(it.qty*10)/10} ${it.unit}`.trim();
           formatted = `${q} ${it.label}`;
         }
-        return { ...it, formatted };
+        return { ...it, formatted, aisle: getAisle(it.label) };
       });
       const checkedSet = new Set(cart.checked || []);
 
-      const grouped = new Map(AISLE_ORDER.map(a => [a, []]));
-      for (const it of items) {
-        const bucket = grouped.get(it.aisle) || grouped.get("Autres");
-        bucket.push(it);
-      }
+      const groupedHtml = AISLE_ORDER.map(aisle => {
+        const rows = items.filter(it => it.aisle === aisle);
+        if (!rows.length) return "";
+        return `
+          <h3 class="aisle-title">${esc(aisle)}</h3>
+          <ul class="shop-list">
+            ${rows.map(it => {
+              const isC = checkedSet.has(it.id);
+              return `<li class="shop-item ${isC?"checked":""}">
+                <label><input type="checkbox" data-chk="${esc(it.id)}" ${isC?"checked":""} /><span>${esc(it.formatted)}</span></label>
+                <span class="shop-src">${esc(it.sources.join(", "))}</span>
+              </li>`;
+            }).join("")}
+          </ul>
+        `;
+      }).join("");
 
       box.innerHTML = `
         <div class="cart-panel">
@@ -813,31 +912,14 @@
             `).join("")}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h2 style="margin:0;">Ingrédients par rayon (${items.length})</h2>
+            <h2 style="margin:0;">Ingrédients par rayons BXL (${items.length})</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn-ghost btn-sm" id="btn-copy-cart">Copier</button>
               <button type="button" class="btn-ghost btn-sm" id="btn-clear-checked">Retirer cochés</button>
               <button type="button" class="btn-ghost btn-sm" id="btn-clear-cart" style="color:var(--danger);">Vider</button>
             </div>
           </div>
-          ${AISLE_ORDER.map(aisle => {
-            const list = grouped.get(aisle) || [];
-            if (!list.length) return "";
-            return `
-              <div class="aisle-group">
-                <h3>${esc(aisle)} (${list.length})</h3>
-                <ul class="shop-list">
-                  ${list.map(it => {
-                    const isC = checkedSet.has(it.id);
-                    return `<li class="shop-item ${isC?"checked":""}">
-                      <label><input type="checkbox" data-chk="${esc(it.id)}" ${isC?"checked":""} /><span>${esc(it.formatted)}</span></label>
-                      <span class="shop-src">${esc(it.sources.join(", "))}</span>
-                    </li>`;
-                  }).join("")}
-                </ul>
-              </div>
-            `;
-          }).join("")}
+          ${groupedHtml}
         </div>
       `;
       box.querySelectorAll("[data-step]").forEach(btn => {
@@ -860,14 +942,12 @@
         };
       });
       document.getElementById("btn-copy-cart").onclick = async () => {
-        const lines = [];
-        for (const aisle of AISLE_ORDER) {
-          const list = grouped.get(aisle) || [];
-          if (!list.length) continue;
-          lines.push(`## ${aisle}`);
-          for (const it of list) lines.push(`${checkedSet.has(it.id)?"[x]":"[ ]"} ${it.formatted}`);
-        }
-        try { await navigator.clipboard.writeText(lines.join("\n")); setStatus("Liste par rayon copiée."); } catch {}
+        const txt = AISLE_ORDER.map(aisle => {
+          const rows = items.filter(it => it.aisle === aisle);
+          if (!rows.length) return "";
+          return `[${aisle}]\n` + rows.map(it => `${checkedSet.has(it.id)?"[x]":"[ ]"} ${it.formatted}`).join("\n");
+        }).filter(Boolean).join("\n\n");
+        try { await navigator.clipboard.writeText(txt); setStatus("Liste copiée par rayons."); } catch {}
       };
       document.getElementById("btn-clear-checked").onclick = () => { cart.checked = []; saveState(); renderCart(); };
       document.getElementById("btn-clear-cart").onclick = () => { cart = { items: {}, checked: [] }; saveState(); renderAll(); };
@@ -885,10 +965,18 @@
     function openRecipeModal(id) {
       const r = recipes.find(x => x.id === id);
       if (!r) return;
-      const h = cookedHistory[id];
+      const histLabel = formatLastCooked(id);
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-          <div>${renderSourceBadge(r.source)}<h2 style="margin-top:8px;">${esc(r.title)}</h2><p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}<span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>${h?.count ? `<span class="chip chip-hist">Fait ×${h.count}${h.lastAt ? ` · ${formatDateShort(h.lastAt)}` : ""}</span>` : ""}</p></div>
+          <div>
+            ${renderSourceBadge(r.source)}
+            <h2 style="margin-top:8px;">${esc(r.title)}</h2>
+            <p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
+              <span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
+              ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
+            </p>
+          </div>
           <button type="button" class="btn-ghost btn-sm" id="close-modal">✕</button>
         </div>
         <div class="macro-bar" style="margin-top:12px;">
@@ -917,6 +1005,7 @@
           <div class="field"><label>Source</label><select name="source">${Object.entries(SOURCES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join("")}</select></div>
           <div class="field"><label>Difficulté</label><select name="difficulty"><option value="1">1 — Facile (vert)</option><option value="2">2 — Moyen (jaune)</option><option value="3">3 — Difficile (rouge)</option></select></div>
           <div class="field"><label>Temps (min)</label><input type="number" name="timeMin" value="25" required /></div>
+          <div class="field"><label>Saisons (séparées par virgule)</label><input name="seasons" placeholder="hiver, printemps" /></div>
           <div class="field"><label>Prix min BXL (€)</label><input type="number" step="0.1" name="priceBxlMin" value="5.5" required /></div>
           <div class="field"><label>Prix max BXL (€)</label><input type="number" step="0.1" name="priceBxlMax" value="7.5" required /></div>
           <div class="field"><label>Kcal</label><input type="number" name="kcal" value="550" required /></div>
@@ -938,6 +1027,7 @@
           difficulty: Number(fd.get("difficulty")) || 1,
           timeMin: Math.max(1, Number(fd.get("timeMin")) || 20),
           servings: 2,
+          seasons: String(fd.get("seasons") || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean),
           priceBxlMin: Number(fd.get("priceBxlMin")) || 0,
           priceBxlMax: Number(fd.get("priceBxlMax")) || 0,
           favorite: false,
@@ -963,20 +1053,20 @@
     }
 
     document.getElementById("search-input").addEventListener("input", e => { searchQuery = e.target.value; renderGrid(); });
+    document.getElementById("food-filter").addEventListener("change", e => { foodFilter = e.target.value; renderGrid(); });
     document.getElementById("source-filter").addEventListener("change", e => { sourceFilter = e.target.value; renderGrid(); });
+    document.getElementById("max-time-filter").addEventListener("change", e => { maxTimeFilter = e.target.value; renderGrid(); });
+    document.getElementById("max-price-filter").addEventListener("change", e => { maxPriceFilter = e.target.value; renderGrid(); });
+    document.getElementById("diff-filter").addEventListener("change", e => { diffFilter = e.target.value; renderGrid(); });
+    document.getElementById("hide-recent-filter").addEventListener("change", e => { hideRecentFilter = e.target.checked; renderGrid(); });
     document.getElementById("sort-select").addEventListener("change", e => { sortMode = e.target.value; renderGrid(); });
     document.getElementById("btn-open-add").onclick = openAddModal;
     document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
     document.getElementById("btn-reload-base").onclick = () => loadBaseJson(true);
-    document.getElementById("btn-clear-history").onclick = () => {
-      cookedHistory = {};
-      weekState.history = [];
-      saveState();
-      renderAll();
-    };
+    document.getElementById("btn-clear-history").onclick = () => { historyMap = {}; saveState(); renderAll(); };
 
     document.getElementById("btn-export").onclick = () => {
-      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cookedHistory, cart }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart, historyMap }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = "cuisine-bxl-backup.json"; a.click(); URL.revokeObjectURL(url);
     };
@@ -990,8 +1080,8 @@
         const existing = new Map((localState.customRecipes || []).map(r => [r.id, r]));
         for (const r of incoming) { if (r?.id && r?.title) existing.set(r.id, r); }
         localState.customRecipes = [...existing.values()];
-        if (parsed?.cookedHistory && typeof parsed.cookedHistory === "object") {
-          cookedHistory = { ...cookedHistory, ...parsed.cookedHistory };
+        if (parsed?.historyMap && typeof parsed.historyMap === "object") {
+          historyMap = { ...historyMap, ...parsed.historyMap };
         }
         mergeCatalog(); saveState(); renderAll();
         setStatus(`Fusion terminée (${incoming.length} recette(s) traitée(s)).`);
