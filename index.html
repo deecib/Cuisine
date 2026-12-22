@@ -70,8 +70,8 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
-    .search-row input[type="search"] { flex: 1; }
+    .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .search-row input[type="search"] { flex: 1; min-width: 190px; }
     details.filters-drawer {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -96,6 +96,10 @@
       gap: 8px;
       margin-top: 10px;
       align-items: center;
+    }
+    .pantry-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
     }
     .check-inline {
       display: inline-flex; align-items: center; gap: 6px;
@@ -200,9 +204,9 @@
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
     }
     .cart-panel { display: flex; flex-direction: column; gap: 14px; }
-    .cart-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .cart-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
-    .stat-box strong { display: block; font-size: 1.12rem; color: var(--accent-dark); }
+    .stat-box strong { display: block; font-size: 1.08rem; color: var(--accent-dark); }
     .stat-box span { font-size: 0.78rem; color: var(--muted); }
     .cart-recipes { display: flex; flex-direction: column; gap: 8px; }
     .cart-rcp-row {
@@ -220,6 +224,11 @@
     .shop-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
     .shop-item.checked label { text-decoration: line-through; color: var(--muted); }
     .shop-src { font-size: 0.74rem; color: var(--muted); }
+    .timer-box {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px; padding: 10px 12px; margin-top: 12px;
+    }
+    .timer-readout { font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--accent-dark); min-width: 72px; }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none;
       align-items: center; justify-content: center; padding: 14px; z-index: 50;
@@ -263,7 +272,7 @@
 
         <details class="filters-drawer" id="filters-drawer">
           <summary>
-            <span id="drawer-summary-label">Filtres & tri</span>
+            <span id="drawer-summary-label">Filtres, garde-manger & tri</span>
             <span style="font-size:0.78rem;color:var(--muted);">▾</span>
           </summary>
           <div class="drawer-grid">
@@ -296,6 +305,7 @@
             </select>
             <select id="sort-select" aria-label="Trier par">
               <option value="default">Tri par défaut</option>
+              <option value="pantryDesc">Garde-manger d'abord</option>
               <option value="nutriAsc">Meilleur Nutri-Score (A → E)</option>
               <option value="seasonFirst">Saison d'abord</option>
               <option value="priceAsc">Prix croissant (€)</option>
@@ -308,6 +318,7 @@
               <span>Masquer vus récemment</span>
             </label>
           </div>
+          <div class="pantry-bar" id="pantry-bar" aria-label="Garde-manger rapide"></div>
         </details>
 
         <div class="grid-recipes" id="recipes-grid"></div>
@@ -340,6 +351,7 @@
     const CART_KEY = "cuisine_bxl_cart_v1";
     const WEEK_KEY = "cuisine_bxl_week_v1";
     const HIST_KEY = "cuisine_bxl_history_v1";
+    const PANTRY_KEY = "cuisine_bxl_pantry_v1";
 
     const SOURCES = {
       hellofresh: { name: "HelloFresh", abbr: "HF", color: "#15803d", bg: "#dcfce7", text: "#14532d" },
@@ -381,6 +393,15 @@
       ["poulet", "Poulet"],
       ["boeuf", "Bœuf"],
       ["vegetarien", "Végétarien"]
+    ];
+
+    const PANTRY_ITEMS = [
+      ["riz", "Riz", /\b(riz|quinoa|boulgour|semoule)\b/i],
+      ["pates", "Pâtes", /\b(pâtes|pates|spaghetti|penne|nouilles)\b/i],
+      ["oeufs", "Œufs", /\b(œuf|oeuf|oeufs)\b/i],
+      ["oignons", "Oignons/Ail", /\b(oignon|ail|échalote|echalote)\b/i],
+      ["legumineuses", "Légumineuses", /\b(lentille|pois chiche|haricot)\b/i],
+      ["surgeles", "Surgelés", /\b(surgelé|surgele|petits pois)\b/i]
     ];
 
     const AISLE_ORDER = [
@@ -426,6 +447,7 @@
     let localState = readJson(LOCAL_KEY, { customRecipes: [], favorites: {}, deletedIds: [] });
     let cart = readJson(CART_KEY, { items: {}, checked: [] });
     let historyMap = readJson(HIST_KEY, {});
+    let pantrySet = new Set(readJson(PANTRY_KEY, []));
     let weekState = {
       count: rawWeek.count ?? 5,
       tags: Array.isArray(rawWeek.tags)
@@ -441,7 +463,7 @@
 
     let recipes = [];
     let activeTabs = new Set(["all"]);
-    let pillMode = "any"; // "any" (OU) | "all" (ET)
+    let pillMode = "any";
     let searchQuery = "";
     let sourceFilter = "ALL";
     let nutriFilter = "ALL";
@@ -450,6 +472,20 @@
     let diffFilter = "ALL";
     let hideRecentFilter = false;
     let sortMode = "default";
+
+    let timerSec = 0;
+    let timerInterval = null;
+    let wakeLockSentinel = null;
+
+    function pantryMatchCount(r) {
+      if (!pantrySet.size) return 0;
+      const hay = `${r.title || ""} ${(r.ingredients || []).join(" ")}`;
+      let n = 0;
+      for (const [key, , rx] of PANTRY_ITEMS) {
+        if (pantrySet.has(key) && rx.test(hay)) n++;
+      }
+      return n;
+    }
 
     function computeNutriScore(r) {
       const explicit = String(r?.nutriScore || "").trim().toUpperCase();
@@ -630,13 +666,34 @@
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
         localStorage.setItem(WEEK_KEY, JSON.stringify(weekState));
         localStorage.setItem(HIST_KEY, JSON.stringify(historyMap));
+        localStorage.setItem(PANTRY_KEY, JSON.stringify([...pantrySet]));
       } catch {}
-      setStatus(`Saison : ${currentSeason} · Socle : ${baseRecipes.length} · Perso : ${(localState.customRecipes || []).length} · Historique : ${Object.keys(historyMap || {}).length}.`);
+      setStatus(`Saison : ${currentSeason} · Socle : ${baseRecipes.length} · Perso : ${(localState.customRecipes || []).length} · Garde-manger : ${pantrySet.size} · Historique : ${Object.keys(historyMap || {}).length}.`);
     }
 
     function renderSourceBadge(sourceKey) {
       const s = SOURCES[sourceKey] || SOURCES.perso;
       return `<span class="source-badge" style="background:${s.bg};color:${s.text};"><span class="source-dot" style="background:${s.color};">${esc(s.abbr)}</span>${esc(s.name)}</span>`;
+    }
+
+    function renderPantryBar() {
+      const bar = document.getElementById("pantry-bar");
+      if (!bar) return;
+      bar.innerHTML = `<span style="font-size:0.78rem;font-weight:800;color:var(--muted);">Garde-manger :</span>` +
+        PANTRY_ITEMS.map(([k, lbl]) => `
+          <label class="tag-check" style="padding:4px 9px;font-size:0.76rem;">
+            <input type="checkbox" data-pantry="${k}" ${pantrySet.has(k) ? "checked" : ""} />
+            <span>${esc(lbl)}</span>
+          </label>
+        `).join("");
+      bar.querySelectorAll("[data-pantry]").forEach(chk => {
+        chk.onchange = () => {
+          if (chk.checked) pantrySet.add(chk.dataset.pantry);
+          else pantrySet.delete(chk.dataset.pantry);
+          saveState();
+          renderGrid();
+        };
+      });
     }
 
     function getBasePoolForFacet(skipFacet, extraTabs = null) {
@@ -688,10 +745,11 @@
         maxPriceFilter !== "ALL",
         diffFilter !== "ALL",
         sortMode !== "default",
-        hideRecentFilter
+        hideRecentFilter,
+        pantrySet.size > 0
       ].filter(Boolean).length;
       const lbl = document.getElementById("drawer-summary-label");
-      if (lbl) lbl.textContent = activeCount ? `Filtres & tri (${activeCount} actif${activeCount > 1 ? "s" : ""})` : "Filtres & tri";
+      if (lbl) lbl.textContent = activeCount ? `Filtres, garde-manger & tri (${activeCount})` : "Filtres, garde-manger & tri";
       const resetBtn = document.getElementById("btn-reset-filters");
       const hasAny = activeCount > 0 || Boolean(searchQuery.trim()) || !(activeTabs.size === 1 && activeTabs.has("all"));
       if (resetBtn) resetBtn.style.display = hasAny ? "" : "none";
@@ -699,7 +757,8 @@
 
     function getFilteredRecipes() {
       let list = getBasePoolForFacet(null);
-      if (sortMode === "nutriAsc") list = [...list].sort((a, b) => nutriRank(computeNutriScore(a)) - nutriRank(computeNutriScore(b)));
+      if (sortMode === "pantryDesc") list = [...list].sort((a, b) => pantryMatchCount(b) - pantryMatchCount(a));
+      else if (sortMode === "nutriAsc") list = [...list].sort((a, b) => nutriRank(computeNutriScore(a)) - nutriRank(computeNutriScore(b)));
       else if (sortMode === "seasonFirst") list = [...list].sort((a, b) => Number(isSeasonal(b)) - Number(isSeasonal(a)));
       else if (sortMode === "priceAsc") list = [...list].sort((a, b) => a.priceBxlMin - b.priceBxlMin);
       else if (sortMode === "timeAsc") list = [...list].sort((a, b) => a.timeMin - b.timeMin);
@@ -770,11 +829,11 @@
       };
     }
 
-    function addToCart(id, delta = 1) {
+    function addToCart(id, multiplier = 1) {
       const r = recipes.find(x => x.id === id);
       if (!r) return;
       const base = Math.max(1, Number(r.servings) || 2);
-      const next = (Number(cart.items[id]) || 0) + delta * base;
+      const next = (Number(cart.items[id]) || 0) + multiplier * base;
       if (next <= 0) delete cart.items[id];
       else cart.items[id] = next;
       saveState();
@@ -811,7 +870,8 @@
         const recentPenalty = isRecent(r.id, 14) ? 0.9 : (historyMap[r.id] ? 0.35 : 0);
         const seasonBonus = isSeasonal(r) ? 0.25 : 0;
         const favBonus = r.favorite ? 0.3 : 0;
-        return { r, score: Math.random() + seasonBonus + favBonus - famPenalty - recentPenalty };
+        const pantryBonus = pantryMatchCount(r) * 0.2;
+        return { r, score: Math.random() + seasonBonus + favBonus + pantryBonus - famPenalty - recentPenalty };
       }).sort((a, b) => b.score - a.score);
       return scored[0].r;
     }
@@ -856,6 +916,7 @@
     function renderGrid() {
       syncDynamicSourceFilter();
       renderTabs();
+      renderPantryBar();
       updateDrawerSummary();
       const grid = document.getElementById("recipes-grid");
       const list = getFilteredRecipes();
@@ -867,6 +928,7 @@
         const inCart = Boolean(cart.items[r.id]);
         const histLabel = formatLastCooked(r.id);
         const seasonal = isSeasonal(r);
+        const pHits = pantryMatchCount(r);
         return `
           <article class="rcp-card">
             <div>
@@ -880,6 +942,7 @@
               <div class="meta-row" style="margin-top:8px;">
                 <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
                 ${seasonal ? `<span class="chip chip-accent">Saison</span>` : ""}
+                ${pHits ? `<span class="chip chip-accent">Placard ${pHits}/${pantrySet.size}</span>` : ""}
                 ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
               </div>
               <div class="macro-bar" style="margin-top:10px;">
@@ -891,6 +954,7 @@
               <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>
+                <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double (restes)">×2</button>
                 <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses"}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
               </div>
@@ -908,6 +972,7 @@
         };
       });
       grid.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
+      grid.querySelectorAll("[data-batch]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.batch, 2); });
       grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
       grid.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
     }
@@ -917,10 +982,24 @@
       const items = (weekState.ids || []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
       const minB = items.reduce((s, r) => s + (Number(r.priceBxlMin) || 0), 0);
       const maxB = items.reduce((s, r) => s + (Number(r.priceBxlMax) || 0), 0);
+      const avgKcal = items.length ? Math.round(items.reduce((s, r) => s + (Number(r.macros?.kcal) || 0), 0) / items.length) : 0;
+      const avgProt = items.length ? Math.round(items.reduce((s, r) => s + (Number(r.macros?.p) || 0), 0) / items.length) : 0;
+      const nutriSummary = items.length
+        ? [...items.reduce((m, r) => { const g = computeNutriScore(r); m.set(g, (m.get(g) || 0) + 1); return m; }, new Map())]
+            .sort((a, b) => nutriRank(a[0]) - nutriRank(b[0]))
+            .map(([g, n]) => `${g}×${n}`).join(" · ")
+        : "—";
       const selectedTags = weekState.tags || [];
 
       box.innerHTML = `
         <div class="week-box">
+          <div class="cart-summary">
+            <div class="stat-box"><strong>~${minB.toFixed(2)}–${maxB.toFixed(2)} €</strong><span>Budget estimé</span></div>
+            <div class="stat-box"><strong>${avgKcal} kcal</strong><span>Moyenne / plat</span></div>
+            <div class="stat-box"><strong>${avgProt} g</strong><span>Protéines moy.</span></div>
+            <div class="stat-box"><strong>${esc(nutriSummary)}</strong><span>Nutri-Score</span></div>
+          </div>
+
           <div class="week-controls">
             <div class="field">
               <label>Nombre de plats</label>
@@ -966,7 +1045,7 @@
           ${weekFallbackNotice ? `<div class="warn-box">Aucune recette ne combinait exactement ces envies et contraintes : proposition complétée avec anti-doublon sur le reste du catalogue.</div>` : ""}
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <span class="price-tag">Budget semaine estimé : ~${minB.toFixed(2)}–${maxB.toFixed(2)} €</span>
+            <span class="sub">Batch cooking : envoie la sélection, puis ajuste avec ×2 dans Courses.</span>
             <button type="button" class="btn btn-primary btn-sm" id="wk-to-cart">Envoyer la sélection en courses</button>
           </div>
 
@@ -1162,19 +1241,46 @@
       document.getElementById("btn-clear-cart").onclick = () => { cart = { items: {}, checked: [] }; saveState(); renderAll(); };
     }
 
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch {}
+        wakeLockSentinel = null;
+      }
+    }
+
     function openModal(html) {
       const box = document.getElementById("modal-content");
       const bd = document.getElementById("modal-backdrop");
       box.innerHTML = html;
       bd.classList.add("open");
-      box.querySelector("#close-modal")?.addEventListener("click", () => bd.classList.remove("open"));
+      box.querySelector("#close-modal")?.addEventListener("click", closeModal);
     }
-    function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
+
+    function closeModal() {
+      stopTimer();
+      releaseWakeLock();
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
 
     function openRecipeModal(id) {
       const r = recipes.find(x => x.id === id);
       if (!r) return;
+      stopTimer();
+      const stepText = (r.steps || []).join(" ");
+      const foundMin = Number((stepText.match(/(\d+)\s*min/i) || [])[1]) || Number(r.timeMin) || 10;
+      timerSec = foundMin * 60;
       const histLabel = formatLastCooked(id);
+
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
           <div>
@@ -1188,6 +1294,15 @@
           </div>
           <button type="button" class="btn-ghost btn-sm" id="close-modal">✕</button>
         </div>
+
+        <div class="timer-box">
+          <span class="timer-readout" id="cook-timer">${formatTimer(timerSec)}</span>
+          <button type="button" class="btn btn-primary btn-sm" id="t-toggle">Démarrer</button>
+          <button type="button" class="btn-ghost btn-sm" id="t-plus5">+5 min</button>
+          <button type="button" class="btn-ghost btn-sm" id="t-reset">Reset</button>
+          <button type="button" class="btn-ghost btn-sm" id="t-wakelock">Écran actif : OFF</button>
+        </div>
+
         <div class="macro-bar" style="margin-top:12px;">
           <div><strong>${r.macros?.kcal ?? 0}</strong>kcal</div><div><strong>${r.macros?.p ?? 0} g</strong>Prot.</div>
           <div><strong>${r.macros?.c ?? 0} g</strong>Gluc.</div><div><strong>${r.macros?.f ?? 0} g</strong>Lip.</div>
@@ -1197,11 +1312,55 @@
         <h2 style="margin-top:14px;">Étapes</h2><ol>${(r.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="m-cart">+ Courses</button>
+          <button type="button" class="btn-ghost" id="m-batch">×2 Restes</button>
           <button type="button" class="btn-ghost" id="m-cooked">Marquer fait</button>
           <button type="button" class="btn-ghost" id="m-fav">${r.favorite ? "Retirer favori" : "Favori ★"}</button>
         </div>
       `);
+
+      const readout = document.getElementById("cook-timer");
+      const toggleBtn = document.getElementById("t-toggle");
+      toggleBtn.onclick = () => {
+        if (timerInterval) {
+          stopTimer();
+          toggleBtn.textContent = "Reprendre";
+          return;
+        }
+        toggleBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          if (timerSec <= 1) {
+            timerSec = 0;
+            readout.textContent = "00:00";
+            stopTimer();
+            toggleBtn.textContent = "Fini !";
+            try { navigator.vibrate?.([200, 100, 200]); } catch {}
+            return;
+          }
+          timerSec--;
+          readout.textContent = formatTimer(timerSec);
+        }, 1000);
+      };
+      document.getElementById("t-plus5").onclick = () => { timerSec += 300; readout.textContent = formatTimer(timerSec); };
+      document.getElementById("t-reset").onclick = () => { stopTimer(); timerSec = foundMin * 60; readout.textContent = formatTimer(timerSec); toggleBtn.textContent = "Démarrer"; };
+      const wlBtn = document.getElementById("t-wakelock");
+      wlBtn.onclick = async () => {
+        if (wakeLockSentinel) {
+          await releaseWakeLock();
+          wlBtn.textContent = "Écran actif : OFF";
+          return;
+        }
+        try {
+          if ("wakeLock" in navigator) {
+            wakeLockSentinel = await navigator.wakeLock.request("screen");
+            wlBtn.textContent = "Écran actif : ON";
+          } else {
+            wlBtn.textContent = "Non supporté";
+          }
+        } catch { wlBtn.textContent = "Écran actif : OFF"; }
+      };
+
       document.getElementById("m-cart").onclick = () => { addToCart(id, 1); closeModal(); };
+      document.getElementById("m-batch").onclick = () => { addToCart(id, 2); closeModal(); };
       document.getElementById("m-cooked").onclick = () => { markCooked(id); openRecipeModal(id); };
       document.getElementById("m-fav").onclick = () => { localState.favorites[id] = !r.favorite; mergeCatalog(); saveState(); renderAll(); openRecipeModal(id); };
     }
@@ -1265,6 +1424,7 @@
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeTabs = new Set(["all"]);
       pillMode = "any";
+      pantrySet.clear();
       sourceFilter = "ALL";
       nutriFilter = "ALL";
       maxTimeFilter = "ALL";
@@ -1297,7 +1457,7 @@
     document.getElementById("btn-clear-history").onclick = () => { historyMap = {}; saveState(); renderAll(); };
 
     document.getElementById("btn-export").onclick = () => {
-      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart, historyMap }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart, historyMap, pantry: [...pantrySet] }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = "cuisine-bxl-backup.json"; a.click(); URL.revokeObjectURL(url);
     };
@@ -1314,6 +1474,9 @@
         if (parsed?.historyMap && typeof parsed.historyMap === "object") {
           historyMap = { ...historyMap, ...parsed.historyMap };
         }
+        if (Array.isArray(parsed?.pantry)) {
+          pantrySet = new Set(parsed.pantry);
+        }
         mergeCatalog(); saveState(); renderAll();
         setStatus(`Fusion terminée (${incoming.length} recette(s) traitée(s)).`);
       } catch { alert("Fichier JSON invalide."); }
@@ -1326,7 +1489,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=4").catch(() => {});
       });
     }
   </script>
