@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0f766e" />
-  <title>Cuisine BXL — Recettes, Macros & Courses</title>
+  <title>Cuisine BXL — Recettes, Semaine & Courses</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -26,7 +26,7 @@
       color: var(--text);
       padding: 14px;
     }
-    .app { max-width: 960px; margin: 0 auto; }
+    .app { max-width: 980px; margin: 0 auto; }
     header, .card {
       background: var(--card);
       border-radius: 18px;
@@ -37,12 +37,7 @@
     h1 { margin: 0 0 4px; font-size: 1.38rem; }
     h2 { margin: 0 0 10px; font-size: 1.08rem; }
     .sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab {
       border: 1px solid var(--border);
       background: var(--card);
@@ -53,20 +48,10 @@
       font-size: 0.84rem;
       cursor: pointer;
     }
-    .tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
     .toolbar input[type="search"] { flex: 1; min-width: 200px; }
-    .toolbar select { max-width: 210px; }
+    .toolbar select, .toolbar input[type="number"] { max-width: 210px; }
     input, select, textarea {
       width: 100%;
       padding: 9px 12px;
@@ -78,14 +63,7 @@
       font-family: inherit;
     }
     textarea { min-height: 76px; resize: vertical; }
-    .btn {
-      border: 0;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
+    .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-ghost {
       border: 1px solid var(--border);
@@ -98,11 +76,7 @@
       cursor: pointer;
     }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
-    .grid-recipes {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 12px;
-    }
+    .grid-recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
     .rcp-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -113,168 +87,75 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .rcp-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .rcp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .rcp-title { font-weight: 800; font-size: 0.98rem; line-height: 1.25; }
-    .fav-btn {
-      border: 0;
-      background: transparent;
-      font-size: 1.25rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 2px 4px;
-      color: #94a3b8;
-    }
+    .fav-btn { border: 0; background: transparent; font-size: 1.25rem; cursor: pointer; line-height: 1; padding: 2px 4px; color: #94a3b8; }
     .fav-btn.on { color: var(--gold); }
     .source-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.74rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px; border: 1px solid rgba(15, 23, 42, 0.08);
     }
     .source-dot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      color: #fff;
-      font-size: 0.6rem;
-      font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 999px; color: #fff; font-size: 0.6rem; font-weight: 900;
     }
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .chip {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #334155;
-    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .chip { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
     .chip-accent { background: var(--accent-soft); color: var(--accent-dark); }
     .macro-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 6px;
-      text-align: center;
-      font-size: 0.73rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 6px; text-align: center; font-size: 0.73rem;
     }
     .macro-bar strong { display: block; font-size: 0.82rem; color: var(--text); }
-    .price-tag {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
+    .price-tag { font-size: 0.82rem; font-weight: 800; color: var(--accent-dark); }
     .rcp-actions { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .week-box { display: flex; flex-direction: column; gap: 12px; }
+    .week-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
+    }
+    .week-slot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
+    }
     .cart-panel { display: flex; flex-direction: column; gap: 14px; }
-    .cart-summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-    .stat-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-    }
+    .cart-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
     .stat-box strong { display: block; font-size: 1.12rem; color: var(--accent-dark); }
     .stat-box span { font-size: 0.78rem; color: var(--muted); }
     .cart-recipes { display: flex; flex-direction: column; gap: 8px; }
     .cart-rcp-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;
     }
     .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
     .qty-ctrl span { min-width: 58px; text-align: center; font-weight: 700; font-size: 0.84rem; }
     .shop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .shop-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; font-size: 0.9rem;
     }
-    .shop-item label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
-      flex: 1;
-    }
+    .shop-item label { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; cursor: pointer; flex: 1; }
     .shop-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
     .shop-item.checked label { text-decoration: line-through; color: var(--muted); }
     .shop-src { font-size: 0.74rem; color: var(--muted); }
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff;
-      border-radius: 20px;
-      max-width: 640px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-      max-height: 90vh;
-      overflow-y: auto;
+      background: #fff; border-radius: 20px; max-width: 640px; width: 100%; padding: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); max-height: 90vh; overflow-y: auto;
     }
-    .grid-form {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .grid-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
     label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     ul, ol { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.45; }
-    .note-box {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
+    .note-box { margin-top: 10px; font-size: 0.8rem; color: var(--muted); background: #f8fafc; border-radius: 10px; padding: 8px 10px; }
     .empty { color: var(--muted); text-align: center; padding: 24px 0; grid-column: 1 / -1; }
     .backup-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   </style>
@@ -285,7 +166,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
           <h1>Cuisine BXL</h1>
-          <p class="sub">Recettes multi-sources · Liste de courses · Macros & micros · Budget Bruxelles</p>
+          <p class="sub">Socle recipes.json · Propositions hebdo · Liste de courses · Budget Bruxelles</p>
         </div>
         <button class="btn btn-primary" id="btn-open-add" type="button">+ Ajouter une recette</button>
       </div>
@@ -296,9 +177,7 @@
       <div id="catalog-view">
         <div class="toolbar">
           <input type="search" id="search-input" placeholder="Rechercher un plat, un ingrédient, une source..." />
-          <select id="source-filter" aria-label="Filtrer par source">
-            <option value="ALL">Toutes les sources</option>
-          </select>
+          <select id="source-filter" aria-label="Filtrer par source"><option value="ALL">Toutes les sources</option></select>
           <select id="sort-select" aria-label="Trier par">
             <option value="default">Tri par défaut</option>
             <option value="priceAsc">Prix croissant (€)</option>
@@ -309,6 +188,7 @@
         </div>
         <div class="grid-recipes" id="recipes-grid"></div>
       </div>
+      <div id="week-view" style="display:none;"></div>
       <div id="cart-view" style="display:none;"></div>
     </section>
 
@@ -316,12 +196,12 @@
       <div class="backup-row">
         <button class="btn-ghost" id="btn-export" type="button">Exporter JSON</button>
         <label class="btn-ghost" style="cursor:pointer;">
-          Importer JSON
+          Fusionner JSON
           <input type="file" id="file-import" accept="application/json" style="display:none;" />
         </label>
-        <button class="btn-ghost" id="btn-reset" type="button">Réinitialiser catalogue</button>
+        <button class="btn-ghost" id="btn-reload-base" type="button">Recharger recipes.json</button>
       </div>
-      <div class="note-box" id="status-box">Stockage local : cuisine_bxl_v1 · Prix indicatifs basés sur des moyennes Colruyt / Delhaize / Carrefour / Lidl à Bruxelles.</div>
+      <div class="note-box" id="status-box">Chargement du socle recipes.json...</div>
     </section>
   </div>
 
@@ -330,8 +210,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "cuisine_bxl_v1";
+    const CACHE_KEY = "cuisine_bxl_cache_v3";
+    const LOCAL_KEY = "cuisine_bxl_local_v3";
     const CART_KEY = "cuisine_bxl_cart_v1";
+    const WEEK_KEY = "cuisine_bxl_week_v1";
 
     const SOURCES = {
       hellofresh: { name: "HelloFresh", abbr: "HF", color: "#15803d", bg: "#dcfce7", text: "#14532d" },
@@ -345,6 +227,7 @@
 
     const TABS = [
       ["all", "Toutes"],
+      ["week", "Semaine"],
       ["cart", "Courses"],
       ["fav", "Favorites ★"],
       ["boeuf", "Bœuf"],
@@ -356,314 +239,71 @@
       ["rapide", "Facile & rapide"]
     ];
 
-    const SEED_RECIPES = [
-      {
-        id: "r1",
-        title: "Poulet teriyaki, riz basmati & brocoli",
-        source: "hellofresh",
-        timeMin: 25,
-        servings: 2,
-        priceBxlMin: 6.2,
-        priceBxlMax: 7.8,
-        favorite: true,
-        tags: ["poulet", "masse", "seche", "rapide"],
-        macros: { kcal: 615, p: 46, c: 72, f: 14 },
-        micros: { fibres: "6 g", fer: "2.4 mg", potassium: "890 mg", vitC: "95 mg" },
-        ingredients: ["300 g filet de poulet", "150 g riz basmati", "250 g brocoli", "3 c.s. sauce soja", "1 c.s. miel", "1 gousse d'ail", "1 c.s. huile de sésame"],
-        steps: ["Cuire le riz basmati 11 min dans l'eau bouillante salée.", "Couper le brocoli en fleurettes et le cuire à la vapeur ou poêler 5 min.", "Dorer les dés de poulet dans un filet d'huile, ajouter ail, sauce soja et miel.", "Napper 2 min à feu vif puis servir avec le riz et le brocoli."]
-      },
-      {
-        id: "r2",
-        title: "Bowl bœuf haché façon coréenne (Bulgogi)",
-        source: "hellofresh",
-        timeMin: 20,
-        servings: 2,
-        priceBxlMin: 6.8,
-        priceBxlMax: 8.6,
-        favorite: false,
-        tags: ["boeuf", "masse", "rapide"],
-        macros: { kcal: 680, p: 41, c: 74, f: 22 },
-        micros: { fibres: "5 g", fer: "3.9 mg", potassium: "760 mg", vitB12: "3.2 µg" },
-        ingredients: ["250 g haché de bœuf 5% ou 15%", "150 g riz jasmin", "2 carottes", "3 c.s. sauce soja", "1 c.c. gingembre râpé", "1 c.c. cassonade", "2 oignons jeunes"],
-        steps: ["Cuire le riz jasmin selon les indications du paquet.", "Râper les carottes et émincer les oignons jeunes.", "Faire revenir le bœuf haché 5 min avec l'ail, le gingembre, la sauce soja et la cassonade.", "Dresser en bowl avec le riz, les carottes et le bœuf."]
-      },
-      {
-        id: "r3",
-        title: "Pâtes complètes au poulet, citron & épinards",
-        source: "hellofresh",
-        timeMin: 20,
-        servings: 2,
-        priceBxlMin: 5.5,
-        priceBxlMax: 7.0,
-        favorite: false,
-        tags: ["poulet", "seche", "rapide"],
-        macros: { kcal: 540, p: 44, c: 62, f: 11 },
-        micros: { fibres: "8 g", fer: "3.6 mg", potassium: "820 mg", vitK: "310 µg" },
-        ingredients: ["180 g penne complètes", "280 g blanc de poulet", "150 g épinards frais", "1 citron", "100 ml crème légère 4%", "1 gousse d'ail"],
-        steps: ["Cuire les pâtes complètes al dente.", "Saisir le poulet en lanières avec l'ail.", "Ajouter les épinards, le zeste/jus de citron et la crème légère.", "Mélanger avec les pâtes et un peu d'eau de cuisson."]
-      },
-      {
-        id: "r4",
-        title: "Chili con carne express (bœuf & haricots rouges)",
-        source: "marmiton",
-        timeMin: 30,
-        servings: 2,
-        priceBxlMin: 5.2,
-        priceBxlMax: 6.9,
-        favorite: true,
-        tags: ["boeuf", "masse", "seche", "rapide"],
-        macros: { kcal: 590, p: 42, c: 64, f: 15 },
-        micros: { fibres: "14 g", fer: "5.4 mg", potassium: "1120 mg", vitC: "42 mg" },
-        ingredients: ["250 g bœuf haché maigre", "250 g haricots rouges cuits", "400 g tomates concassées", "1 oignon", "1 c.c. cumin", "1 c.c. paprika fumé"],
-        steps: ["Émincer et faire suer l'oignon dans un peu d'huile d'olive.", "Ajouter le bœuf haché et les épices, saisir 5 min.", "Verser les tomates concassées et les haricots rouges égouttés.", "Laisser mijoter 15 min à feu doux."]
-      },
-      {
-        id: "r5",
-        title: "Dahl de lentilles corail au lait de coco léger",
-        source: "marmiton",
-        timeMin: 25,
-        servings: 2,
-        priceBxlMin: 3.8,
-        priceBxlMax: 5.1,
-        favorite: false,
-        tags: ["vegetarien", "seche", "rapide"],
-        macros: { kcal: 470, p: 24, c: 68, f: 10 },
-        micros: { fibres: "13 g", fer: "6.1 mg", potassium: "940 mg", folate: "220 µg" },
-        ingredients: ["180 g lentilles corail", "200 ml lait de coco léger", "400 g pulpe de tomate", "1 oignon", "1 c.s. curry", "1 gousse d'ail"],
-        steps: ["Rincer les lentilles corail.", "Faire revenir l'oignon, l'ail et le curry 2 min.", "Ajouter les lentilles, la pulpe de tomate et le lait de coco léger.", "Cuire 18 min en remuant régulièrement."]
-      },
-      {
-        id: "r6",
-        title: "Poulet basquaise traditionnel",
-        source: "750g",
-        timeMin: 40,
-        servings: 2,
-        priceBxlMin: 6.4,
-        priceBxlMax: 8.2,
-        favorite: false,
-        tags: ["poulet", "seche"],
-        macros: { kcal: 465, p: 43, c: 28, f: 18 },
-        micros: { fibres: "6 g", fer: "2.2 mg", potassium: "910 mg", vitC: "120 mg" },
-        ingredients: ["300 g hauts de cuisse ou filets de poulet", "2 poivrons (rouge & vert)", "400 g tomates concassées", "1 oignon", "1 gousse d'ail", "Piment d'Espelette"],
-        steps: ["Dorer le poulet puis le réserver.", "Faire revenir oignon, ail et poivrons émincés 8 min.", "Ajouter les tomates concassées, le poulet et le piment.", "Mijoter 25 min à couvert."]
-      },
-      {
-        id: "r7",
-        title: "Gnocchis poêlés, pesto vert, tomates cerises & burrata",
-        source: "750g",
-        timeMin: 15,
-        servings: 2,
-        priceBxlMin: 5.9,
-        priceBxlMax: 7.9,
-        favorite: false,
-        tags: ["vegetarien", "plaisir", "masse", "rapide"],
-        macros: { kcal: 760, p: 24, c: 78, f: 38 },
-        micros: { fibres: "5 g", fer: "1.9 mg", potassium: "620 mg", calcium: "360 mg" },
-        ingredients: ["400 g gnocchis frais", "2 c.s. pesto vert", "150 g tomates cerises", "1 burrata", "Poignée de roquette"],
-        steps: ["Poêler les gnocchis 6 min dans un filet d'huile d'olive jusqu'à coloration.", "Ajouter les tomates cerises coupées en deux et le pesto.", "Servir avec la burrata déchirée et la roquette."]
-      },
-      {
-        id: "r8",
-        title: "Bavette de bœuf, pommes de terre rôties & haricots verts",
-        source: "delhaize",
-        timeMin: 30,
-        servings: 2,
-        priceBxlMin: 7.8,
-        priceBxlMax: 10.2,
-        favorite: false,
-        tags: ["boeuf", "masse", "seche"],
-        macros: { kcal: 560, p: 42, c: 48, f: 20 },
-        micros: { fibres: "7 g", fer: "4.6 mg", potassium: "1180 mg", vitB12: "3.5 µg" },
-        ingredients: ["280 g bavette de bœuf", "400 g pommes de terre", "250 g haricots verts", "1 échalote", "1 c.s. huile d'olive"],
-        steps: ["Couper les pommes de terre en dés et les rôtir 25 min au four à 200°C.", "Cuire les haricots verts 8 min à l'eau bouillante.", "Saisir la bavette 2 min par face selon la cuisson souhaitée.", "Servir avec une échalote poêlée."]
-      },
-      {
-        id: "r9",
-        title: "Pâtes bolognaise maison (version riche en protéines)",
-        source: "colruyt",
-        timeMin: 35,
-        servings: 2,
-        priceBxlMin: 4.8,
-        priceBxlMax: 6.4,
-        favorite: false,
-        tags: ["boeuf", "plaisir", "masse"],
-        macros: { kcal: 695, p: 44, c: 82, f: 18 },
-        micros: { fibres: "7 g", fer: "4.2 mg", potassium: "950 mg", vitA: "480 µg" },
-        ingredients: ["250 g bœuf haché", "200 g spaghettis", "400 g passata de tomate", "1 carotte", "1 oignon", "Origan, basilic"],
-        steps: ["Faire revenir l'oignon et la carotte râpée.", "Ajouter le bœuf haché et émietter à la cuisson.", "Verser la passata et les herbes, mijoter 20 min.", "Servir sur les spaghettis cuits al dente."]
-      },
-      {
-        id: "r10",
-        title: "Wraps poulet grillé, avocat & yaourt grec",
-        source: "cuisineaz",
-        timeMin: 15,
-        servings: 2,
-        priceBxlMin: 5.4,
-        priceBxlMax: 6.9,
-        favorite: false,
-        tags: ["poulet", "seche", "rapide"],
-        macros: { kcal: 510, p: 40, c: 42, f: 19 },
-        micros: { fibres: "7 g", fer: "2.1 mg", potassium: "730 mg", vitE: "2.3 mg" },
-        ingredients: ["2 grandes tortillas blé complet", "250 g blanc de poulet", "1 avocat mûr", "100 g yaourt grec 0%", "Salade, tomate", "Jus de citron"],
-        steps: ["Griller le poulet en dés avec paprika et sel.", "Écraser l'avocat avec le yaourt grec et un filet de citron.", "Garnir les tortillas de sauce, poulet, salade et tomate.", "Rouler bien serré et couper en deux."]
-      },
-      {
-        id: "r11",
-        title: "Omelette complète fromage, épinards & pain complet",
-        source: "cuisineaz",
-        timeMin: 10,
-        servings: 1,
-        priceBxlMin: 2.5,
-        priceBxlMax: 3.4,
-        favorite: false,
-        tags: ["vegetarien", "seche", "rapide"],
-        macros: { kcal: 445, p: 32, c: 28, f: 22 },
-        micros: { fibres: "5 g", fer: "3.1 mg", potassium: "540 mg", calcium: "290 mg" },
-        ingredients: ["3 œufs", "60 g épinards frais", "30 g fromage râpé ou feta", "2 tranches pain complet"],
-        steps: ["Battre les œufs avec sel et poivre.", "Faire tomber les épinards 2 min dans une poêle chaude.", "Verser les œufs, ajouter le fromage et cuire 3-4 min.", "Servir avec le pain complet grillé."]
-      },
-      {
-        id: "r12",
-        title: "Burger maison bœuf, cheddar & frites de patate douce",
-        source: "delhaize",
-        timeMin: 30,
-        servings: 2,
-        priceBxlMin: 7.2,
-        priceBxlMax: 9.4,
-        favorite: false,
-        tags: ["boeuf", "plaisir", "masse"],
-        macros: { kcal: 820, p: 45, c: 76, f: 35 },
-        micros: { fibres: "8 g", fer: "4.5 mg", potassium: "1050 mg", vitA: "1100 µg" },
-        ingredients: ["2 pains burger briochés", "2 steaks hachés 150 g", "2 tranches cheddar", "350 g patate douce", "Salade, tomate, oignon rouge"],
-        steps: ["Couper la patate douce en bâtonnets et enfourner 25 min à 210°C.", "Cuire les steaks 3 min par face et déposer le cheddar en fin de cuisson.", "Toaster les pains, monter les burgers avec légumes et sauce au choix.", "Servir avec les frites de patate douce."]
-      }
-    ];
-
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
-    function loadRecipes() {
+    function readJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-      } catch {}
-      return JSON.parse(JSON.stringify(SEED_RECIPES));
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
     }
 
-    function loadCart() {
-      try {
-        const raw = localStorage.getItem(CART_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            items: parsed.items && typeof parsed.items === "object" ? parsed.items : {},
-            checked: Array.isArray(parsed.checked) ? parsed.checked : []
-          };
-        }
-      } catch {}
-      return { items: {}, checked: [] };
-    }
+    let baseRecipes = readJson(CACHE_KEY, []);
+    let localState = readJson(LOCAL_KEY, { customRecipes: [], favorites: {}, deletedIds: [] });
+    let cart = readJson(CART_KEY, { items: {}, checked: [] });
+    let weekState = readJson(WEEK_KEY, { count: 5, tag: "all", maxPrice: 12, ids: [], history: [] });
 
-    let recipes = loadRecipes();
-    let cart = loadCart();
+    let recipes = [];
     let activeTab = "all";
     let searchQuery = "";
     let sourceFilter = "ALL";
     let sortMode = "default";
 
+    function mergeCatalog() {
+      const deleted = new Set(localState.deletedIds || []);
+      const map = new Map();
+      for (const r of (baseRecipes || [])) {
+        if (!r?.id || deleted.has(r.id)) continue;
+        map.set(r.id, { ...r, favorite: Boolean(localState.favorites?.[r.id] ?? r.favorite) });
+      }
+      for (const r of (localState.customRecipes || [])) {
+        if (!r?.id || deleted.has(r.id)) continue;
+        map.set(r.id, { ...r, favorite: Boolean(localState.favorites?.[r.id] ?? r.favorite) });
+      }
+      recipes = [...map.values()];
+    }
+
+    async function loadBaseJson(forceNotice = false) {
+      try {
+        const res = await fetch(`./recipes.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("JSON invalide");
+        baseRecipes = data;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(baseRecipes));
+        mergeCatalog();
+        if (!weekState.ids?.length) generateWeek(false);
+        renderAll();
+        if (forceNotice) setStatus(`Socle rechargé : ${baseRecipes.length} recettes depuis recipes.json.`);
+      } catch {
+        mergeCatalog();
+        renderAll();
+        setStatus(`Mode cache local (${recipes.length} recettes). Vérifie que recipes.json est bien à la racine du dépôt.`);
+      }
+    }
+
+    function setStatus(msg) {
+      const box = document.getElementById("status-box");
+      if (box) box.textContent = msg;
+    }
+
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(localState));
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        localStorage.setItem(WEEK_KEY, JSON.stringify(weekState));
       } catch {}
-      const totalRecipes = Object.keys(cart.items).length;
-      const box = document.getElementById("status-box");
-      if (box) box.textContent = `Stockage local : ${STORAGE_KEY} · ${recipes.length} recettes · ${totalRecipes} recette(s) en courses.`;
-    }
-
-    function addToCart(id, delta = 1) {
-      const r = recipes.find(x => x.id === id);
-      if (!r) return;
-      const base = Math.max(1, Number(r.servings) || 2);
-      const cur = Number(cart.items[id]) || 0;
-      const next = cur + delta * base;
-      if (next <= 0) delete cart.items[id];
-      else cart.items[id] = next;
-      saveState();
-      renderAll();
-    }
-
-    function setCartServings(id, servings) {
-      const n = Math.max(0, Math.round(Number(servings) || 0));
-      if (n <= 0) delete cart.items[id];
-      else cart.items[id] = n;
-      saveState();
-      renderAll();
-    }
-
-    function parseIngredientLine(line) {
-      const trimmed = String(line || "").trim();
-      const match = trimmed.match(/^(\d+(?:[.,]\d+)?)\s*(g|kg|ml|cl|l|c\.s\.|c\.c\.|tranches?)?\s+(?:de\s+|d')?(.+)$/i);
-      if (!match) return { key: trimmed.toLowerCase(), qty: null, unit: "", label: trimmed, raw: trimmed };
-      let qty = parseFloat(match[1].replace(",", "."));
-      let unit = (match[2] || "").toLowerCase();
-      let name = match[3].trim();
-      if (unit === "kg") { qty *= 1000; unit = "g"; }
-      if (unit === "cl") { qty *= 10; unit = "ml"; }
-      if (unit === "l") { qty *= 1000; unit = "ml"; }
-      return { key: `${name.toLowerCase()}__${unit}`, qty, unit, label: name, raw: trimmed };
-    }
-
-    function buildShoppingList() {
-      const map = new Map();
-      let minTotal = 0;
-      let maxTotal = 0;
-      let totalPortions = 0;
-
-      for (const [id, portions] of Object.entries(cart.items)) {
-        const r = recipes.find(x => x.id === id);
-        if (!r || portions <= 0) continue;
-        const base = Math.max(1, Number(r.servings) || 2);
-        const factor = portions / base;
-        totalPortions += portions;
-        minTotal += (Number(r.priceBxlMin) || 0) * factor;
-        maxTotal += (Number(r.priceBxlMax) || 0) * factor;
-
-        for (const line of (r.ingredients || [])) {
-          const parsed = parseIngredientLine(line);
-          const existing = map.get(parsed.key);
-          if (existing && parsed.qty !== null && existing.qty !== null) {
-            existing.qty += parsed.qty * factor;
-            if (!existing.sources.includes(r.title)) existing.sources.push(r.title);
-          } else {
-            const k = existing ? `${parsed.key}__${r.id}` : parsed.key;
-            map.set(k, {
-              id: k,
-              qty: parsed.qty !== null ? parsed.qty * factor : null,
-              unit: parsed.unit,
-              label: parsed.qty !== null ? parsed.label : line,
-              sources: [r.title]
-            });
-          }
-        }
-      }
-
-      const items = [...map.values()].map(it => {
-        let formatted = it.label;
-        if (it.qty !== null) {
-          const q = it.unit === "g" && it.qty >= 1000
-            ? `${(it.qty / 1000).toFixed(2).replace(/\.?0+$/, "")} kg`
-            : it.unit === "ml" && it.qty >= 1000
-              ? `${(it.qty / 1000).toFixed(2).replace(/\.?0+$/, "")} L`
-              : `${Math.round(it.qty * 10) / 10} ${it.unit}`.trim();
-          formatted = `${q} ${it.label}`;
-        }
-        return { ...it, formatted };
-      });
-
-      return { items, minTotal, maxTotal, totalPortions };
+      setStatus(`Socle : ${baseRecipes.length} recettes · Perso : ${(localState.customRecipes || []).length} · Courses : ${Object.keys(cart.items || {}).length}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -674,23 +314,22 @@
     function populateSourceFilter() {
       const sel = document.getElementById("source-filter");
       const cur = sel.value || "ALL";
-      const opts = [`<option value="ALL">Toutes les sources</option>`]
-        .concat(Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${cur===k?"selected":""}>${esc(v.name)}</option>`));
-      sel.innerHTML = opts.join("");
+      sel.innerHTML = [`<option value="ALL">Toutes les sources</option>`]
+        .concat(Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${cur===k?"selected":""}>${esc(v.name)}</option>`))
+        .join("");
     }
 
     function getFilteredRecipes() {
       const q = searchQuery.trim().toLowerCase();
       let list = recipes.filter(r => {
         if (activeTab === "fav" && !r.favorite) return false;
-        if (activeTab !== "all" && activeTab !== "fav" && !(r.tags || []).includes(activeTab)) return false;
+        if (!["all", "week", "cart", "fav"].includes(activeTab) && !(r.tags || []).includes(activeTab)) return false;
         if (sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
         if (!q) return true;
         const srcName = (SOURCES[r.source]?.name || "").toLowerCase();
         const ingTxt = (r.ingredients || []).join(" ").toLowerCase();
         return r.title.toLowerCase().includes(q) || srcName.includes(q) || ingTxt.includes(q);
       });
-
       if (sortMode === "priceAsc") list = [...list].sort((a, b) => a.priceBxlMin - b.priceBxlMin);
       else if (sortMode === "timeAsc") list = [...list].sort((a, b) => a.timeMin - b.timeMin);
       else if (sortMode === "protDesc") list = [...list].sort((a, b) => (b.macros?.p || 0) - (a.macros?.p || 0));
@@ -700,11 +339,11 @@
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
-      const cartCount = Object.keys(cart.items).length;
       box.innerHTML = TABS.map(([k, label]) => {
         let count = 0;
         if (k === "all") count = recipes.length;
-        else if (k === "cart") count = cartCount;
+        else if (k === "week") count = (weekState.ids || []).length;
+        else if (k === "cart") count = Object.keys(cart.items || {}).length;
         else if (k === "fav") count = recipes.filter(r => r.favorite).length;
         else count = recipes.filter(r => (r.tags || []).includes(k)).length;
         return `<button type="button" class="tab ${activeTab===k?"active":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
@@ -712,6 +351,62 @@
       box.querySelectorAll(".tab").forEach(btn => {
         btn.onclick = () => { activeTab = btn.dataset.tab; renderAll(); };
       });
+    }
+
+    function addToCart(id, delta = 1) {
+      const r = recipes.find(x => x.id === id);
+      if (!r) return;
+      const base = Math.max(1, Number(r.servings) || 2);
+      const next = (Number(cart.items[id]) || 0) + delta * base;
+      if (next <= 0) delete cart.items[id];
+      else cart.items[id] = next;
+      saveState();
+      renderAll();
+    }
+
+    function pickCandidate(excludeIds) {
+      const pool = recipes.filter(r => {
+        if (excludeIds.has(r.id)) return false;
+        if (weekState.tag !== "all" && !(r.tags || []).includes(weekState.tag)) return false;
+        if (Number(r.priceBxlMin) > Number(weekState.maxPrice || 99)) return false;
+        return true;
+      });
+      const fallback = recipes.filter(r => !excludeIds.has(r.id));
+      const candidates = pool.length ? pool : fallback;
+      if (!candidates.length) return null;
+      const histSet = new Set(weekState.history || []);
+      const scored = candidates.map(r => ({
+        r,
+        score: Math.random() + (r.favorite ? 0.35 : 0) - (histSet.has(r.id) ? 0.6 : 0)
+      })).sort((a, b) => b.score - a.score);
+      return scored[0].r;
+    }
+
+    function generateWeek(recordHistory = true) {
+      const count = Math.min(7, Math.max(3, Number(weekState.count) || 5));
+      const picked = [];
+      const used = new Set();
+      for (let i = 0; i < count; i++) {
+        const c = pickCandidate(used);
+        if (!c) break;
+        picked.push(c.id);
+        used.add(c.id);
+      }
+      weekState.ids = picked;
+      if (recordHistory) {
+        weekState.history = [...picked, ...(weekState.history || [])].slice(0, 14);
+      }
+      saveState();
+    }
+
+    function rerollWeekSlot(index) {
+      const used = new Set(weekState.ids || []);
+      const c = pickCandidate(used);
+      if (!c) return;
+      weekState.ids[index] = c.id;
+      weekState.history = [c.id, ...(weekState.history || [])].slice(0, 14);
+      saveState();
+      renderAll();
     }
 
     function renderGrid() {
@@ -727,26 +422,20 @@
           <article class="rcp-card">
             <div>
               <div class="rcp-head">
-                <div>
-                  ${renderSourceBadge(r.source)}
-                  <div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div>
-                </div>
-                <button type="button" class="fav-btn ${r.favorite?"on":""}" data-fav="${esc(r.id)}" title="Favori">${r.favorite ? "★" : "☆"}</button>
+                <div>${renderSourceBadge(r.source)}<div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div></div>
+                <button type="button" class="fav-btn ${r.favorite?"on":""}" data-fav="${esc(r.id)}">${r.favorite ? "★" : "☆"}</button>
               </div>
               <div class="meta-row" style="margin-top:8px;">
-                <span>⏱ ${r.timeMin} min</span>
-                <span>🍽 ${r.servings} pers.</span>
+                <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>
                 ${(r.tags || []).slice(0, 3).map(t => `<span class="chip chip-accent">${esc(t)}</span>`).join("")}
               </div>
               <div class="macro-bar" style="margin-top:10px;">
-                <div><strong>${r.macros?.kcal ?? 0}</strong>kcal</div>
-                <div><strong>${r.macros?.p ?? 0} g</strong>Prot.</div>
-                <div><strong>${r.macros?.c ?? 0} g</strong>Gluc.</div>
-                <div><strong>${r.macros?.f ?? 0} g</strong>Lip.</div>
+                <div><strong>${r.macros?.kcal ?? 0}</strong>kcal</div><div><strong>${r.macros?.p ?? 0} g</strong>Prot.</div>
+                <div><strong>${r.macros?.c ?? 0} g</strong>Gluc.</div><div><strong>${r.macros?.f ?? 0} g</strong>Lip.</div>
               </div>
             </div>
             <div class="rcp-actions">
-              <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} € <span style="font-weight:500;color:var(--muted);font-size:0.74rem;">(BXL)</span></span>
+              <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses"}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
@@ -755,159 +444,208 @@
           </article>
         `;
       }).join("");
-
       grid.querySelectorAll("[data-fav]").forEach(btn => {
         btn.onclick = () => {
-          const r = recipes.find(x => x.id === btn.dataset.fav);
+          const id = btn.dataset.fav;
+          const r = recipes.find(x => x.id === id);
           if (!r) return;
-          r.favorite = !r.favorite;
-          saveState();
-          renderAll();
+          localState.favorites[id] = !r.favorite;
+          mergeCatalog(); saveState(); renderAll();
         };
       });
-      grid.querySelectorAll("[data-cart]").forEach(btn => {
-        btn.onclick = () => addToCart(btn.dataset.cart, 1);
-      });
-      grid.querySelectorAll("[data-open]").forEach(btn => {
-        btn.onclick = () => openRecipeModal(btn.dataset.open);
-      });
+      grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
+      grid.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
+    }
+
+    function renderWeek() {
+      const box = document.getElementById("week-view");
+      const items = (weekState.ids || []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
+      const minB = items.reduce((s, r) => s + (Number(r.priceBxlMin) || 0), 0);
+      const maxB = items.reduce((s, r) => s + (Number(r.priceBxlMax) || 0), 0);
+
+      box.innerHTML = `
+        <div class="week-box">
+          <div class="week-controls">
+            <div class="field">
+              <label>Nombre de plats</label>
+              <select id="wk-count">
+                ${[3,4,5,6,7].map(n => `<option value="${n}" ${Number(weekState.count)===n?"selected":""}>${n} plats</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Envie / objectif</label>
+              <select id="wk-tag">
+                ${[["all","Toutes envies"],["masse","Prise de masse"],["seche","Sèche"],["rapide","Facile & rapide"],["plaisir","Plaisir"],["poulet","Poulet"],["boeuf","Bœuf"],["vegetarien","Végétarien"]]
+                  .map(([k,lbl]) => `<option value="${k}" ${weekState.tag===k?"selected":""}>${lbl}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Prix max / plat BXL (€)</label>
+              <input type="number" step="0.5" id="wk-price" value="${esc(weekState.maxPrice ?? 12)}" />
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="wk-gen">Proposer ma semaine</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="price-tag">Budget semaine estimé : ~${minB.toFixed(2)}–${maxB.toFixed(2)} €</span>
+            <button type="button" class="btn btn-primary btn-sm" id="wk-to-cart">Envoyer la sélection en courses</button>
+          </div>
+
+          ${items.length ? items.map((r, idx) => `
+            <div class="week-slot">
+              <div>
+                ${renderSourceBadge(r.source)}
+                <strong style="margin-left:6px;">${esc(r.title)}</strong>
+                <div class="meta-row" style="margin-top:4px;">
+                  <span>⏱ ${r.timeMin} min</span><span>${r.macros?.kcal ?? 0} kcal</span><span>${r.macros?.p ?? 0} g prot.</span>
+                  <span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-ghost btn-sm" data-reroll="${idx}">Relancer</button>
+                <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
+              </div>
+            </div>
+          `).join("") : `<div class="empty">Clique sur « Proposer ma semaine » pour générer une sélection.</div>`}
+        </div>
+      `;
+
+      document.getElementById("wk-count").onchange = e => { weekState.count = Number(e.target.value); saveState(); };
+      document.getElementById("wk-tag").onchange = e => { weekState.tag = e.target.value; saveState(); };
+      document.getElementById("wk-price").onchange = e => { weekState.maxPrice = Number(e.target.value) || 99; saveState(); };
+      document.getElementById("wk-gen").onclick = () => { generateWeek(true); renderAll(); };
+      document.getElementById("wk-to-cart").onclick = () => {
+        for (const r of items) {
+          const base = Math.max(1, Number(r.servings) || 2);
+          if (!cart.items[r.id]) cart.items[r.id] = base;
+        }
+        activeTab = "cart";
+        saveState();
+        renderAll();
+      };
+      box.querySelectorAll("[data-reroll]").forEach(btn => { btn.onclick = () => rerollWeekSlot(Number(btn.dataset.reroll)); });
+      box.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
+    }
+
+    function parseIngredientLine(line) {
+      const trimmed = String(line || "").trim();
+      const match = trimmed.match(/^(\d+(?:[.,]\d+)?)\s*(g|kg|ml|cl|l|c\.s\.|c\.c\.|tranches?)?\s+(?:de\s+|d')?(.+)$/i);
+      if (!match) return { key: trimmed.toLowerCase(), qty: null, unit: "", label: trimmed };
+      let qty = parseFloat(match[1].replace(",", "."));
+      let unit = (match[2] || "").toLowerCase();
+      const name = match[3].trim();
+      if (unit === "kg") { qty *= 1000; unit = "g"; }
+      if (unit === "cl") { qty *= 10; unit = "ml"; }
+      if (unit === "l") { qty *= 1000; unit = "ml"; }
+      return { key: `${name.toLowerCase()}__${unit}`, qty, unit, label: name };
     }
 
     function renderCart() {
       const box = document.getElementById("cart-view");
-      const entries = Object.entries(cart.items)
+      const entries = Object.entries(cart.items || {})
         .map(([id, portions]) => ({ recipe: recipes.find(x => x.id === id), portions }))
         .filter(x => x.recipe && x.portions > 0);
-
       if (!entries.length) {
-        box.innerHTML = `
-          <div class="empty">
-            Ta liste de courses est vide. Clique sur <strong>+ Courses</strong> sur les recettes de ta semaine.
-          </div>
-        `;
+        box.innerHTML = `<div class="empty">Ta liste de courses est vide. Utilise <strong>Semaine</strong> ou <strong>+ Courses</strong>.</div>`;
         return;
       }
-
-      const { items, minTotal, maxTotal, totalPortions } = buildShoppingList();
-      const checkedSet = new Set(cart.checked);
+      const map = new Map();
+      let minTotal = 0, maxTotal = 0, totalPortions = 0;
+      for (const { recipe: r, portions } of entries) {
+        const factor = portions / Math.max(1, Number(r.servings) || 2);
+        totalPortions += portions;
+        minTotal += (Number(r.priceBxlMin) || 0) * factor;
+        maxTotal += (Number(r.priceBxlMax) || 0) * factor;
+        for (const line of (r.ingredients || [])) {
+          const p = parseIngredientLine(line);
+          const ex = map.get(p.key);
+          if (ex && p.qty !== null && ex.qty !== null) {
+            ex.qty += p.qty * factor;
+            if (!ex.sources.includes(r.title)) ex.sources.push(r.title);
+          } else {
+            const k = ex ? `${p.key}__${r.id}` : p.key;
+            map.set(k, { id: k, qty: p.qty !== null ? p.qty * factor : null, unit: p.unit, label: p.qty !== null ? p.label : line, sources: [r.title] });
+          }
+        }
+      }
+      const items = [...map.values()].map(it => {
+        let formatted = it.label;
+        if (it.qty !== null) {
+          const q = it.unit === "g" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} kg`
+            : it.unit === "ml" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} L`
+            : `${Math.round(it.qty*10)/10} ${it.unit}`.trim();
+          formatted = `${q} ${it.label}`;
+        }
+        return { ...it, formatted };
+      });
+      const checkedSet = new Set(cart.checked || []);
 
       box.innerHTML = `
         <div class="cart-panel">
           <div class="cart-summary">
-            <div class="stat-box"><strong>${entries.length}</strong><span>Recettes sélectionnées</span></div>
+            <div class="stat-box"><strong>${entries.length}</strong><span>Recettes</span></div>
             <div class="stat-box"><strong>${totalPortions}</strong><span>Portions totales</span></div>
-            <div class="stat-box"><strong>~${minTotal.toFixed(2)}–${maxTotal.toFixed(2)} €</strong><span>Budget Bruxelles estimé</span></div>
+            <div class="stat-box"><strong>~${minTotal.toFixed(2)}–${maxTotal.toFixed(2)} €</strong><span>Budget BXL</span></div>
           </div>
-
-          <div>
-            <h2>Recettes de la semaine</h2>
-            <div class="cart-recipes">
-              ${entries.map(({ recipe, portions }) => `
-                <div class="cart-rcp-row">
-                  <div>
-                    ${renderSourceBadge(recipe.source)}
-                    <strong style="margin-left:6px;">${esc(recipe.title)}</strong>
-                  </div>
-                  <div class="qty-ctrl">
-                    <button type="button" class="btn-ghost btn-sm" data-step="${esc(recipe.id)}" data-d="-1">−</button>
-                    <span>${portions} pers.</span>
-                    <button type="button" class="btn-ghost btn-sm" data-step="${esc(recipe.id)}" data-d="1">+</button>
-                    <button type="button" class="btn-ghost btn-sm" data-rm="${esc(recipe.id)}" style="color:var(--danger);">✕</button>
-                  </div>
+          <div class="cart-recipes">
+            ${entries.map(({ recipe: r, portions }) => `
+              <div class="cart-rcp-row">
+                <div>${renderSourceBadge(r.source)} <strong style="margin-left:6px;">${esc(r.title)}</strong></div>
+                <div class="qty-ctrl">
+                  <button type="button" class="btn-ghost btn-sm" data-step="${esc(r.id)}" data-d="-1">−</button>
+                  <span>${portions} pers.</span>
+                  <button type="button" class="btn-ghost btn-sm" data-step="${esc(r.id)}" data-d="1">+</button>
+                  <button type="button" class="btn-ghost btn-sm" data-rm="${esc(r.id)}" style="color:var(--danger);">✕</button>
                 </div>
-              `).join("")}
-            </div>
-          </div>
-
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <h2 style="margin:0;">Ingrédients à acheter (${items.length})</h2>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-ghost btn-sm" id="btn-copy-cart">Copier la liste</button>
-                <button type="button" class="btn-ghost btn-sm" id="btn-dl-cart">Télécharger .txt</button>
-                <button type="button" class="btn-ghost btn-sm" id="btn-clear-checked">Retirer cochés</button>
-                <button type="button" class="btn-ghost btn-sm" id="btn-clear-cart" style="color:var(--danger);">Vider</button>
               </div>
-            </div>
-            <ul class="shop-list">
-              ${items.map(it => {
-                const isChecked = checkedSet.has(it.id);
-                return `
-                  <li class="shop-item ${isChecked ? "checked" : ""}">
-                    <label>
-                      <input type="checkbox" data-chk="${esc(it.id)}" ${isChecked ? "checked" : ""} />
-                      <span>${esc(it.formatted)}</span>
-                    </label>
-                    <span class="shop-src">${esc(it.sources.join(", "))}</span>
-                  </li>
-                `;
-              }).join("")}
-            </ul>
+            `).join("")}
           </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h2 style="margin:0;">Ingrédients (${items.length})</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-ghost btn-sm" id="btn-copy-cart">Copier</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-clear-checked">Retirer cochés</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-clear-cart" style="color:var(--danger);">Vider</button>
+            </div>
+          </div>
+          <ul class="shop-list">
+            ${items.map(it => {
+              const isC = checkedSet.has(it.id);
+              return `<li class="shop-item ${isC?"checked":""}">
+                <label><input type="checkbox" data-chk="${esc(it.id)}" ${isC?"checked":""} /><span>${esc(it.formatted)}</span></label>
+                <span class="shop-src">${esc(it.sources.join(", "))}</span>
+              </li>`;
+            }).join("")}
+          </ul>
         </div>
       `;
-
       box.querySelectorAll("[data-step]").forEach(btn => {
         btn.onclick = () => {
           const id = btn.dataset.step;
           const r = recipes.find(x => x.id === id);
           const step = Math.max(1, Number(r?.servings) || 1) * Number(btn.dataset.d);
-          setCartServings(id, (cart.items[id] || 0) + step);
+          const next = (Number(cart.items[id]) || 0) + step;
+          if (next <= 0) delete cart.items[id]; else cart.items[id] = next;
+          saveState(); renderAll();
         };
       });
-      box.querySelectorAll("[data-rm]").forEach(btn => {
-        btn.onclick = () => setCartServings(btn.dataset.rm, 0);
-      });
+      box.querySelectorAll("[data-rm]").forEach(btn => { btn.onclick = () => { delete cart.items[btn.dataset.rm]; saveState(); renderAll(); }; });
       box.querySelectorAll("[data-chk]").forEach(chk => {
         chk.onchange = () => {
           const id = chk.dataset.chk;
-          if (chk.checked) {
-            if (!cart.checked.includes(id)) cart.checked.push(id);
-          } else {
-            cart.checked = cart.checked.filter(x => x !== id);
-          }
-          saveState();
-          renderCart();
+          if (chk.checked) { if (!cart.checked.includes(id)) cart.checked.push(id); }
+          else cart.checked = cart.checked.filter(x => x !== id);
+          saveState(); renderCart();
         };
       });
-
-      const formatTextCart = () => [
-        "LISTE DE COURSES — CUISINE BXL",
-        `Budget estimé : ~${minTotal.toFixed(2)}–${maxTotal.toFixed(2)} €`,
-        "",
-        "Recettes :",
-        ...entries.map(({ recipe, portions }) => `- ${recipe.title} (${portions} pers.)`),
-        "",
-        "Ingrédients :",
-        ...items.map(it => `${checkedSet.has(it.id) ? "[x]" : "[ ]"} ${it.formatted}`)
-      ].join("\n");
-
       document.getElementById("btn-copy-cart").onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(formatTextCart());
-          document.getElementById("status-box").textContent = "Liste de courses copiée dans le presse-papiers.";
-        } catch {
-          alert("Copie impossible sur ce navigateur.");
-        }
+        const txt = items.map(it => `${checkedSet.has(it.id)?"[x]":"[ ]"} ${it.formatted}`).join("\n");
+        try { await navigator.clipboard.writeText(txt); setStatus("Liste copiée."); } catch {}
       };
-      document.getElementById("btn-dl-cart").onclick = () => {
-        const blob = new Blob([formatTextCart()], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "courses-cuisine-bxl.txt"; a.click();
-        URL.revokeObjectURL(url);
-      };
-      document.getElementById("btn-clear-checked").onclick = () => {
-        cart.checked = [];
-        saveState();
-        renderCart();
-      };
-      document.getElementById("btn-clear-cart").onclick = () => {
-        if (!confirm("Vider la liste de courses ?")) return;
-        cart = { items: {}, checked: [] };
-        saveState();
-        renderAll();
-      };
+      document.getElementById("btn-clear-checked").onclick = () => { cart.checked = []; saveState(); renderCart(); };
+      document.getElementById("btn-clear-cart").onclick = () => { cart = { items: {}, checked: [] }; saveState(); renderAll(); };
     }
 
     function openModal(html) {
@@ -917,100 +655,56 @@
       bd.classList.add("open");
       box.querySelector("#close-modal")?.addEventListener("click", () => bd.classList.remove("open"));
     }
-
-    function closeModal() {
-      document.getElementById("modal-backdrop").classList.remove("open");
-    }
+    function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
 
     function openRecipeModal(id) {
       const r = recipes.find(x => x.id === id);
       if (!r) return;
-      const microEntries = Object.entries(r.micros || {});
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-          <div>
-            ${renderSourceBadge(r.source)}
-            <h2 style="margin-top:8px;">${esc(r.title)}</h2>
-            <p class="sub">⏱ ${r.timeMin} min · 🍽 ${r.servings} pers. · Budget BXL : ~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</p>
-          </div>
+          <div>${renderSourceBadge(r.source)}<h2 style="margin-top:8px;">${esc(r.title)}</h2><p class="sub">⏱ ${r.timeMin} min · 🍽 ${r.servings} pers. · ~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</p></div>
           <button type="button" class="btn-ghost btn-sm" id="close-modal">✕</button>
         </div>
-
         <div class="macro-bar" style="margin-top:12px;">
-          <div><strong>${r.macros?.kcal ?? 0}</strong>kcal / pers</div>
-          <div><strong>${r.macros?.p ?? 0} g</strong>Protéines</div>
-          <div><strong>${r.macros?.c ?? 0} g</strong>Glucides</div>
-          <div><strong>${r.macros?.f ?? 0} g</strong>Lipides</div>
+          <div><strong>${r.macros?.kcal ?? 0}</strong>kcal</div><div><strong>${r.macros?.p ?? 0} g</strong>Prot.</div>
+          <div><strong>${r.macros?.c ?? 0} g</strong>Gluc.</div><div><strong>${r.macros?.f ?? 0} g</strong>Lip.</div>
         </div>
-
-        ${microEntries.length ? `
-          <div class="note-box">
-            <strong>Micronutriments estimés :</strong> ${microEntries.map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" · ")}
-          </div>
-        ` : ""}
-
-        <h2 style="margin-top:14px;">Ingrédients</h2>
-        <ul>${(r.ingredients || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-
-        <h2 style="margin-top:14px;">Étapes de préparation</h2>
-        <ol>${(r.steps || []).map(st => `<li>${esc(st)}</li>`).join("")}</ol>
-
+        <div class="note-box"><strong>Micros :</strong> ${Object.entries(r.micros || {}).map(([k,v]) => `${esc(k)} ${esc(v)}`).join(" · ") || "—"}</div>
+        <h2 style="margin-top:14px;">Ingrédients</h2><ul>${(r.ingredients || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+        <h2 style="margin-top:14px;">Étapes</h2><ol>${(r.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="modal-add-cart">+ Ajouter aux courses</button>
-          <button type="button" class="btn-ghost" id="modal-toggle-fav">${r.favorite ? "Retirer des favoris" : "Ajouter aux favoris ★"}</button>
-          <button type="button" class="btn-ghost" id="modal-del" style="color:var(--danger);border-color:#fecaca;">Supprimer</button>
+          <button type="button" class="btn btn-primary" id="m-cart">+ Courses</button>
+          <button type="button" class="btn-ghost" id="m-fav">${r.favorite ? "Retirer favori" : "Favori ★"}</button>
         </div>
       `);
-      document.getElementById("modal-add-cart").onclick = () => {
-        addToCart(id, 1);
-        closeModal();
-      };
-      document.getElementById("modal-toggle-fav").onclick = () => {
-        r.favorite = !r.favorite;
-        saveState();
-        renderAll();
-        openRecipeModal(id);
-      };
-      document.getElementById("modal-del").onclick = () => {
-        if (!confirm("Supprimer cette recette ?")) return;
-        recipes = recipes.filter(x => x.id !== id);
-        delete cart.items[id];
-        saveState();
-        closeModal();
-        renderAll();
-      };
+      document.getElementById("m-cart").onclick = () => { addToCart(id, 1); closeModal(); };
+      document.getElementById("m-fav").onclick = () => { localState.favorites[id] = !r.favorite; mergeCatalog(); saveState(); renderAll(); openRecipeModal(id); };
     }
 
     function openAddModal() {
       openModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2>Ajouter une recette</h2>
-          <button type="button" class="btn-ghost btn-sm" id="close-modal">✕</button>
-        </div>
-        <form id="add-form" style="margin-top:10px;">
-          <div class="grid-form">
-            <div class="field full"><label>Titre</label><input name="title" required placeholder="Ex. Saumon teriyaki & riz" /></div>
-            <div class="field"><label>Source</label><select name="source">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join("")}</select></div>
-            <div class="field"><label>Temps (min)</label><input type="number" name="timeMin" value="25" min="1" required /></div>
-            <div class="field"><label>Prix min BXL (€)</label><input type="number" step="0.1" name="priceBxlMin" value="5.5" required /></div>
-            <div class="field"><label>Prix max BXL (€)</label><input type="number" step="0.1" name="priceBxlMax" value="7.5" required /></div>
-            <div class="field"><label>Calories (kcal)</label><input type="number" name="kcal" value="550" required /></div>
-            <div class="field"><label>Protéines (g)</label><input type="number" name="p" value="35" required /></div>
-            <div class="field"><label>Glucides (g)</label><input type="number" name="c" value="55" required /></div>
-            <div class="field"><label>Lipides (g)</label><input type="number" name="f" value="18" required /></div>
-            <div class="field full"><label>Tags (séparés par virgule : boeuf, poulet, vegetarien, plaisir, masse, seche, rapide)</label><input name="tags" placeholder="poulet, masse, rapide" /></div>
-            <div class="field full"><label>Ingrédients (1 par ligne)</label><textarea name="ingredients" placeholder="300 g poulet&#10;150 g riz"></textarea></div>
-            <div class="field full"><label>Étapes (1 par ligne)</label><textarea name="steps" placeholder="Cuire le riz.&#10;Poêler le poulet."></textarea></div>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">Enregistrer</button>
-        </form>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><h2>Ajouter une recette perso</h2><button type="button" class="btn-ghost btn-sm" id="close-modal">✕</button></div>
+        <form id="add-form" style="margin-top:10px;"><div class="grid-form">
+          <div class="field full"><label>Titre</label><input name="title" required /></div>
+          <div class="field"><label>Source</label><select name="source">${Object.entries(SOURCES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join("")}</select></div>
+          <div class="field"><label>Temps (min)</label><input type="number" name="timeMin" value="25" required /></div>
+          <div class="field"><label>Prix min BXL (€)</label><input type="number" step="0.1" name="priceBxlMin" value="5.5" required /></div>
+          <div class="field"><label>Prix max BXL (€)</label><input type="number" step="0.1" name="priceBxlMax" value="7.5" required /></div>
+          <div class="field"><label>Kcal</label><input type="number" name="kcal" value="550" required /></div>
+          <div class="field"><label>Protéines (g)</label><input type="number" name="p" value="35" required /></div>
+          <div class="field"><label>Glucides (g)</label><input type="number" name="c" value="55" required /></div>
+          <div class="field"><label>Lipides (g)</label><input type="number" name="f" value="18" required /></div>
+          <div class="field full"><label>Tags</label><input name="tags" placeholder="poulet, masse, rapide" /></div>
+          <div class="field full"><label>Ingrédients (1 / ligne)</label><textarea name="ingredients"></textarea></div>
+          <div class="field full"><label>Étapes (1 / ligne)</label><textarea name="steps"></textarea></div>
+        </div><button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">Enregistrer</button></form>
       `);
       document.getElementById("add-form").onsubmit = e => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const rec = {
+        localState.customRecipes.unshift({
           id: "u" + Date.now(),
-          title: String(fd.get("title") || "").trim(),
+          title: String(fd.get("title")).trim(),
           source: String(fd.get("source") || "perso"),
           timeMin: Math.max(1, Number(fd.get("timeMin")) || 20),
           servings: 2,
@@ -1018,24 +712,22 @@
           priceBxlMax: Number(fd.get("priceBxlMax")) || 0,
           favorite: false,
           tags: String(fd.get("tags") || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean),
-          macros: { kcal: Number(fd.get("kcal")) || 0, p: Number(fd.get("p")) || 0, c: Number(fd.get("c")) || 0, f: Number(fd.get("f")) || 0 },
+          macros: { kcal: Number(fd.get("kcal"))||0, p: Number(fd.get("p"))||0, c: Number(fd.get("c"))||0, f: Number(fd.get("f"))||0 },
           micros: { fibres: "—", fer: "—", potassium: "—" },
-          ingredients: String(fd.get("ingredients") || "").split("\n").map(s => s.trim()).filter(Boolean),
-          steps: String(fd.get("steps") || "").split("\n").map(s => s.trim()).filter(Boolean)
-        };
-        recipes.unshift(rec);
-        saveState();
-        closeModal();
-        renderAll();
+          ingredients: String(fd.get("ingredients") || "").split("\n").map(s=>s.trim()).filter(Boolean),
+          steps: String(fd.get("steps") || "").split("\n").map(s=>s.trim()).filter(Boolean)
+        });
+        mergeCatalog(); saveState(); closeModal(); renderAll();
       };
     }
 
     function renderAll() {
       renderTabs();
-      const isCart = activeTab === "cart";
-      document.getElementById("catalog-view").style.display = isCart ? "none" : "";
-      document.getElementById("cart-view").style.display = isCart ? "" : "none";
-      if (isCart) renderCart();
+      document.getElementById("catalog-view").style.display = activeTab === "week" || activeTab === "cart" ? "none" : "";
+      document.getElementById("week-view").style.display = activeTab === "week" ? "" : "none";
+      document.getElementById("cart-view").style.display = activeTab === "cart" ? "" : "none";
+      if (activeTab === "week") renderWeek();
+      else if (activeTab === "cart") renderCart();
       else renderGrid();
       saveState();
     }
@@ -1045,42 +737,33 @@
     document.getElementById("sort-select").addEventListener("change", e => { sortMode = e.target.value; renderGrid(); });
     document.getElementById("btn-open-add").onclick = openAddModal;
     document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
+    document.getElementById("btn-reload-base").onclick = () => loadBaseJson(true);
 
     document.getElementById("btn-export").onclick = () => {
-      const blob = new Blob([JSON.stringify({ recipes, cart }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "cuisine-bxl.json"; a.click();
-      URL.revokeObjectURL(url);
+      const a = document.createElement("a"); a.href = url; a.download = "cuisine-bxl-backup.json"; a.click(); URL.revokeObjectURL(url);
     };
     document.getElementById("file-import").onchange = async e => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        if (Array.isArray(parsed)) { recipes = parsed; renderAll(); }
-        else if (parsed && Array.isArray(parsed.recipes)) {
-          recipes = parsed.recipes;
-          if (parsed.cart) cart = loadCartFromObj(parsed.cart);
-          renderAll();
-        } else alert("Format JSON invalide.");
+        const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.recipes) ? parsed.recipes : (Array.isArray(parsed?.customRecipes) ? parsed.customRecipes : null));
+        if (!incoming) { alert("Format JSON non reconnu."); return; }
+        const existing = new Map((localState.customRecipes || []).map(r => [r.id, r]));
+        for (const r of incoming) { if (r?.id && r?.title) existing.set(r.id, r); }
+        localState.customRecipes = [...existing.values()];
+        mergeCatalog(); saveState(); renderAll();
+        setStatus(`Fusion terminée (${incoming.length} recette(s) traitée(s)).`);
       } catch { alert("Fichier JSON invalide."); }
       e.target.value = "";
     };
-    function loadCartFromObj(obj) {
-      return {
-        items: obj.items && typeof obj.items === "object" ? obj.items : {},
-        checked: Array.isArray(obj.checked) ? obj.checked : []
-      };
-    }
-    document.getElementById("btn-reset").onclick = () => {
-      if (!confirm("Revenir au catalogue initial de 12 recettes ?")) return;
-      recipes = JSON.parse(JSON.stringify(SEED_RECIPES));
-      renderAll();
-    };
 
     populateSourceFilter();
+    mergeCatalog();
     renderAll();
+    loadBaseJson(false);
   </script>
 </body>
 </html>
