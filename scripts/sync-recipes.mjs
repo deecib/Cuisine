@@ -8,7 +8,7 @@ const RECIPES_PATH = path.join(ROOT, "recipes.json");
 const MANUAL_LOG_PATH = path.join(ROOT, "needs-manual-paste.log");
 
 // ---------------------------------------------------------------------------
-// Nettoyage URL & IDs
+// Nettoyage URL, IDs & source par site
 // ---------------------------------------------------------------------------
 
 export function cleanSourceUrl(rawLine) {
@@ -17,14 +17,11 @@ export function cleanSourceUrl(rawLine) {
     .replace(/[\u200B-\u200D\uFEFF]/g, "")
     .trim();
 
-  // Extrait l'URL d'un lien Markdown [texte](https://...)
   const mdMatch = s.match(/\[[^\]]*\]\((https?:\/\/[^)\s]+)/i);
   if (mdMatch) s = mdMatch[1];
 
-  // Retire crochets / chevrons / parenthèses orphelins
   s = s.replace(/^[<\[\(]+|[>\]\)]+$/g, "").trim();
 
-  // Retire un éventuel trailing ')' cassé sur une URL copiée
   if (/^https?:\/\//i.test(s)) {
     try {
       const u = new URL(s);
@@ -47,16 +44,24 @@ export function recipeIdFromUrl(rawUrl) {
   return `r-${digest}`;
 }
 
-function detectSource(url) {
-  const u = url.toLowerCase();
+export function detectSource(urlOrObj) {
+  const raw =
+    typeof urlOrObj === "string"
+      ? urlOrObj
+      : String(urlOrObj?.sourceUrl || urlOrObj?.url || urlOrObj?.source || "");
+  const u = raw.toLowerCase();
+
   if (u.includes("hellofresh")) return "hellofresh";
   if (u.includes("marmiton")) return "marmiton";
+  if (u.includes("bbcgoodfood")) return "bbcgoodfood";
   if (u.includes("750g")) return "750g";
   if (u.includes("delhaize")) return "delhaize";
   if (u.includes("colruyt")) return "colruyt";
   if (u.includes("cuisineaz")) return "cuisineaz";
   if (u.includes("basicfit")) return "basicfit";
-  return "web";
+  if (/^https?:\/\//.test(u)) return "web";
+  if (typeof urlOrObj === "object" && urlOrObj?.source) return String(urlOrObj.source);
+  return "perso";
 }
 
 // ---------------------------------------------------------------------------
@@ -93,7 +98,6 @@ function stripHtmlToLines(htmlOrText) {
   if (!htmlOrText) return [];
   const raw = Array.isArray(htmlOrText) ? htmlOrText.join("\n") : String(htmlOrText);
 
-  // Si c'est déjà du texte sans balises, on nettoie juste les entités
   const withBreaks = raw
     .replace(/<\s*li[^>]*>/gi, "\n- ")
     .replace(/<\/\s*(p|li|ul|ol|div|h[1-6])\s*>/gi, "\n")
@@ -110,6 +114,60 @@ function stripHtmlToLines(htmlOrText) {
 
 function cleanText(val) {
   return stripHtmlToLines(val).join(" ").trim();
+}
+
+// ---------------------------------------------------------------------------
+// Garde-fou qualité : recettes complètes & en français
+// ---------------------------------------------------------------------------
+
+const EN_MARKERS =
+  /\b(tbsp|tsp|tablespoons?|teaspoons?|ounces?|shredded|preheat|simmer|boil the|handful of|cup of|chopped|sliced|diced|stir fry)\b/i;
+const FR_MARKERS =
+  /\b(cuillère|cuilleres|cuillères|ail|oignon|poivre|sel|huile|beurre|eau|pâte|pates|pâtes|four|casserole|poêle|poele|faire revenir|mélanger|melanger|ajouter|égoutter|egoutter)\b/i;
+
+export function validateFrenchCompleteRecipe(recipe, ldLanguage = "") {
+  const title = String(recipe?.title || "").trim();
+  const ingredients = Array.isArray(recipe?.ingredients) ? recipe.ingredients : [];
+  const steps = Array.isArray(recipe?.steps) ? recipe.steps : [];
+  const timeMin = Number(recipe?.timeMin) || 0;
+
+  if (!title || title.length < 3 || /^https?:\/\//i.test(title)) {
+    return { ok: false, reason: "missing_title" };
+  }
+  if (ingredients.length < 3) {
+    return { ok: false, reason: "incomplete_ingredients" };
+  }
+  if (steps.length < 2) {
+    return { ok: false, reason: "incomplete_steps" };
+  }
+  if (timeMin <= 0) {
+    return { ok: false, reason: "missing_time" };
+  }
+
+  const lang = String(ldLanguage || "").toLowerCase();
+  if (lang && !lang.startsWith("fr")) {
+    return { ok: false, reason: `non_fr_language:${lang}` };
+  }
+
+  const corpus = `${title} ${ingredients.join(" ")} ${steps.join(" ")}`;
+  const enHits = (corpus.match(new RegExp(EN_MARKERS.source, "gi")) || []).length;
+  const frHits = (corpus.match(new RegExp(FR_MARKERS.source, "gi")) || []).length;
+
+  if (enHits >= 2 && frHits === 0) {
+    return { ok: false, reason: "non_fr_content" };
+  }
+
+  return { ok: true, reason: null };
+}
+
+function mergeTags(existingTags, source) {
+  const set = new Set(
+    (Array.isArray(existingTags) ? existingTags : [])
+      .map((t) => String(t || "").trim().toLowerCase())
+      .filter(Boolean)
+  );
+  if (source) set.add(source);
+  return [...set];
 }
 
 // ---------------------------------------------------------------------------
@@ -208,7 +266,7 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
         "User-Agent":
           "Mozilla/5.0 (compatible; CuisineSyncBot/1.0; +https://github.com/deecib/Cuisine)",
         Accept: "text/html,application/xhtml+xml",
-        "Accept-Language": "fr-BE,fr;q=0.9,en;q=0.5",
+        "Accept-Language": "fr-BE,fr;q=0.9",
       },
     });
 
@@ -223,19 +281,15 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
       throw new Error("No JSON-LD Recipe found");
     }
 
-    const title = cleanText(ld.name) || url;
+    const title = cleanText(ld.name);
     const ingredients = (Array.isArray(ld.recipeIngredient) ? ld.recipeIngredient : [])
       .map((i) => cleanText(i))
       .filter(Boolean);
     const steps = parseInstructions(ld.recipeInstructions);
 
-    if (ingredients.length === 0 || steps.length === 0) {
-      throw new Error("Empty ingredients or steps");
-    }
-
     const prep = parseIsoDurationMinutes(ld.prepTime) || 0;
     const cook = parseIsoDurationMinutes(ld.cookTime) || 0;
-    const total = parseIsoDurationMinutes(ld.totalTime) || prep + cook || 25;
+    const total = parseIsoDurationMinutes(ld.totalTime) || prep + cook || 0;
     const servings = parseServings(ld.recipeYield);
 
     const nutrition = ld.nutrition && typeof ld.nutrition === "object" ? ld.nutrition : {};
@@ -244,17 +298,18 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
     const c = parseInt(String(nutrition.carbohydrateContent || "0").replace(/[^\d]/g, ""), 10) || 0;
     const f = parseInt(String(nutrition.fatContent || "0").replace(/[^\d]/g, ""), 10) || 0;
 
-    return {
+    const source = detectSource(url);
+    const candidate = {
       id: recipeIdFromUrl(url),
       title,
-      source: detectSource(url),
+      source,
       sourceUrl: url,
       timeMin: total,
       servings,
       priceBxlMin: 4.5,
       priceBxlMax: 7.5,
       favorite: false,
-      tags: [detectSource(url)],
+      tags: mergeTags([source], source),
       macros: { kcal, p, c, f },
       micros: {
         fibres: "—",
@@ -266,6 +321,13 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
       syncStatus: "auto_ldjson",
       syncError: null,
     };
+
+    const check = validateFrenchCompleteRecipe(candidate, ld.inLanguage);
+    if (!check.ok) {
+      throw new Error(`Rejected (${check.reason})`);
+    }
+
+    return candidate;
   } finally {
     clearTimeout(timer);
   }
@@ -296,9 +358,9 @@ async function readSources() {
 function isMalformedEntry(entry) {
   if (!entry || typeof entry !== "object") return true;
   if (entry.syncStatus === "needs_manual_paste") return true;
-  const hasIngredients = Array.isArray(entry.ingredients) && entry.ingredients.length > 0;
-  const hasSteps = Array.isArray(entry.steps) && entry.steps.length > 0;
-  return !hasIngredients && !hasSteps;
+  const hasIngredients = Array.isArray(entry.ingredients) && entry.ingredients.length >= 3;
+  const hasSteps = Array.isArray(entry.steps) && entry.steps.length >= 2;
+  return !hasIngredients || !hasSteps;
 }
 
 function sanitizeExistingEntry(entry) {
@@ -307,11 +369,13 @@ function sanitizeExistingEntry(entry) {
 
   if (cleanedUrl) {
     next.sourceUrl = cleanedUrl;
-    // Corrige uniquement les IDs tronqués connus en collision
     if (next.id === "r-aHR0cHM6" || next.id === "r-4oCLW2h0") {
       next.id = recipeIdFromUrl(cleanedUrl);
     }
   }
+
+  next.source = detectSource(next);
+  next.tags = mergeTags(next.tags, next.source);
 
   if (Array.isArray(next.steps)) {
     next.steps = next.steps.flatMap((s) => stripHtmlToLines(s));
@@ -335,15 +399,13 @@ async function main() {
     existing = [];
   }
 
-  // 1. Purge des entrées needs_manual_paste / vides + nettoyage des existantes
   const cleanedExisting = [];
   const seenIds = new Set();
   const seenUrls = new Set();
 
   for (const item of existing) {
-    if (isMalformedEntry(item)) continue;
     const sanitized = sanitizeExistingEntry(item);
-
+    if (isMalformedEntry(sanitized)) continue;
     if (seenIds.has(sanitized.id)) continue;
     if (sanitized.sourceUrl && seenUrls.has(sanitized.sourceUrl)) continue;
 
@@ -352,7 +414,6 @@ async function main() {
     cleanedExisting.push(sanitized);
   }
 
-  // 2. Récupération des nouvelles URLs
   const manualFailures = [];
   let addedCount = 0;
 
@@ -370,7 +431,7 @@ async function main() {
       seenIds.add(recipe.id);
       seenUrls.add(url);
       addedCount += 1;
-      console.log(`[OK] ${recipe.id} — ${recipe.title}`);
+      console.log(`[OK] ${recipe.id} (${recipe.source}) — ${recipe.title}`);
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
       manualFailures.push(`${url} # ${reason}`);
@@ -378,14 +439,12 @@ async function main() {
     }
   }
 
-  // 3. Écriture atomique de recipes.json
   await fs.writeFile(
     RECIPES_PATH,
     `${JSON.stringify(cleanedExisting, null, 2)}\n`,
     "utf8"
   );
 
-  // 4. Log séparé pour les URLs à revoir (jamais injectées dans recipes.json)
   if (manualFailures.length > 0) {
     await fs.writeFile(
       MANUAL_LOG_PATH,
