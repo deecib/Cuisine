@@ -38,8 +38,15 @@
     }
     h1 { margin: 0 0 4px; font-size: 1.38rem; }
     h2 { margin: 0 0 10px; font-size: 1.08rem; }
-    h3.aisle-title {
+    .aisle-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin: 12px 0 6px;
+    }
+    h3.aisle-title {
+      margin: 0;
       font-size: 0.92rem;
       color: var(--accent-dark);
       text-transform: uppercase;
@@ -248,10 +255,11 @@
     .timer-readout { font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--accent-dark); min-width: 72px; }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none;
-      align-items: center; justify-content: center; padding: 14px; z-index: 50;
+      align-items: center; justify-content: center; padding: 14px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
+      position: relative; z-index: 101;
       background: #fff; border-radius: 20px; max-width: 640px; width: 100%; padding: 18px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); max-height: 90vh; overflow-y: auto;
     }
@@ -386,6 +394,7 @@
     const TABS = [
       ["all", "Toutes"],
       ["my_meals", "Mes repas"],
+      ["cooked", "Déjà faits"],
       ["season", "De saison"],
       ["fav", "Favorites ★"],
       ["high_protein", "Riche en protéines"],
@@ -603,6 +612,10 @@
       return Array.isArray(myMeals) && myMeals.includes(id);
     }
 
+    function isAlreadyCooked(id) {
+      return Boolean(historyMap && Object.prototype.hasOwnProperty.call(historyMap, id) && historyMap[id]);
+    }
+
     function matchesFood(r, key) {
       const tags = (r.tags || []).map(t => String(t).toLowerCase());
       if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage") || tags.includes("oeufs_fromage"))) return true;
@@ -614,6 +627,7 @@
     function matchesSingleTab(r, k) {
       if (k === "all") return true;
       if (k === "my_meals") return isInMyMeals(r.id);
+      if (k === "cooked") return isAlreadyCooked(r.id);
       if (k === "fav") return Boolean(r.favorite);
       if (k === "season") return isSeasonal(r);
       if (k === "high_protein") return isHighProtein(r);
@@ -682,6 +696,14 @@
       renderAll();
     }
 
+    function removeCookedHistory(id) {
+      if (historyMap && Object.prototype.hasOwnProperty.call(historyMap, id)) {
+        delete historyMap[id];
+      }
+      saveState();
+      renderAll();
+    }
+
     function addToMyMeals(id) {
       if (!Array.isArray(myMeals)) myMeals = [];
       if (!myMeals.includes(id)) myMeals.unshift(id);
@@ -743,7 +765,8 @@
         localStorage.setItem(PACK_MODE_KEY, JSON.stringify(packPricingEnabled));
       } catch {}
       const seasonInfo = hasAnySeasonData() ? currentSeason : `${currentSeason} (sans champ seasons)`;
-      setStatus(`Saison : ${seasonInfo} · Mes repas : ${myMeals.length} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length} · Pots BXL : ${packPricingEnabled ? "ON" : "OFF"}.`);
+      const cookedCount = Object.keys(historyMap || {}).length;
+      setStatus(`Saison : ${seasonInfo} · Mes repas : ${myMeals.length} · Déjà faits : ${cookedCount} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length} · Pots BXL : ${packPricingEnabled ? "ON" : "OFF"}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -842,16 +865,134 @@
       return list;
     }
 
+    function parseIngredientLine(line) {
+      const trimmed = String(line || "").trim();
+      const match = trimmed.match(/^(\d+(?:[.,]\d+)?)\s*(g|kg|ml|cl|l|c\.s\.|c\.c\.|tranches?)?\s+(?:de\s+|d')?(.+)$/i);
+      if (!match) return { key: trimmed.toLowerCase(), qty: null, unit: "", label: trimmed };
+      let qty = parseFloat(match[1].replace(",", "."));
+      let unit = (match[2] || "").toLowerCase();
+      const name = match[3].trim();
+      if (unit === "kg") { qty *= 1000; unit = "g"; }
+      if (unit === "cl") { qty *= 10; unit = "ml"; }
+      if (unit === "l") { qty *= 1000; unit = "ml"; }
+      return { key: `${name.toLowerCase()}__${unit}`, qty, unit, label: name };
+    }
+
+    function computeCartMetrics() {
+      const entries = Object.entries(cart.items || {})
+        .map(([id, portions]) => ({ recipe: recipes.find(x => x.id === id), portions }))
+        .filter(x => x.recipe && x.portions > 0);
+      if (!entries.length) {
+        return { entries: [], items: [], recipeItemStats: new Map(), totalPortions: 0, initMin: 0, initMax: 0, remMin: 0, remMax: 0, remainingItemsCount: 0, totalItemsCount: 0 };
+      }
+      const checkedSet = new Set(cart.checked || []);
+      const map = new Map();
+      const recipeItemStats = new Map();
+      let minTotal = 0, maxTotal = 0, minRemaining = 0, maxRemaining = 0, totalPortions = 0;
+
+      for (const { recipe: r, portions } of entries) {
+        const factor = portions / Math.max(1, Number(r.servings) || 2);
+        const rMin = (Number(r.priceBxlMin) || 0) * factor;
+        const rMax = (Number(r.priceBxlMax) || 0) * factor;
+        totalPortions += portions;
+        minTotal += rMin;
+        maxTotal += rMax;
+
+        const rLines = r.ingredients || [];
+        const rKeys = [];
+        for (const line of rLines) {
+          const p = parseIngredientLine(line);
+          const ex = map.get(p.key);
+          let itemId = p.key;
+          if (ex && p.qty !== null && ex.qty !== null) {
+            ex.qty += p.qty * factor;
+            if (!ex.sources.includes(r.title)) ex.sources.push(r.title);
+          } else {
+            itemId = ex ? `${p.key}__${r.id}` : p.key;
+            const packRule = detectPackRule(`${line} ${p.label}`);
+            map.set(itemId, {
+              id: itemId,
+              qty: p.qty !== null ? p.qty * factor : null,
+              unit: p.unit,
+              label: p.qty !== null ? p.label : line,
+              sources: [r.title],
+              packRule
+            });
+          }
+          rKeys.push(itemId);
+        }
+        recipeItemStats.set(r.id, { keys: rKeys, min: rMin, max: rMax });
+      }
+
+      let packExtraMin = 0, packExtraMax = 0, packRemainingMin = 0, packRemainingMax = 0;
+      const items = [...map.values()].map(it => {
+        let formatted = it.label;
+        if (it.qty !== null) {
+          const q = it.unit === "g" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} kg`
+            : it.unit === "ml" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} L`
+            : `${Math.round(it.qty*10)/10} ${it.unit}`.trim();
+          formatted = `${q} ${it.label}`;
+        }
+        const inPantry = Boolean(it.packRule && pantrySet.has(it.packRule.pantryKey));
+        const isC = checkedSet.has(it.id);
+        const addPack = packPricingEnabled && it.packRule && !inPantry;
+        if (addPack) {
+          packExtraMin += it.packRule.min;
+          packExtraMax += it.packRule.max;
+          if (!isC) {
+            packRemainingMin += it.packRule.min;
+            packRemainingMax += it.packRule.max;
+          }
+        }
+        return { ...it, formatted, aisle: getAisle(it.label), inPantry, addPack };
+      });
+
+      for (const { recipe: r } of entries) {
+        const st = recipeItemStats.get(r.id);
+        if (!st || !st.keys.length) {
+          minRemaining += st?.min || 0;
+          maxRemaining += st?.max || 0;
+          continue;
+        }
+        const remainingCount = st.keys.filter(k => !checkedSet.has(k)).length;
+        const ratio = remainingCount / st.keys.length;
+        minRemaining += st.min * ratio;
+        maxRemaining += st.max * ratio;
+      }
+
+      const totalItemsCount = items.length;
+      const remainingItemsCount = items.filter(it => !checkedSet.has(it.id)).length;
+
+      return {
+        entries,
+        items,
+        recipeItemStats,
+        totalPortions,
+        initMin: minTotal + packExtraMin,
+        initMax: maxTotal + packExtraMax,
+        remMin: minRemaining + packRemainingMin,
+        remMax: maxRemaining + packRemainingMax,
+        remainingItemsCount,
+        totalItemsCount
+      };
+    }
+
     function renderMainNav() {
       const nav = document.getElementById("main-nav");
       const weekCount = (weekState.ids || []).length;
-      const cartCount = Object.keys(cart.items || {}).length;
+      const cartMetrics = computeCartMetrics();
+      const cartCount = cartMetrics.entries.length;
+      const cartLabel = cartCount > 0
+        ? `Courses (${cartCount} · ${cartMetrics.remainingItemsCount}/${cartMetrics.totalItemsCount})`
+        : "Courses (0)";
       const mealsCount = (myMeals || []).length;
+      const cookedCount = Object.keys(historyMap || {}).length;
       nav.innerHTML = `
-        <button type="button" class="nav-btn ${activeView==="catalog"?"active":""}" data-view="catalog">Recettes (${recipes.length})</button>
+        <button type="button" class="nav-btn ${activeView==="catalog" && !activeTabs.has("my_meals") && !activeTabs.has("cooked")?"active":""}" data-view="catalog">Recettes (${recipes.length})</button>
         <button type="button" class="nav-btn ${activeView==="week"?"active":""}" data-view="week">Semaine (${weekCount})</button>
-        <button type="button" class="nav-btn ${activeView==="cart"?"active":""}" data-view="cart">Courses (${cartCount})</button>
+        <button type="button" class="nav-btn ${activeView==="cart"?"active":""}" data-view="cart">${esc(cartLabel)}</button>
         <button type="button" class="nav-btn ${activeView==="catalog" && activeTabs.has("my_meals") && activeTabs.size===1?"active":""}" data-view="my_meals">Mes repas (${mealsCount})</button>
+        <button type="button" class="nav-btn ${activeView==="catalog" && activeTabs.has("cooked") && activeTabs.size===1?"active":""}" data-view="cooked">Déjà faits (${cookedCount})</button>
       `;
       nav.querySelectorAll("[data-view]").forEach(btn => {
         btn.onclick = () => {
@@ -859,8 +1000,14 @@
           if (v === "my_meals") {
             activeView = "catalog";
             activeTabs = new Set(["my_meals"]);
+          } else if (v === "cooked") {
+            activeView = "catalog";
+            activeTabs = new Set(["cooked"]);
           } else {
             activeView = v;
+            if (v === "catalog" && (activeTabs.has("my_meals") || activeTabs.has("cooked"))) {
+              activeTabs = new Set(["all"]);
+            }
           }
           renderAll();
         };
@@ -1011,13 +1158,18 @@
           ? " (aucun champ « seasons » n'est renseigné dans recipes.json)"
           : activeTabs.has("my_meals")
             ? " (confirme une recette dans Courses pour l'ajouter ici)"
-            : "";
+            : activeTabs.has("cooked")
+              ? " (aucun plat marqué comme déjà fait)"
+              : "";
         grid.innerHTML = `<div class="empty">Aucune recette ne correspond à ce filtre${esc(extra)}.</div>`;
         return;
       }
+      const inCookedTab = activeTabs.has("cooked");
+      const inMealsTab = activeTabs.has("my_meals");
       grid.innerHTML = list.map(r => {
         const inCart = Boolean(cart.items[r.id]);
         const inMeals = isInMyMeals(r.id);
+        const cooked = isAlreadyCooked(r.id);
         const histLabel = formatLastCooked(r.id);
         const seasonal = isSeasonal(r);
         const pHits = pantryMatchCount(r);
@@ -1046,9 +1198,10 @@
             <div class="rcp-actions">
               <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${cooked && inCookedTab ? `<button type="button" class="btn-ghost btn-sm" data-rm-cooked="${esc(r.id)}" style="color:var(--danger);">Retirer fait</button>` : ""}
                 ${inMeals ? `<button type="button" class="btn-ghost btn-sm" data-rm-meal="${esc(r.id)}" style="color:var(--danger);">Retirer repas</button>` : `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>`}
                 <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double">×2</button>
-                <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses"}</button>
+                <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${(inMealsTab || inCookedTab) ? "Remettre en courses" : (inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses")}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
               </div>
             </div>
@@ -1065,6 +1218,7 @@
         };
       });
       grid.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
+      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rm-cooked); });
       grid.querySelectorAll("[data-rm-meal]").forEach(btn => { btn.onclick = () => removeFromMyMeals(btn.dataset.rmMeal); });
       grid.querySelectorAll("[data-batch]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.batch, 2); });
       grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
@@ -1205,124 +1359,35 @@
       box.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
     }
 
-    function parseIngredientLine(line) {
-      const trimmed = String(line || "").trim();
-      const match = trimmed.match(/^(\d+(?:[.,]\d+)?)\s*(g|kg|ml|cl|l|c\.s\.|c\.c\.|tranches?)?\s+(?:de\s+|d')?(.+)$/i);
-      if (!match) return { key: trimmed.toLowerCase(), qty: null, unit: "", label: trimmed };
-      let qty = parseFloat(match[1].replace(",", "."));
-      let unit = (match[2] || "").toLowerCase();
-      const name = match[3].trim();
-      if (unit === "kg") { qty *= 1000; unit = "g"; }
-      if (unit === "cl") { qty *= 10; unit = "ml"; }
-      if (unit === "l") { qty *= 1000; unit = "ml"; }
-      return { key: `${name.toLowerCase()}__${unit}`, qty, unit, label: name };
-    }
-
     function renderCart() {
       renderMainNav();
       renderTabs();
       const box = document.getElementById("cart-view");
-      const entries = Object.entries(cart.items || {})
-        .map(([id, portions]) => ({ recipe: recipes.find(x => x.id === id), portions }))
-        .filter(x => x.recipe && x.portions > 0);
+      const metrics = computeCartMetrics();
+      const { entries, items, recipeItemStats, totalPortions, initMin, initMax, remMin, remMax } = metrics;
       if (!entries.length) {
         box.innerHTML = `<div class="empty">Ta liste de courses est vide. Utilise <strong>Semaine</strong> ou <strong>+ Courses</strong>.</div>`;
         return;
       }
 
       const checkedSet = new Set(cart.checked || []);
-      const map = new Map();
-      const recipeItemStats = new Map();
-      let minTotal = 0, maxTotal = 0, minRemaining = 0, maxRemaining = 0, totalPortions = 0;
-
-      for (const { recipe: r, portions } of entries) {
-        const factor = portions / Math.max(1, Number(r.servings) || 2);
-        const rMin = (Number(r.priceBxlMin) || 0) * factor;
-        const rMax = (Number(r.priceBxlMax) || 0) * factor;
-        totalPortions += portions;
-        minTotal += rMin;
-        maxTotal += rMax;
-
-        const rLines = r.ingredients || [];
-        const rKeys = [];
-
-        for (const line of rLines) {
-          const p = parseIngredientLine(line);
-          const ex = map.get(p.key);
-          let itemId = p.key;
-          if (ex && p.qty !== null && ex.qty !== null) {
-            ex.qty += p.qty * factor;
-            if (!ex.sources.includes(r.title)) ex.sources.push(r.title);
-          } else {
-            itemId = ex ? `${p.key}__${r.id}` : p.key;
-            const packRule = detectPackRule(`${line} ${p.label}`);
-            map.set(itemId, {
-              id: itemId,
-              qty: p.qty !== null ? p.qty * factor : null,
-              unit: p.unit,
-              label: p.qty !== null ? p.label : line,
-              sources: [r.title],
-              packRule
-            });
-          }
-          rKeys.push(itemId);
-        }
-        recipeItemStats.set(r.id, { keys: rKeys, min: rMin, max: rMax });
-      }
-
-      let packExtraMin = 0, packExtraMax = 0, packRemainingMin = 0, packRemainingMax = 0;
-      const items = [...map.values()].map(it => {
-        let formatted = it.label;
-        if (it.qty !== null) {
-          const q = it.unit === "g" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} kg`
-            : it.unit === "ml" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} L`
-            : `${Math.round(it.qty*10)/10} ${it.unit}`.trim();
-          formatted = `${q} ${it.label}`;
-        }
-        const inPantry = Boolean(it.packRule && pantrySet.has(it.packRule.pantryKey));
-        const isC = checkedSet.has(it.id);
-        const addPack = packPricingEnabled && it.packRule && !inPantry;
-        if (addPack) {
-          packExtraMin += it.packRule.min;
-          packExtraMax += it.packRule.max;
-          if (!isC) {
-            packRemainingMin += it.packRule.min;
-            packRemainingMax += it.packRule.max;
-          }
-        }
-        return { ...it, formatted, aisle: getAisle(it.label), inPantry, addPack };
-      });
-
-      for (const { recipe: r } of entries) {
-        const st = recipeItemStats.get(r.id);
-        if (!st || !st.keys.length) {
-          minRemaining += st?.min || 0;
-          maxRemaining += st?.max || 0;
-          continue;
-        }
-        const remainingCount = st.keys.filter(k => !checkedSet.has(k)).length;
-        const ratio = remainingCount / st.keys.length;
-        minRemaining += st.min * ratio;
-        maxRemaining += st.max * ratio;
-      }
-
-      const initMin = minTotal + packExtraMin;
-      const initMax = maxTotal + packExtraMax;
-      const remMin = minRemaining + packRemainingMin;
-      const remMax = maxRemaining + packRemainingMax;
 
       const groupedHtml = AISLE_ORDER.map(aisle => {
         const rows = items.filter(it => it.aisle === aisle);
         if (!rows.length) return "";
+        const allChecked = rows.every(it => checkedSet.has(it.id));
         return `
-          <h3 class="aisle-title">${esc(aisle)}</h3>
+          <div class="aisle-head">
+            <h3 class="aisle-title">${esc(aisle)}</h3>
+            <button type="button" class="btn-ghost btn-sm" data-aisle-toggle="${esc(aisle)}" data-checked-all="${allChecked ? "1" : "0"}">${allChecked ? "Tout décocher" : "Tout cocher"}</button>
+          </div>
           <ul class="shop-list">
             ${rows.map(it => {
               const isC = checkedSet.has(it.id);
               const packChip = it.packRule
                 ? (it.inPantry
                     ? `<span class="chip chip-accent">Placard</span>`
-                    : (packPricingEnabled ? `<span class="chip chip-pack">+${it.packRule.min.toFixed(1)}–${it.packRule.max.toFixed(1)}€ pot</span>` : ""))
+                    : (packPricingEnabled ? `<span class="chip chip-pack" title="${esc(it.packRule.label)}">+${it.packRule.min.toFixed(1)}–${it.packRule.max.toFixed(1)}€ pot</span>` : ""))
                 : "";
               return `<li class="shop-item ${isC?"checked":""}">
                 <label><input type="checkbox" data-chk="${esc(it.id)}" ${isC?"checked":""} /><span>${esc(it.formatted)}</span></label>
@@ -1365,7 +1430,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <h2 style="margin:0;">Ingrédients par rayons BXL (${items.length})</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <label class="tag-check" style="padding:5px 9px;font-size:0.76rem;">
+              <label class="tag-check" style="padding:5px 9px;font-size:0.76rem;" title="Ajoute un prix plancher réaliste pour les formats complets (épices, huiles, sauces, bouillons) sauf si cochés dans le garde-manger ou dans la liste.">
                 <input type="checkbox" id="toggle-pack-pricing" ${packPricingEnabled ? "checked" : ""} />
                 <span>Gros pots BXL</span>
               </label>
@@ -1374,14 +1439,30 @@
               <button type="button" class="btn-ghost btn-sm" id="btn-clear-cart" style="color:var(--danger);">Vider</button>
             </div>
           </div>
+          <div class="note-box" style="margin-top:0;">
+            <strong>Gros pots BXL :</strong> ajoute un prix minimum réaliste pour les formats complets (épices, huiles, sauces, bouillons) dans le budget des courses, sauf si tu les as cochés dans le garde-manger ou dans la liste.
+          </div>
           ${groupedHtml}
         </div>
       `;
       document.getElementById("toggle-pack-pricing").onchange = e => {
         packPricingEnabled = e.target.checked;
         saveState();
-        renderCart();
+        renderAll();
       };
+      box.querySelectorAll("[data-aisle-toggle]").forEach(btn => {
+        btn.onclick = () => {
+          const aisle = btn.dataset.aisleToggle;
+          const allChecked = btn.dataset.checkedAll === "1";
+          const aisleIds = items.filter(it => it.aisle === aisle).map(it => it.id);
+          const nextChecked = new Set(cart.checked || []);
+          if (allChecked) aisleIds.forEach(id => nextChecked.delete(id));
+          else aisleIds.forEach(id => nextChecked.add(id));
+          cart.checked = [...nextChecked];
+          saveState();
+          renderAll();
+        };
+      });
       box.querySelectorAll("[data-step]").forEach(btn => {
         btn.onclick = () => {
           const id = btn.dataset.step;
@@ -1417,7 +1498,7 @@
           const id = chk.dataset.chk;
           if (chk.checked) { if (!cart.checked.includes(id)) cart.checked.push(id); }
           else cart.checked = cart.checked.filter(x => x !== id);
-          saveState(); renderCart();
+          saveState(); renderAll();
         };
       });
       document.getElementById("btn-copy-cart").onclick = async () => {
@@ -1428,7 +1509,7 @@
         }).filter(Boolean).join("\n\n");
         try { await navigator.clipboard.writeText(txt); setStatus("Liste copiée par rayons."); } catch {}
       };
-      document.getElementById("btn-clear-checked").onclick = () => { cart.checked = []; saveState(); renderCart(); };
+      document.getElementById("btn-clear-checked").onclick = () => { cart.checked = []; saveState(); renderAll(); };
       document.getElementById("btn-clear-cart").onclick = () => { cart = { items: {}, checked: [] }; saveState(); renderAll(); };
     }
 
@@ -1453,6 +1534,7 @@
       const box = document.getElementById("modal-content");
       const bd = document.getElementById("modal-backdrop");
       box.innerHTML = html;
+      box.scrollTop = 0;
       bd.classList.add("open");
       box.querySelector("#close-modal")?.addEventListener("click", closeModal);
     }
@@ -1470,6 +1552,7 @@
       const stepText = (r.steps || []).join(" ");
       const foundMin = Number((stepText.match(/(\d+)\s*min/i) || [])[1]) || Number(r.timeMin) || 10;
       timerSec = foundMin * 60;
+      const cooked = isAlreadyCooked(id);
       const histLabel = formatLastCooked(id);
 
       openModal(`
@@ -1505,6 +1588,7 @@
           <button type="button" class="btn btn-primary" id="m-cart">+ Courses</button>
           <button type="button" class="btn-ghost" id="m-batch">×2 Portions</button>
           <button type="button" class="btn-ghost" id="m-cooked">Marquer fait</button>
+          ${cooked ? `<button type="button" class="btn-ghost" id="m-rm-cooked" style="color:var(--danger);">Retirer fait</button>` : ""}
           <button type="button" class="btn-ghost" id="m-fav">${r.favorite ? "Retirer favori" : "Favori ★"}</button>
         </div>
       `);
@@ -1553,6 +1637,10 @@
       document.getElementById("m-cart").onclick = () => { addToCart(id, 1); closeModal(); };
       document.getElementById("m-batch").onclick = () => { addToCart(id, 2); closeModal(); };
       document.getElementById("m-cooked").onclick = () => { markCooked(id); openRecipeModal(id); };
+      const rmCookedBtn = document.getElementById("m-rm-cooked");
+      if (rmCookedBtn) {
+        rmCookedBtn.onclick = () => { removeCookedHistory(id); openRecipeModal(id); };
+      }
       document.getElementById("m-fav").onclick = () => { localState.favorites[id] = !r.favorite; mergeCatalog(); saveState(); renderAll(); openRecipeModal(id); };
     }
 
@@ -1685,7 +1773,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=4").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=7").catch(() => {});
       });
     }
   </script>
