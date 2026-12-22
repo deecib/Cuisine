@@ -29,6 +29,39 @@ function detectSourceFromRaw(safeRaw, url) {
   return safeRaw.syncStatus ? "hellofresh" : "perso";
 }
 
+function estimateMacrosFromIngredients(ingredients, servings) {
+  const safeServings = Math.max(1, Number(servings) || 2);
+  const lines = Array.isArray(ingredients) ? ingredients : [];
+  let kcal = 0, p = 0, c = 0, f = 0;
+
+  for (const rawLine of lines) {
+    const line = String(rawLine || "").toLowerCase();
+    const qtyMatch = line.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|l)?/i);
+    let qty = qtyMatch ? parseFloat(qtyMatch[1].replace(",", ".")) : 100;
+    const unit = (qtyMatch?.[2] || "").toLowerCase();
+    if (unit === "kg" || unit === "l") qty *= 1000;
+    if (unit === "cl") qty *= 10;
+    const factor = Math.min(Math.max(qty / 100, 0.25), 8);
+
+    if (/(poulet|dinde|volaille)/.test(line)) { kcal += 165 * factor; p += 31 * factor; f += 3.6 * factor; }
+    else if (/(bœuf|boeuf|steak|haché)/.test(line)) { kcal += 230 * factor; p += 26 * factor; f += 14 * factor; }
+    else if (/(saumon|cabillaud|thon|poisson|crevette)/.test(line)) { kcal += 160 * factor; p += 24 * factor; f += 7 * factor; }
+    else if (/(œuf|oeuf)/.test(line)) { const n = qtyMatch && !unit ? qty : 1; kcal += 72 * n; p += 6.3 * n; f += 4.8 * n; }
+    else if (/(lentille|pois chiche|haricot|tofu)/.test(line)) { kcal += 130 * factor; p += 9 * factor; c += 18 * factor; f += 2.5 * factor; }
+    else if (/(riz|pâtes|pates|spaghetti|penne|quinoa|semoule|boulgour)/.test(line)) { kcal += 350 * factor; p += 12 * factor; c += 72 * factor; f += 1.5 * factor; }
+    else if (/(pomme de terre|patate)/.test(line)) { kcal += 85 * factor; p += 2 * factor; c += 19 * factor; }
+    else if (/(fromage|feta|mozzarella|parmesan|cheddar|chèvre|chevre)/.test(line)) { kcal += 340 * factor; p += 22 * factor; f += 27 * factor; }
+    else if (/(huile|beurre|crème|creme)/.test(line)) { kcal += 650 * factor; f += 72 * factor; }
+  }
+
+  return {
+    kcal: Math.round(kcal / safeServings),
+    p: Math.round(p / safeServings),
+    c: Math.round(c / safeServings),
+    f: Math.round(f / safeServings)
+  };
+}
+
 function estimateBxlPrice(recipe) {
   const servings = parseServings(recipe.servings ?? recipe.recipeYield);
   const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
@@ -71,14 +104,17 @@ export function normalizeRecipe(raw) {
     : (parseIsoMinutes(safeRaw.totalTime) ?? parseIsoMinutes(safeRaw.prepTime) ?? 25);
 
   const servings = parseServings(safeRaw.servings ?? safeRaw.recipeYield);
-
   const nutrition = safeRaw.nutrition || {};
-  const macros = {
-    kcal: Number(safeRaw.macros?.kcal ?? parseFloat(nutrition.calories) ?? 0) || 0,
-    p: Number(safeRaw.macros?.p ?? parseFloat(nutrition.proteinContent) ?? 0) || 0,
-    c: Number(safeRaw.macros?.c ?? parseFloat(nutrition.carbohydrateContent) ?? 0) || 0,
-    f: Number(safeRaw.macros?.f ?? parseFloat(nutrition.fatContent) ?? 0) || 0
-  };
+
+  const rawKcal = Number(safeRaw.macros?.kcal ?? parseFloat(nutrition.calories) ?? 0) || 0;
+  const rawP = Number(safeRaw.macros?.p ?? parseFloat(nutrition.proteinContent) ?? 0) || 0;
+  const rawC = Number(safeRaw.macros?.c ?? parseFloat(nutrition.carbohydrateContent) ?? 0) || 0;
+  const rawF = Number(safeRaw.macros?.f ?? parseFloat(nutrition.fatContent) ?? 0) || 0;
+
+  const hasExistingMacros = (rawKcal + rawP + rawC + rawF) > 0;
+  const macros = hasExistingMacros
+    ? { kcal: rawKcal, p: rawP, c: rawC, f: rawF }
+    : estimateMacrosFromIngredients(safeRaw.ingredients, servings);
 
   const minVal = Number(safeRaw.priceBxlMin);
   const maxVal = Number(safeRaw.priceBxlMax);
@@ -99,6 +135,7 @@ export function normalizeRecipe(raw) {
     timeMin,
     servings,
     macros,
+    macrosEstimated: hasExistingMacros ? Boolean(safeRaw.macrosEstimated) : true,
     micros: safeRaw.micros || { fibres: "—", fer: "—", potassium: "—" },
     ...prices
   };
