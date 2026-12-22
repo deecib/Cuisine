@@ -1,0 +1,34 @@
+name: Normalize recipes.json
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Normalize recipes.json
+        run: node scripts/normalize-recipes.mjs recipes.json
+
+      - name: Commit updated recipes.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recipes.json
+          if git diff --staged --quiet; then
+            echo "Aucun changement à commit"
+          else
+            git commit -m "chore: normalize recipes.json metadata and prices"
+            git push
+          fi
