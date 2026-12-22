@@ -141,6 +141,16 @@
       display: inline-flex; align-items: center; justify-content: center;
       width: 18px; height: 18px; border-radius: 999px; color: #fff; font-size: 0.6rem; font-weight: 900;
     }
+    .nutri-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; padding: 0 7px; border-radius: 7px;
+      font-weight: 900; font-size: 0.76rem; color: #fff; letter-spacing: 0.02em;
+    }
+    .nutri-A { background: #15803d; }
+    .nutri-B { background: #65a30d; }
+    .nutri-C { background: #eab308; color: #0f172a; }
+    .nutri-D { background: #ea580c; }
+    .nutri-E { background: #dc2626; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.78rem; color: var(--muted); }
     .chip { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
     .chip-accent { background: var(--accent-soft); color: var(--accent-dark); }
@@ -225,7 +235,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
           <h1>Cuisine BXL</h1>
-          <p class="sub" id="header-sub">Socle recipes.json · Propositions hebdo · Rayons Bruxelles · Historique</p>
+          <p class="sub" id="header-sub">Socle recipes.json · Score nutritionnel · Rayons Bruxelles · Historique</p>
         </div>
         <button class="btn btn-primary" id="btn-open-add" type="button">+ Ajouter une recette</button>
       </div>
@@ -247,6 +257,14 @@
           </summary>
           <div class="drawer-grid">
             <select id="source-filter" aria-label="Filtrer par source"><option value="ALL">Toutes les sources</option></select>
+            <select id="nutri-filter" aria-label="Score nutritionnel">
+              <option value="ALL">Nutri-Score : tous</option>
+              <option value="A">Nutri A</option>
+              <option value="B">Nutri B</option>
+              <option value="C">Nutri C</option>
+              <option value="D">Nutri D</option>
+              <option value="E">Nutri E</option>
+            </select>
             <select id="max-time-filter" aria-label="Temps max">
               <option value="ALL">Temps : tous</option>
               <option value="15">≤ 15 min</option>
@@ -267,6 +285,7 @@
             </select>
             <select id="sort-select" aria-label="Trier par">
               <option value="default">Tri par défaut</option>
+              <option value="nutriAsc">Meilleur Nutri-Score (A → E)</option>
               <option value="seasonFirst">Saison d'abord</option>
               <option value="priceAsc">Prix croissant (€)</option>
               <option value="timeAsc">Plus rapide (min)</option>
@@ -327,6 +346,7 @@
       ["week", "Semaine"],
       ["cart", "Courses"],
       ["fav", "Favorites ★"],
+      ["high_protein", "Riche en protéines"],
       ["boeuf", "Bœuf"],
       ["poulet", "Poulet"],
       ["vegetarien", "Végétarien"],
@@ -412,11 +432,62 @@
     let activeTabs = new Set(["all"]);
     let searchQuery = "";
     let sourceFilter = "ALL";
+    let nutriFilter = "ALL";
     let maxTimeFilter = "ALL";
     let maxPriceFilter = "ALL";
     let diffFilter = "ALL";
     let hideRecentFilter = false;
     let sortMode = "default";
+
+    function computeNutriScore(r) {
+      const explicit = String(r?.nutriScore || "").trim().toUpperCase();
+      if (["A", "B", "C", "D", "E"].includes(explicit)) return explicit;
+      const kcal = Number(r?.macros?.kcal) || 0;
+      const prot = Number(r?.macros?.p) || 0;
+      const fat = Number(r?.macros?.f) || 0;
+      const fibRaw = parseFloat(String(r?.micros?.fibres || "").replace(",", "."));
+      const fibers = Number.isFinite(fibRaw) ? fibRaw : 0;
+
+      let points = 0;
+      if (kcal > 900) points += 5;
+      else if (kcal > 750) points += 4;
+      else if (kcal > 600) points += 3;
+      else if (kcal > 450) points += 2;
+      else if (kcal > 300) points += 1;
+
+      if (fat > 38) points += 4;
+      else if (fat > 28) points += 3;
+      else if (fat > 18) points += 2;
+      else if (fat > 10) points += 1;
+
+      if (prot >= 40) points -= 3;
+      else if (prot >= 28) points -= 2;
+      else if (prot >= 18) points -= 1;
+
+      if (fibers >= 8) points -= 2;
+      else if (fibers >= 4) points -= 1;
+
+      if (points <= 0) return "A";
+      if (points <= 2) return "B";
+      if (points <= 4) return "C";
+      if (points <= 6) return "D";
+      return "E";
+    }
+
+    function nutriRank(grade) {
+      return { A: 1, B: 2, C: 3, D: 4, E: 5 }[grade] || 6;
+    }
+
+    function renderNutriBadge(r) {
+      const grade = computeNutriScore(r);
+      return `<span class="nutri-badge nutri-${grade}" title="Score nutritionnel : ${grade}">Nutri ${grade}</span>`;
+    }
+
+    function isHighProtein(r) {
+      const tags = (r?.tags || []).map(t => String(t).toLowerCase());
+      if (tags.includes("high_protein") || tags.includes("proteines") || tags.includes("riche_en_proteines")) return true;
+      return (Number(r?.macros?.p) || 0) >= 30;
+    }
 
     function isSeasonal(r) {
       const seasons = r?.seasons;
@@ -427,7 +498,7 @@
 
     function matchesFood(r, key) {
       const tags = (r.tags || []).map(t => String(t).toLowerCase());
-      if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage"))) return true;
+      if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage") || tags.includes("oeufs_fromage"))) return true;
       if (tags.includes(key)) return true;
       const hay = `${r.title || ""} ${(r.ingredients || []).join(" ")}`;
       return Boolean(FOOD_PATTERNS[key]?.test(hay));
@@ -437,6 +508,7 @@
       if (k === "all") return true;
       if (k === "fav") return Boolean(r.favorite);
       if (k === "season") return isSeasonal(r);
+      if (k === "high_protein") return isHighProtein(r);
       if (FOOD_PATTERNS[k]) return matchesFood(r, k);
       return (r.tags || []).includes(k);
     }
@@ -555,17 +627,43 @@
       return `<span class="source-badge" style="background:${s.bg};color:${s.text};"><span class="source-dot" style="background:${s.color};">${esc(s.abbr)}</span>${esc(s.name)}</span>`;
     }
 
-    function populateSourceFilter() {
+    function getBasePoolForFacet(skipFacet) {
+      const q = searchQuery.trim().toLowerCase();
+      return recipes.filter(r => {
+        if (skipFacet !== "source" && sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
+        if (skipFacet !== "nutri" && nutriFilter !== "ALL" && computeNutriScore(r) !== nutriFilter) return false;
+        if (skipFacet !== "time" && maxTimeFilter !== "ALL" && Number(r.timeMin) > Number(maxTimeFilter)) return false;
+        if (skipFacet !== "price" && maxPriceFilter !== "ALL" && Number(r.priceBxlMin) > Number(maxPriceFilter)) return false;
+        if (skipFacet !== "diff" && diffFilter !== "ALL" && getDifficulty(r) !== Number(diffFilter)) return false;
+        if (skipFacet !== "recent" && hideRecentFilter && isRecent(r.id, 14)) return false;
+        if (!q) return true;
+        const srcName = (SOURCES[r.source]?.name || "").toLowerCase();
+        const ingTxt = (r.ingredients || []).join(" ").toLowerCase();
+        return r.title.toLowerCase().includes(q) || srcName.includes(q) || ingTxt.includes(q);
+      });
+    }
+
+    function syncDynamicSourceFilter() {
       const sel = document.getElementById("source-filter");
-      const cur = sel.value || "ALL";
-      sel.innerHTML = [`<option value="ALL">Toutes les sources</option>`]
-        .concat(Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${cur===k?"selected":""}>${esc(v.name)}</option>`))
-        .join("");
+      const pool = getBasePoolForFacet("source");
+      const counts = {};
+      for (const r of pool) {
+        const k = r.source || "perso";
+        counts[k] = (counts[k] || 0) + 1;
+      }
+      if (sourceFilter !== "ALL" && !counts[sourceFilter]) sourceFilter = "ALL";
+      const opts = [`<option value="ALL">Toutes les sources (${pool.length})</option>`];
+      for (const [k, v] of Object.entries(SOURCES)) {
+        if (!counts[k]) continue;
+        opts.push(`<option value="${k}" ${sourceFilter===k?"selected":""}>${esc(v.name)} (${counts[k]})</option>`);
+      }
+      sel.innerHTML = opts.join("");
     }
 
     function updateDrawerSummary() {
       const activeCount = [
         sourceFilter !== "ALL",
+        nutriFilter !== "ALL",
         maxTimeFilter !== "ALL",
         maxPriceFilter !== "ALL",
         diffFilter !== "ALL",
@@ -575,26 +673,18 @@
       const lbl = document.getElementById("drawer-summary-label");
       if (lbl) lbl.textContent = activeCount ? `Filtres & tri (${activeCount} actif${activeCount > 1 ? "s" : ""})` : "Filtres & tri";
       const resetBtn = document.getElementById("btn-reset-filters");
-      const hasAny = activeCount > 0 || !(activeTabs.size === 1 && activeTabs.has("all"));
+      const hasAny = activeCount > 0 || Boolean(searchQuery.trim()) || !(activeTabs.size === 1 && activeTabs.has("all"));
       if (resetBtn) resetBtn.style.display = hasAny ? "" : "none";
     }
 
     function getFilteredRecipes() {
-      const q = searchQuery.trim().toLowerCase();
       const filterTabs = [...activeTabs].filter(t => t !== "all");
-      let list = recipes.filter(r => {
+      let list = getBasePoolForFacet(null).filter(r => {
         if (filterTabs.length && !filterTabs.every(t => matchesSingleTab(r, t))) return false;
-        if (sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
-        if (maxTimeFilter !== "ALL" && Number(r.timeMin) > Number(maxTimeFilter)) return false;
-        if (maxPriceFilter !== "ALL" && Number(r.priceBxlMin) > Number(maxPriceFilter)) return false;
-        if (diffFilter !== "ALL" && getDifficulty(r) !== Number(diffFilter)) return false;
-        if (hideRecentFilter && isRecent(r.id, 14)) return false;
-        if (!q) return true;
-        const srcName = (SOURCES[r.source]?.name || "").toLowerCase();
-        const ingTxt = (r.ingredients || []).join(" ").toLowerCase();
-        return r.title.toLowerCase().includes(q) || srcName.includes(q) || ingTxt.includes(q);
+        return true;
       });
-      if (sortMode === "seasonFirst") list = [...list].sort((a, b) => Number(isSeasonal(b)) - Number(isSeasonal(a)));
+      if (sortMode === "nutriAsc") list = [...list].sort((a, b) => nutriRank(computeNutriScore(a)) - nutriRank(computeNutriScore(b)));
+      else if (sortMode === "seasonFirst") list = [...list].sort((a, b) => Number(isSeasonal(b)) - Number(isSeasonal(a)));
       else if (sortMode === "priceAsc") list = [...list].sort((a, b) => a.priceBxlMin - b.priceBxlMin);
       else if (sortMode === "timeAsc") list = [...list].sort((a, b) => a.timeMin - b.timeMin);
       else if (sortMode === "protDesc") list = [...list].sort((a, b) => (b.macros?.p || 0) - (a.macros?.p || 0));
@@ -604,15 +694,17 @@
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
+      const facetPool = getBasePoolForFacet(null);
       box.innerHTML = TABS.map(([k, label]) => {
         let count = 0;
-        if (k === "all") count = recipes.length;
-        else if (k === "season") count = recipes.filter(isSeasonal).length;
+        if (k === "all") count = facetPool.length;
+        else if (k === "season") count = facetPool.filter(isSeasonal).length;
         else if (k === "week") count = (weekState.ids || []).length;
         else if (k === "cart") count = Object.keys(cart.items || {}).length;
-        else if (k === "fav") count = recipes.filter(r => r.favorite).length;
-        else if (FOOD_PATTERNS[k]) count = recipes.filter(r => matchesFood(r, k)).length;
-        else count = recipes.filter(r => (r.tags || []).includes(k)).length;
+        else if (k === "fav") count = facetPool.filter(r => r.favorite).length;
+        else if (k === "high_protein") count = facetPool.filter(isHighProtein).length;
+        else if (FOOD_PATTERNS[k]) count = facetPool.filter(r => matchesFood(r, k)).length;
+        else count = facetPool.filter(r => (r.tags || []).includes(k)).length;
         const isActive = activeTabs.has(k);
         return `<button type="button" class="tab ${isActive?"active":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
       }).join("");
@@ -724,6 +816,8 @@
     }
 
     function renderGrid() {
+      syncDynamicSourceFilter();
+      renderTabs();
       updateDrawerSummary();
       const grid = document.getElementById("recipes-grid");
       const list = getFilteredRecipes();
@@ -739,7 +833,10 @@
           <article class="rcp-card">
             <div>
               <div class="rcp-head">
-                <div>${renderSourceBadge(r.source)}<div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div></div>
+                <div>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(r.source)}${renderNutriBadge(r)}</div>
+                  <div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div>
+                </div>
                 <button type="button" class="fav-btn ${r.favorite?"on":""}" data-fav="${esc(r.id)}">${r.favorite ? "★" : "☆"}</button>
               </div>
               <div class="meta-row" style="margin-top:8px;">
@@ -840,7 +937,7 @@
             return `
               <div class="week-slot">
                 <div>
-                  ${renderSourceBadge(r.source)}
+                  ${renderSourceBadge(r.source)} ${renderNutriBadge(r)}
                   <strong style="margin-left:6px;">${esc(r.title)}</strong>
                   <div class="meta-row" style="margin-top:4px;">
                     <span>⏱ ${r.timeMin} min</span>${renderDifficulty(r)}<span>${r.macros?.kcal ?? 0} kcal</span><span>${r.macros?.p ?? 0} g prot.</span>
@@ -1043,7 +1140,7 @@
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
           <div>
-            ${renderSourceBadge(r.source)}
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(r.source)}${renderNutriBadge(r)}</div>
             <h2 style="margin-top:8px;">${esc(r.title)}</h2>
             <p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
@@ -1116,21 +1213,21 @@
     }
 
     function renderAll() {
-      renderTabs();
       const isWeek = activeTabs.size === 1 && activeTabs.has("week");
       const isCart = activeTabs.size === 1 && activeTabs.has("cart");
       document.getElementById("catalog-view").style.display = isWeek || isCart ? "none" : "";
       document.getElementById("week-view").style.display = isWeek ? "" : "none";
       document.getElementById("cart-view").style.display = isCart ? "" : "none";
-      if (isWeek) renderWeek();
-      else if (isCart) renderCart();
-      else renderGrid();
+      if (isWeek) { renderTabs(); renderWeek(); }
+      else if (isCart) { renderTabs(); renderCart(); }
+      else { renderGrid(); }
       saveState();
     }
 
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeTabs = new Set(["all"]);
       sourceFilter = "ALL";
+      nutriFilter = "ALL";
       maxTimeFilter = "ALL";
       maxPriceFilter = "ALL";
       diffFilter = "ALL";
@@ -1138,7 +1235,7 @@
       hideRecentFilter = false;
       searchQuery = "";
       document.getElementById("search-input").value = "";
-      document.getElementById("source-filter").value = "ALL";
+      document.getElementById("nutri-filter").value = "ALL";
       document.getElementById("max-time-filter").value = "ALL";
       document.getElementById("max-price-filter").value = "ALL";
       document.getElementById("diff-filter").value = "ALL";
@@ -1149,6 +1246,7 @@
 
     document.getElementById("search-input").addEventListener("input", e => { searchQuery = e.target.value; renderGrid(); });
     document.getElementById("source-filter").addEventListener("change", e => { sourceFilter = e.target.value; renderGrid(); });
+    document.getElementById("nutri-filter").addEventListener("change", e => { nutriFilter = e.target.value; renderGrid(); });
     document.getElementById("max-time-filter").addEventListener("change", e => { maxTimeFilter = e.target.value; renderGrid(); });
     document.getElementById("max-price-filter").addEventListener("change", e => { maxPriceFilter = e.target.value; renderGrid(); });
     document.getElementById("diff-filter").addEventListener("change", e => { diffFilter = e.target.value; renderGrid(); });
@@ -1183,7 +1281,6 @@
       e.target.value = "";
     };
 
-    populateSourceFilter();
     mergeCatalog();
     renderAll();
     loadBaseJson(false);
