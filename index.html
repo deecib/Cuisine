@@ -185,6 +185,7 @@
     .chip { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
     .chip-accent { background: var(--accent-soft); color: var(--accent-dark); }
     .chip-hist { background: #fef3c7; color: #92400e; }
+    .chip-pack { background: #ede9fe; color: #5b21b6; }
     .diff-box { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
     .diff-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
     .diff-bar { width: 5px; border-radius: 2px; background: #e2e8f0; }
@@ -232,12 +233,13 @@
     .qty-ctrl span { min-width: 58px; text-align: center; font-weight: 700; font-size: 0.84rem; }
     .shop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .shop-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; font-size: 0.9rem;
     }
-    .shop-item label { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; cursor: pointer; flex: 1; }
+    .shop-item label { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; cursor: pointer; flex: 1; min-width: 200px; }
     .shop-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
     .shop-item.checked label { text-decoration: line-through; color: var(--muted); }
+    .shop-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .shop-src { font-size: 0.74rem; color: var(--muted); }
     .timer-box {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -369,6 +371,7 @@
     const HIST_KEY = "cuisine_bxl_history_v1";
     const PANTRY_KEY = "cuisine_bxl_pantry_v1";
     const MEALS_KEY = "cuisine_bxl_meals_v1";
+    const PACK_MODE_KEY = "cuisine_bxl_pack_mode_v1";
 
     const SOURCES = {
       hellofresh: { name: "HelloFresh", abbr: "HF", color: "#15803d", bg: "#dcfce7", text: "#14532d" },
@@ -414,10 +417,33 @@
     const PANTRY_ITEMS = [
       ["riz", "Riz", /\b(riz|quinoa|boulgour|semoule)\b/i],
       ["pates", "Pâtes", /\b(pâtes|pates|spaghetti|penne|nouilles)\b/i],
+      ["avoine", "Flocons d'avoine", /\b(avoine|flocons)\b/i],
+      ["farine", "Farine", /\b(farine|fécule|fecule|maïzena|maizena)\b/i],
       ["oeufs", "Œufs", /\b(œuf|oeuf|oeufs)\b/i],
+      ["beurre", "Beurre", /\b(beurre)\b/i],
       ["oignons", "Oignons/Ail", /\b(oignon|ail|échalote|echalote)\b/i],
+      ["huile_olive", "Huile d'olive", /\b(huile d'olive|huile olive)\b/i],
+      ["huile_neutre", "Huile neutre", /\b(huile tournesol|huile colza|huile sésame|huile sesame|huile)\b/i],
+      ["vinaigre", "Vinaigre", /\b(vinaigre|balsamique|cidre)\b/i],
+      ["sel_poivre", "Sel & poivre", /\b(sel|poivre)\b/i],
+      ["epices_pots", "Épices & pots", /\b(muscade|curry|paprika|cumin|cannelle|curcuma|gingembre|herbes de provence|origan|thym|piment)\b/i],
+      ["bouillon", "Bouillons", /\b(bouillon|cube|fond de veau)\b/i],
+      ["soja_sauces", "Sauces/Moutarde", /\b(soja|moutarde|ketchup|mayonnaise|sriracha|harissa)\b/i],
+      ["tomate_box", "Tomates boîte", /\b(coulis|concassée|concasse|tomates pelées|concentré de tomate)\b/i],
+      ["coco_box", "Lait de coco", /\b(lait de coco|crème de coco)\b/i],
       ["legumineuses", "Légumineuses", /\b(lentille|pois chiche|haricot)\b/i],
       ["surgeles", "Surgelés", /\b(surgelé|surgele|petits pois)\b/i]
+    ];
+
+    const PACK_FLOOR_RULES = [
+      { key: "muscade",    rx: /\b(muscade|noix de muscade)\b/i, pantryKey: "epices_pots", min: 2.2, max: 3.6, label: "Pot muscade BXL" },
+      { key: "epices_pot", rx: /\b(curcuma|cumin|paprika|cannelle|curry|gingembre|cardamome|coriandre moulue|garam masala)\b/i, pantryKey: "epices_pots", min: 1.8, max: 3.2, label: "Pot épices BXL" },
+      { key: "huile_olive",rx: /\b(huile d'olive|huile olive)\b/i, pantryKey: "huile_olive", min: 5.5, max: 8.5, label: "Bouteille huile BXL" },
+      { key: "soja",       rx: /\b(sauce soja|soja)\b/i, pantryKey: "soja_sauces", min: 2.2, max: 3.8, label: "Flacon soja BXL" },
+      { key: "vinaigre",   rx: /\b(vinaigre|balsamique)\b/i, pantryKey: "vinaigre", min: 1.8, max: 3.4, label: "Bouteille vinaigre BXL" },
+      { key: "bouillon",   rx: /\b(bouillon|cube)\b/i, pantryKey: "bouillon", min: 1.4, max: 2.4, label: "Boîte bouillon BXL" },
+      { key: "coco",       rx: /\b(lait de coco)\b/i, pantryKey: "coco_box", min: 1.6, max: 2.6, label: "Canette coco BXL" },
+      { key: "moutarde",   rx: /\b(moutarde|harissa|pâte de curry)\b/i, pantryKey: "soja_sauces", min: 1.8, max: 3.2, label: "Pot condiment BXL" }
     ];
 
     const AISLE_ORDER = [
@@ -465,6 +491,7 @@
     let historyMap = readJson(HIST_KEY, {});
     let pantrySet = new Set(readJson(PANTRY_KEY, []));
     let myMeals = readJson(MEALS_KEY, []);
+    let packPricingEnabled = readJson(PACK_MODE_KEY, true);
     let weekState = {
       count: rawWeek.count ?? 5,
       tags: Array.isArray(rawWeek.tags)
@@ -479,7 +506,7 @@
     let weekFallbackNotice = false;
 
     let recipes = [];
-    let activeView = "catalog"; // catalog | week | cart
+    let activeView = "catalog";
     let activeTabs = new Set(["all"]);
     let pillMode = "all";
     let searchQuery = "";
@@ -503,6 +530,11 @@
         if (pantrySet.has(key) && rx.test(hay)) n++;
       }
       return n;
+    }
+
+    function detectPackRule(label) {
+      const s = String(label || "");
+      return PACK_FLOOR_RULES.find(rule => rule.rx.test(s)) || null;
     }
 
     function computeNutriScore(r) {
@@ -708,9 +740,10 @@
         localStorage.setItem(HIST_KEY, JSON.stringify(historyMap));
         localStorage.setItem(PANTRY_KEY, JSON.stringify([...pantrySet]));
         localStorage.setItem(MEALS_KEY, JSON.stringify(myMeals));
+        localStorage.setItem(PACK_MODE_KEY, JSON.stringify(packPricingEnabled));
       } catch {}
       const seasonInfo = hasAnySeasonData() ? currentSeason : `${currentSeason} (sans champ seasons)`;
-      setStatus(`Saison : ${seasonInfo} · Mes repas : ${myMeals.length} · Garde-manger : ${pantrySet.size} · Historique : ${Object.keys(historyMap || {}).length}.`);
+      setStatus(`Saison : ${seasonInfo} · Mes repas : ${myMeals.length} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length} · Pots BXL : ${packPricingEnabled ? "ON" : "OFF"}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -721,7 +754,7 @@
     function renderPantryBar() {
       const bar = document.getElementById("pantry-bar");
       if (!bar) return;
-      bar.innerHTML = `<span style="font-size:0.78rem;font-weight:800;color:var(--muted);">Garde-manger :</span>` +
+      bar.innerHTML = `<span style="font-size:0.78rem;font-weight:800;color:var(--muted);">Garde-manger (${pantrySet.size}/${PANTRY_ITEMS.length}) :</span>` +
         PANTRY_ITEMS.map(([k, lbl]) => `
           <label class="tag-check" style="padding:4px 9px;font-size:0.76rem;">
             <input type="checkbox" data-pantry="${k}" ${pantrySet.has(k) ? "checked" : ""} />
@@ -1220,22 +1253,45 @@
           if (ex && p.qty !== null && ex.qty !== null) {
             ex.qty += p.qty * factor;
             if (!ex.sources.includes(r.title)) ex.sources.push(r.title);
-            ex.recipeIds.push(r.id);
           } else {
             itemId = ex ? `${p.key}__${r.id}` : p.key;
+            const packRule = detectPackRule(`${line} ${p.label}`);
             map.set(itemId, {
               id: itemId,
               qty: p.qty !== null ? p.qty * factor : null,
               unit: p.unit,
               label: p.qty !== null ? p.label : line,
               sources: [r.title],
-              recipeIds: [r.id]
+              packRule
             });
           }
           rKeys.push(itemId);
         }
         recipeItemStats.set(r.id, { keys: rKeys, min: rMin, max: rMax });
       }
+
+      let packExtraMin = 0, packExtraMax = 0, packRemainingMin = 0, packRemainingMax = 0;
+      const items = [...map.values()].map(it => {
+        let formatted = it.label;
+        if (it.qty !== null) {
+          const q = it.unit === "g" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} kg`
+            : it.unit === "ml" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} L`
+            : `${Math.round(it.qty*10)/10} ${it.unit}`.trim();
+          formatted = `${q} ${it.label}`;
+        }
+        const inPantry = Boolean(it.packRule && pantrySet.has(it.packRule.pantryKey));
+        const isC = checkedSet.has(it.id);
+        const addPack = packPricingEnabled && it.packRule && !inPantry;
+        if (addPack) {
+          packExtraMin += it.packRule.min;
+          packExtraMax += it.packRule.max;
+          if (!isC) {
+            packRemainingMin += it.packRule.min;
+            packRemainingMax += it.packRule.max;
+          }
+        }
+        return { ...it, formatted, aisle: getAisle(it.label), inPantry, addPack };
+      });
 
       for (const { recipe: r } of entries) {
         const st = recipeItemStats.get(r.id);
@@ -1250,16 +1306,10 @@
         maxRemaining += st.max * ratio;
       }
 
-      const items = [...map.values()].map(it => {
-        let formatted = it.label;
-        if (it.qty !== null) {
-          const q = it.unit === "g" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} kg`
-            : it.unit === "ml" && it.qty >= 1000 ? `${(it.qty/1000).toFixed(2).replace(/\.?0+$/,"")} L`
-            : `${Math.round(it.qty*10)/10} ${it.unit}`.trim();
-          formatted = `${q} ${it.label}`;
-        }
-        return { ...it, formatted, aisle: getAisle(it.label) };
-      });
+      const initMin = minTotal + packExtraMin;
+      const initMax = maxTotal + packExtraMax;
+      const remMin = minRemaining + packRemainingMin;
+      const remMax = maxRemaining + packRemainingMax;
 
       const groupedHtml = AISLE_ORDER.map(aisle => {
         const rows = items.filter(it => it.aisle === aisle);
@@ -1269,9 +1319,14 @@
           <ul class="shop-list">
             ${rows.map(it => {
               const isC = checkedSet.has(it.id);
+              const packChip = it.packRule
+                ? (it.inPantry
+                    ? `<span class="chip chip-accent">Placard</span>`
+                    : (packPricingEnabled ? `<span class="chip chip-pack">+${it.packRule.min.toFixed(1)}–${it.packRule.max.toFixed(1)}€ pot</span>` : ""))
+                : "";
               return `<li class="shop-item ${isC?"checked":""}">
                 <label><input type="checkbox" data-chk="${esc(it.id)}" ${isC?"checked":""} /><span>${esc(it.formatted)}</span></label>
-                <span class="shop-src">${esc(it.sources.join(", "))}</span>
+                <div class="shop-meta">${packChip}<span class="shop-src">${esc(it.sources.join(", "))}</span></div>
               </li>`;
             }).join("")}
           </ul>
@@ -1283,7 +1338,7 @@
           <div class="cart-summary">
             <div class="stat-box"><strong>${entries.length}</strong><span>Recettes</span></div>
             <div class="stat-box"><strong>${totalPortions}</strong><span>Portions totales</span></div>
-            <div class="stat-box"><strong>~${minRemaining.toFixed(2)}–${maxRemaining.toFixed(2)} €</strong><span>Reste à payer (initial : ${minTotal.toFixed(2)}–${maxTotal.toFixed(2)} €)</span></div>
+            <div class="stat-box"><strong>~${remMin.toFixed(2)}–${remMax.toFixed(2)} €</strong><span>Reste à payer (initial : ${initMin.toFixed(2)}–${initMax.toFixed(2)} €)</span></div>
           </div>
           <div class="cart-recipes">
             ${entries.map(({ recipe: r, portions }) => {
@@ -1309,7 +1364,11 @@
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <h2 style="margin:0;">Ingrédients par rayons BXL (${items.length})</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <label class="tag-check" style="padding:5px 9px;font-size:0.76rem;">
+                <input type="checkbox" id="toggle-pack-pricing" ${packPricingEnabled ? "checked" : ""} />
+                <span>Gros pots BXL</span>
+              </label>
               <button type="button" class="btn-ghost btn-sm" id="btn-copy-cart">Copier</button>
               <button type="button" class="btn-ghost btn-sm" id="btn-clear-checked">Retirer cochés</button>
               <button type="button" class="btn-ghost btn-sm" id="btn-clear-cart" style="color:var(--danger);">Vider</button>
@@ -1318,6 +1377,11 @@
           ${groupedHtml}
         </div>
       `;
+      document.getElementById("toggle-pack-pricing").onchange = e => {
+        packPricingEnabled = e.target.checked;
+        saveState();
+        renderCart();
+      };
       box.querySelectorAll("[data-step]").forEach(btn => {
         btn.onclick = () => {
           const id = btn.dataset.step;
@@ -1583,7 +1647,7 @@
     document.getElementById("btn-clear-history").onclick = () => { historyMap = {}; saveState(); renderAll(); };
 
     document.getElementById("btn-export").onclick = () => {
-      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart, historyMap, pantry: [...pantrySet], myMeals }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart, historyMap, pantry: [...pantrySet], myMeals, packPricingEnabled }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = "cuisine-bxl-backup.json"; a.click(); URL.revokeObjectURL(url);
     };
@@ -1605,6 +1669,9 @@
         }
         if (Array.isArray(parsed?.myMeals)) {
           myMeals = [...new Set([...parsed.myMeals, ...(myMeals || [])])];
+        }
+        if (typeof parsed?.packPricingEnabled === "boolean") {
+          packPricingEnabled = parsed.packPricingEnabled;
         }
         mergeCatalog(); saveState(); renderAll();
         setStatus(`Fusion terminée (${incoming.length} recette(s) traitée(s)).`);
