@@ -388,6 +388,7 @@
       cuisineaz:  { name: "Cuisine AZ", abbr: "CAZ",color: "#db2777", bg: "#fce7f3", text: "#831843" },
       delhaize:   { name: "Delhaize",   abbr: "DLZ",color: "#b91c1c", bg: "#fee2e2", text: "#7f1d1d" },
       colruyt:    { name: "Colruyt",    abbr: "COL",color: "#ca8a04", bg: "#fef9c3", text: "#713f12" },
+      basicfit:   { name: "Basic-Fit",  abbr: "BF", color: "#f97316", bg: "#ffedd5", text: "#7c2d12" },
       perso:      { name: "Perso",      abbr: "P",  color: "#0284c7", bg: "#e0f2fe", text: "#0c4a6e" }
     };
 
@@ -707,7 +708,6 @@
     function addToMyMeals(id) {
       if (!Array.isArray(myMeals)) myMeals = [];
       if (!myMeals.includes(id)) myMeals.unshift(id);
-      historyMap[id] = Date.now();
     }
 
     function removeFromMyMeals(id) {
@@ -1199,7 +1199,7 @@
               <span class="price-tag">~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 ${cooked && inCookedTab ? `<button type="button" class="btn-ghost btn-sm" data-rm-cooked="${esc(r.id)}" style="color:var(--danger);">Retirer fait</button>` : ""}
-                ${inMeals ? `<button type="button" class="btn-ghost btn-sm" data-rm-meal="${esc(r.id)}" style="color:var(--danger);">Retirer repas</button>` : `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>`}
+                ${inMeals ? `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button><button type="button" class="btn-ghost btn-sm" data-rm-meal="${esc(r.id)}" style="color:var(--danger);">Retirer repas</button>` : `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>`}
                 <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double">×2</button>
                 <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${(inMealsTab || inCookedTab) ? "Remettre en courses" : (inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses")}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
