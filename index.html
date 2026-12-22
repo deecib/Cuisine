@@ -275,6 +275,13 @@
     .warn-box { font-size: 0.82rem; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 9px 12px; }
     .empty { color: var(--muted); text-align: center; padding: 24px 0; grid-column: 1 / -1; }
     .backup-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toast {
+      position: fixed; left: 14px; right: 14px; bottom: 14px; max-width: 640px; margin: 0 auto;
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 12px 14px;
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25); z-index: 200; font-size: 0.88rem;
+    }
+    .toast.open { display: flex; }
   </style>
 </head>
 <body>
@@ -364,10 +371,19 @@
           <input type="file" id="file-import" accept="application/json" style="display:none;" />
         </label>
         <button class="btn-ghost" id="btn-reload-base" type="button">Recharger recipes.json</button>
+        <button class="btn-ghost" id="btn-restore-deleted" type="button">Restaurer supprimées (0)</button>
         <button class="btn-ghost" id="btn-clear-history" type="button">Effacer historique</button>
       </div>
       <div class="note-box" id="status-box">Chargement du socle recipes.json...</div>
     </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn btn-primary btn-sm" id="toast-undo">Annuler</button>
+      <button type="button" class="btn-ghost btn-sm" id="toast-close">✕</button>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
@@ -392,6 +408,7 @@
       delhaize:   { name: "Delhaize",   abbr: "DLZ",color: "#b91c1c", bg: "#fee2e2", text: "#7f1d1d" },
       colruyt:    { name: "Colruyt",    abbr: "COL",color: "#ca8a04", bg: "#fef9c3", text: "#713f12" },
       basicfit:   { name: "Basic-Fit",  abbr: "BF", color: "#f97316", bg: "#ffedd5", text: "#7c2d12" },
+      web:        { name: "Web",        abbr: "WEB",color: "#475569", bg: "#e2e8f0", text: "#0f172a" },
       perso:      { name: "Perso",      abbr: "P",  color: "#0284c7", bg: "#e0f2fe", text: "#0c4a6e" }
     };
 
@@ -482,9 +499,7 @@
 
     function renderStepHtml(step) {
       const raw = String(step ?? "");
-      if (!/<[a-z][\s\S]*>/i.test(raw)) {
-        return esc(raw);
-      }
+      if (!/<[a-z][\s\S]*>/i.test(raw)) return esc(raw);
       const tpl = document.createElement("template");
       tpl.innerHTML = raw;
       tpl.content.querySelectorAll("p").forEach(p => {
@@ -541,6 +556,7 @@
 
     let baseRecipes = readJson(CACHE_KEY, []);
     let localState = readJson(LOCAL_KEY, { customRecipes: [], favorites: {}, deletedIds: [] });
+    if (!Array.isArray(localState.deletedIds)) localState.deletedIds = [];
     let cart = readJson(CART_KEY, { items: {}, checked: [] });
     let historyMap = readJson(HIST_KEY, {});
     let pantrySet = new Set(readJson(PANTRY_KEY, []));
@@ -575,6 +591,68 @@
     let timerSec = 0;
     let timerInterval = null;
     let wakeLockSentinel = null;
+    let lastDeletedId = null;
+    let toastTimer = null;
+
+    function showToast(message, undoId = null) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-msg");
+      const undoBtn = document.getElementById("toast-undo");
+      if (!toast || !msg || !undoBtn) return;
+      msg.textContent = message;
+      lastDeletedId = undoId;
+      undoBtn.style.display = undoId ? "" : "none";
+      toast.classList.add("open");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("open"), 7000);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById("toast");
+      if (toast) toast.classList.remove("open");
+      lastDeletedId = null;
+    }
+
+    function deleteRecipe(id) {
+      const r = recipes.find(x => x.id === id);
+      if (!r) return;
+      if (!window.confirm(`Supprimer « ${r.title} » de l'application ?`)) return;
+
+      const deleted = new Set(localState.deletedIds || []);
+      deleted.add(id);
+      localState.deletedIds = [...deleted];
+
+      // Supprimer aussi si c'était une recette perso
+      localState.customRecipes = (localState.customRecipes || []).filter(x => x.id !== id);
+      delete cart.items[id];
+      weekState.ids = (weekState.ids || []).filter(x => x !== id);
+      myMeals = (myMeals || []).filter(x => x !== id);
+
+      mergeCatalog();
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Supprimée : ${r.title}`, id);
+    }
+
+    function restoreDeletedRecipes() {
+      const count = (localState.deletedIds || []).length;
+      if (!count) return;
+      localState.deletedIds = [];
+      hideToast();
+      mergeCatalog();
+      saveState();
+      renderAll();
+      setStatus(`${count} recette(s) restaurée(s).`);
+    }
+
+    function syncRestoreButton() {
+      const btn = document.getElementById("btn-restore-deleted");
+      if (!btn) return;
+      const count = (localState.deletedIds || []).length;
+      btn.textContent = `Restaurer supprimées (${count})`;
+      btn.disabled = count === 0;
+    }
 
     function pantryMatchCount(r) {
       if (!pantrySet.size) return 0;
@@ -742,9 +820,7 @@
     }
 
     function removeCookedHistory(id) {
-      if (historyMap && Object.prototype.hasOwnProperty.call(historyMap, id)) {
-        delete historyMap[id];
-      }
+      if (historyMap && Object.prototype.hasOwnProperty.call(historyMap, id)) delete historyMap[id];
       saveState();
       renderAll();
     }
@@ -772,6 +848,7 @@
         map.set(r.id, { ...r, favorite: Boolean(localState.favorites?.[r.id] ?? r.favorite) });
       }
       recipes = [...map.values()];
+      syncRestoreButton();
     }
 
     async function loadBaseJson(forceNotice = false) {
@@ -808,9 +885,11 @@
         localStorage.setItem(MEALS_KEY, JSON.stringify(myMeals));
         localStorage.setItem(PACK_MODE_KEY, JSON.stringify(packPricingEnabled));
       } catch {}
+      syncRestoreButton();
       const seasonInfo = hasAnySeasonData() ? currentSeason : `${currentSeason} (sans champ seasons)`;
       const cookedCount = Object.keys(historyMap || {}).length;
-      setStatus(`Saison : ${seasonInfo} · Mes repas : ${myMeals.length} · Déjà faits : ${cookedCount} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length} · Pots BXL : ${packPricingEnabled ? "ON" : "OFF"}.`);
+      const deletedCount = (localState.deletedIds || []).length;
+      setStatus(`Saison : ${seasonInfo} · Supprimées : ${deletedCount} · Mes repas : ${myMeals.length} · Déjà faits : ${cookedCount} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -1011,16 +1090,10 @@
       const remainingItemsCount = items.filter(it => !checkedSet.has(it.id)).length;
 
       return {
-        entries,
-        items,
-        recipeItemStats,
-        totalPortions,
-        initMin: minTotal + packExtraMin,
-        initMax: maxTotal + packExtraMax,
-        remMin: minRemaining + packRemainingMin,
-        remMax: maxRemaining + packRemainingMax,
-        remainingItemsCount,
-        totalItemsCount
+        entries, items, recipeItemStats, totalPortions,
+        initMin: minTotal + packExtraMin, initMax: maxTotal + packExtraMax,
+        remMin: minRemaining + packRemainingMin, remMax: maxRemaining + packRemainingMax,
+        remainingItemsCount, totalItemsCount
       };
     }
 
@@ -1044,17 +1117,11 @@
       nav.querySelectorAll("[data-view]").forEach(btn => {
         btn.onclick = () => {
           const v = btn.dataset.view;
-          if (v === "my_meals") {
-            activeView = "catalog";
-            activeTabs = new Set(["my_meals"]);
-          } else if (v === "cooked") {
-            activeView = "catalog";
-            activeTabs = new Set(["cooked"]);
-          } else {
+          if (v === "my_meals") { activeView = "catalog"; activeTabs = new Set(["my_meals"]); }
+          else if (v === "cooked") { activeView = "catalog"; activeTabs = new Set(["cooked"]); }
+          else {
             activeView = v;
-            if (v === "catalog" && (activeTabs.has("my_meals") || activeTabs.has("cooked"))) {
-              activeTabs = new Set(["all"]);
-            }
+            if (v === "catalog" && (activeTabs.has("my_meals") || activeTabs.has("cooked"))) activeTabs = new Set(["all"]);
           }
           renderAll();
         };
@@ -1068,11 +1135,9 @@
 
       const pillsHtml = TABS.map(([k, label]) => {
         let count = 0;
-        if (k === "all") {
-          count = baseNoTabs.length;
-        } else if (!selected.length) {
-          count = baseNoTabs.filter(r => matchesSingleTab(r, k)).length;
-        } else if (pillMode === "all") {
+        if (k === "all") count = baseNoTabs.length;
+        else if (!selected.length) count = baseNoTabs.filter(r => matchesSingleTab(r, k)).length;
+        else if (pillMode === "all") {
           const probe = selected.includes(k) ? selected : [...selected, k];
           count = baseNoTabs.filter(r => probe.every(t => matchesSingleTab(r, t))).length;
         } else {
@@ -1091,9 +1156,8 @@
         btn.onclick = () => {
           const k = btn.dataset.tab;
           activeView = "catalog";
-          if (k === "all") {
-            activeTabs = new Set(["all"]);
-          } else {
+          if (k === "all") activeTabs = new Set(["all"]);
+          else {
             activeTabs.delete("all");
             if (activeTabs.has(k)) activeTabs.delete(k);
             else activeTabs.add(k);
@@ -1250,6 +1314,7 @@
                 <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double">×2</button>
                 <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${(inMealsTab || inCookedTab) ? "Remettre en courses" : (inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses")}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
+                <button type="button" class="btn-ghost btn-sm" data-del="${esc(r.id)}" style="color:var(--danger);">Suppr.</button>
               </div>
             </div>
           </article>
@@ -1265,11 +1330,12 @@
         };
       });
       grid.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
-      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rmCooked); });
+      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rm-cooked); });
       grid.querySelectorAll("[data-rm-meal]").forEach(btn => { btn.onclick = () => removeFromMyMeals(btn.dataset.rmMeal); });
       grid.querySelectorAll("[data-batch]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.batch, 2); });
       grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
       grid.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
+      grid.querySelectorAll("[data-del]").forEach(btn => { btn.onclick = () => deleteRecipe(btn.dataset.del); });
     }
 
     function renderWeek() {
@@ -1477,7 +1543,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <h2 style="margin:0;">Ingrédients par rayons BXL (${items.length})</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <label class="tag-check" style="padding:5px 9px;font-size:0.76rem;" title="Ajoute un prix plancher réaliste pour les formats complets (épices, huiles, sauces, bouillons) sauf si cochés dans le garde-manger ou dans la liste.">
+              <label class="tag-check" style="padding:5px 9px;font-size:0.76rem;">
                 <input type="checkbox" id="toggle-pack-pricing" ${packPricingEnabled ? "checked" : ""} />
                 <span>Gros pots BXL</span>
               </label>
@@ -1492,11 +1558,7 @@
           ${groupedHtml}
         </div>
       `;
-      document.getElementById("toggle-pack-pricing").onchange = e => {
-        packPricingEnabled = e.target.checked;
-        saveState();
-        renderAll();
-      };
+      document.getElementById("toggle-pack-pricing").onchange = e => { packPricingEnabled = e.target.checked; saveState(); renderAll(); };
       box.querySelectorAll("[data-aisle-toggle]").forEach(btn => {
         btn.onclick = () => {
           const aisle = btn.dataset.aisleToggle;
@@ -1506,8 +1568,7 @@
           if (allChecked) aisleIds.forEach(id => nextChecked.delete(id));
           else aisleIds.forEach(id => nextChecked.add(id));
           cart.checked = [...nextChecked];
-          saveState();
-          renderAll();
+          saveState(); renderAll();
         };
       });
       box.querySelectorAll("[data-step]").forEach(btn => {
@@ -1535,8 +1596,7 @@
           }
           delete cart.items[id];
           addToMyMeals(id);
-          saveState();
-          renderAll();
+          saveState(); renderAll();
         };
       });
       box.querySelectorAll("[data-rm]").forEach(btn => { btn.onclick = () => { delete cart.items[btn.dataset.rm]; saveState(); renderAll(); }; });
@@ -1634,50 +1694,35 @@
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="m-cart">+ Courses</button>
           <button type="button" class="btn-ghost" id="m-batch">×2 Portions</button>
-          <button type="button" class="btn-ghost" id="m-cooked">Marquer fait</button>
+          <button type="button" class="btn btn-ghost" id="m-cooked">Marquer fait</button>
           ${cooked ? `<button type="button" class="btn-ghost" id="m-rm-cooked" style="color:var(--danger);">Retirer fait</button>` : ""}
           <button type="button" class="btn-ghost" id="m-fav">${r.favorite ? "Retirer favori" : "Favori ★"}</button>
+          <button type="button" class="btn-ghost" id="m-del" style="color:var(--danger);">Supprimer</button>
         </div>
       `);
 
       const readout = document.getElementById("cook-timer");
       const toggleBtn = document.getElementById("t-toggle");
       toggleBtn.onclick = () => {
-        if (timerInterval) {
-          stopTimer();
-          toggleBtn.textContent = "Reprendre";
-          return;
-        }
+        if (timerInterval) { stopTimer(); toggleBtn.textContent = "Reprendre"; return; }
         toggleBtn.textContent = "Pause";
         timerInterval = setInterval(() => {
           if (timerSec <= 1) {
-            timerSec = 0;
-            readout.textContent = "00:00";
-            stopTimer();
-            toggleBtn.textContent = "Fini !";
+            timerSec = 0; readout.textContent = "00:00"; stopTimer(); toggleBtn.textContent = "Fini !";
             try { navigator.vibrate?.([200, 100, 200]); } catch {}
             return;
           }
-          timerSec--;
-          readout.textContent = formatTimer(timerSec);
+          timerSec--; readout.textContent = formatTimer(timerSec);
         }, 1000);
       };
       document.getElementById("t-plus5").onclick = () => { timerSec += 300; readout.textContent = formatTimer(timerSec); };
       document.getElementById("t-reset").onclick = () => { stopTimer(); timerSec = foundMin * 60; readout.textContent = formatTimer(timerSec); toggleBtn.textContent = "Démarrer"; };
       const wlBtn = document.getElementById("t-wakelock");
       wlBtn.onclick = async () => {
-        if (wakeLockSentinel) {
-          await releaseWakeLock();
-          wlBtn.textContent = "Écran actif : OFF";
-          return;
-        }
+        if (wakeLockSentinel) { await releaseWakeLock(); wlBtn.textContent = "Écran actif : OFF"; return; }
         try {
-          if ("wakeLock" in navigator) {
-            wakeLockSentinel = await navigator.wakeLock.request("screen");
-            wlBtn.textContent = "Écran actif : ON";
-          } else {
-            wlBtn.textContent = "Non supporté";
-          }
+          if ("wakeLock" in navigator) { wakeLockSentinel = await navigator.wakeLock.request("screen"); wlBtn.textContent = "Écran actif : ON"; }
+          else wlBtn.textContent = "Non supporté";
         } catch { wlBtn.textContent = "Écran actif : OFF"; }
       };
 
@@ -1685,10 +1730,9 @@
       document.getElementById("m-batch").onclick = () => { addToCart(id, 2); closeModal(); };
       document.getElementById("m-cooked").onclick = () => { markCooked(id); openRecipeModal(id); };
       const rmCookedBtn = document.getElementById("m-rm-cooked");
-      if (rmCookedBtn) {
-        rmCookedBtn.onclick = () => { removeCookedHistory(id); openRecipeModal(id); };
-      }
+      if (rmCookedBtn) rmCookedBtn.onclick = () => { removeCookedHistory(id); openRecipeModal(id); };
       document.getElementById("m-fav").onclick = () => { localState.favorites[id] = !r.favorite; mergeCatalog(); saveState(); renderAll(); openRecipeModal(id); };
+      document.getElementById("m-del").onclick = () => deleteRecipe(id);
     }
 
     function openAddModal() {
@@ -1746,18 +1790,9 @@
     }
 
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
-      activeView = "catalog";
-      activeTabs = new Set(["all"]);
-      pillMode = "all";
-      pantrySet.clear();
-      sourceFilter = "ALL";
-      nutriFilter = "ALL";
-      maxTimeFilter = "ALL";
-      maxPriceFilter = "ALL";
-      diffFilter = "ALL";
-      sortMode = "default";
-      hideRecentFilter = false;
-      searchQuery = "";
+      activeView = "catalog"; activeTabs = new Set(["all"]); pillMode = "all"; pantrySet.clear();
+      sourceFilter = "ALL"; nutriFilter = "ALL"; maxTimeFilter = "ALL"; maxPriceFilter = "ALL";
+      diffFilter = "ALL"; sortMode = "default"; hideRecentFilter = false; searchQuery = "";
       document.getElementById("search-input").value = "";
       document.getElementById("nutri-filter").value = "ALL";
       document.getElementById("max-time-filter").value = "ALL";
@@ -1779,10 +1814,20 @@
     document.getElementById("btn-open-add").onclick = openAddModal;
     document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
     document.getElementById("btn-reload-base").onclick = () => loadBaseJson(true);
+    document.getElementById("btn-restore-deleted").onclick = restoreDeletedRecipes;
     document.getElementById("btn-clear-history").onclick = () => { historyMap = {}; saveState(); renderAll(); };
+    document.getElementById("toast-close").onclick = hideToast;
+    document.getElementById("toast-undo").onclick = () => {
+      if (!lastDeletedId) return;
+      localState.deletedIds = (localState.deletedIds || []).filter(x => x !== lastDeletedId);
+      hideToast();
+      mergeCatalog();
+      saveState();
+      renderAll();
+    };
 
     document.getElementById("btn-export").onclick = () => {
-      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, cart, historyMap, pantry: [...pantrySet], myMeals, packPricingEnabled }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ customRecipes: localState.customRecipes, favorites: localState.favorites, deletedIds: localState.deletedIds, cart, historyMap, pantry: [...pantrySet], myMeals, packPricingEnabled }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = "cuisine-bxl-backup.json"; a.click(); URL.revokeObjectURL(url);
     };
@@ -1796,18 +1841,13 @@
         const existing = new Map((localState.customRecipes || []).map(r => [r.id, r]));
         for (const r of incoming) { if (r?.id && r?.title) existing.set(r.id, r); }
         localState.customRecipes = [...existing.values()];
-        if (parsed?.historyMap && typeof parsed.historyMap === "object") {
-          historyMap = { ...historyMap, ...parsed.historyMap };
+        if (Array.isArray(parsed?.deletedIds)) {
+          localState.deletedIds = [...new Set([...(localState.deletedIds || []), ...parsed.deletedIds])];
         }
-        if (Array.isArray(parsed?.pantry)) {
-          pantrySet = new Set(parsed.pantry);
-        }
-        if (Array.isArray(parsed?.myMeals)) {
-          myMeals = [...new Set([...parsed.myMeals, ...(myMeals || [])])];
-        }
-        if (typeof parsed?.packPricingEnabled === "boolean") {
-          packPricingEnabled = parsed.packPricingEnabled;
-        }
+        if (parsed?.historyMap && typeof parsed.historyMap === "object") historyMap = { ...historyMap, ...parsed.historyMap };
+        if (Array.isArray(parsed?.pantry)) pantrySet = new Set(parsed.pantry);
+        if (Array.isArray(parsed?.myMeals)) myMeals = [...new Set([...parsed.myMeals, ...(myMeals || [])])];
+        if (typeof parsed?.packPricingEnabled === "boolean") packPricingEnabled = parsed.packPricingEnabled;
         mergeCatalog(); saveState(); renderAll();
         setStatus(`Fusion terminée (${incoming.length} recette(s) traitée(s)).`);
       } catch { alert("Fichier JSON invalide."); }
@@ -1820,7 +1860,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=9").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=10").catch(() => {});
       });
     }
   </script>
