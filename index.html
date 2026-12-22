@@ -100,9 +100,18 @@
       display: inline-flex; align-items: center; justify-content: center;
       width: 18px; height: 18px; border-radius: 999px; color: #fff; font-size: 0.6rem; font-weight: 900;
     }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.78rem; color: var(--muted); }
     .chip { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
     .chip-accent { background: var(--accent-soft); color: var(--accent-dark); }
+    .diff-box { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .diff-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+    .diff-bar { width: 5px; border-radius: 2px; background: #e2e8f0; }
+    .diff-bar:nth-child(1) { height: 6px; }
+    .diff-bar:nth-child(2) { height: 10px; }
+    .diff-bar:nth-child(3) { height: 14px; }
+    .diff-1 .diff-bar.on { background: #16a34a; }
+    .diff-2 .diff-bar.on { background: #eab308; }
+    .diff-3 .diff-bar.on { background: #dc2626; }
     .macro-bar {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
       background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
@@ -258,6 +267,25 @@
     let searchQuery = "";
     let sourceFilter = "ALL";
     let sortMode = "default";
+
+    function getDifficulty(r) {
+      const raw = Number(r?.difficulty);
+      if (raw === 1 || raw === 2 || raw === 3) return raw;
+      const steps = (r?.steps || []).length;
+      const t = Number(r?.timeMin) || 20;
+      if (t <= 25 && steps <= 4) return 1;
+      if (t <= 40 && steps <= 5) return 2;
+      return 3;
+    }
+
+    function renderDifficulty(r) {
+      const lvl = getDifficulty(r);
+      const labels = { 1: "Facile", 2: "Moyen", 3: "Difficile" };
+      const bars = [1, 2, 3]
+        .map(i => `<span class="diff-bar ${i <= lvl ? "on" : ""}"></span>`)
+        .join("");
+      return `<span class="diff-box diff-${lvl}" title="Difficulté : ${labels[lvl]}"><span class="diff-bars">${bars}</span>${labels[lvl]}</span>`;
+    }
 
     function mergeCatalog() {
       const deleted = new Set(localState.deletedIds || []);
@@ -426,7 +454,7 @@
                 <button type="button" class="fav-btn ${r.favorite?"on":""}" data-fav="${esc(r.id)}">${r.favorite ? "★" : "☆"}</button>
               </div>
               <div class="meta-row" style="margin-top:8px;">
-                <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>
+                <span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}
                 ${(r.tags || []).slice(0, 3).map(t => `<span class="chip chip-accent">${esc(t)}</span>`).join("")}
               </div>
               <div class="macro-bar" style="margin-top:10px;">
@@ -499,7 +527,7 @@
                 ${renderSourceBadge(r.source)}
                 <strong style="margin-left:6px;">${esc(r.title)}</strong>
                 <div class="meta-row" style="margin-top:4px;">
-                  <span>⏱ ${r.timeMin} min</span><span>${r.macros?.kcal ?? 0} kcal</span><span>${r.macros?.p ?? 0} g prot.</span>
+                  <span>⏱ ${r.timeMin} min</span>${renderDifficulty(r)}<span>${r.macros?.kcal ?? 0} kcal</span><span>${r.macros?.p ?? 0} g prot.</span>
                   <span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span>
                 </div>
               </div>
@@ -662,7 +690,7 @@
       if (!r) return;
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-          <div>${renderSourceBadge(r.source)}<h2 style="margin-top:8px;">${esc(r.title)}</h2><p class="sub">⏱ ${r.timeMin} min · 🍽 ${r.servings} pers. · ~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</p></div>
+          <div>${renderSourceBadge(r.source)}<h2 style="margin-top:8px;">${esc(r.title)}</h2><p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span>⏱ ${r.timeMin} min</span><span>🍽 ${r.servings} pers.</span>${renderDifficulty(r)}<span>~${Number(r.priceBxlMin).toFixed(2)}–${Number(r.priceBxlMax).toFixed(2)} €</span></p></div>
           <button type="button" class="btn-ghost btn-sm" id="close-modal">✕</button>
         </div>
         <div class="macro-bar" style="margin-top:12px;">
@@ -687,6 +715,7 @@
         <form id="add-form" style="margin-top:10px;"><div class="grid-form">
           <div class="field full"><label>Titre</label><input name="title" required /></div>
           <div class="field"><label>Source</label><select name="source">${Object.entries(SOURCES).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join("")}</select></div>
+          <div class="field"><label>Difficulté</label><select name="difficulty"><option value="1">1 — Facile (vert)</option><option value="2">2 — Moyen (jaune)</option><option value="3">3 — Difficile (rouge)</option></select></div>
           <div class="field"><label>Temps (min)</label><input type="number" name="timeMin" value="25" required /></div>
           <div class="field"><label>Prix min BXL (€)</label><input type="number" step="0.1" name="priceBxlMin" value="5.5" required /></div>
           <div class="field"><label>Prix max BXL (€)</label><input type="number" step="0.1" name="priceBxlMax" value="7.5" required /></div>
@@ -706,6 +735,7 @@
           id: "u" + Date.now(),
           title: String(fd.get("title")).trim(),
           source: String(fd.get("source") || "perso"),
+          difficulty: Number(fd.get("difficulty")) || 1,
           timeMin: Math.max(1, Number(fd.get("timeMin")) || 20),
           servings: 2,
           priceBxlMin: Number(fd.get("priceBxlMin")) || 0,
