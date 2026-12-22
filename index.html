@@ -59,6 +59,17 @@
       user-select: none;
     }
     .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab.zero:not(.active) { opacity: 0.45; }
+    .mode-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
     .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
     .search-row input[type="search"] { flex: 1; }
     details.filters-drawer {
@@ -430,6 +441,7 @@
 
     let recipes = [];
     let activeTabs = new Set(["all"]);
+    let pillMode = "any"; // "any" (OU) | "all" (ET)
     let searchQuery = "";
     let sourceFilter = "ALL";
     let nutriFilter = "ALL";
@@ -627,9 +639,17 @@
       return `<span class="source-badge" style="background:${s.bg};color:${s.text};"><span class="source-dot" style="background:${s.color};">${esc(s.abbr)}</span>${esc(s.name)}</span>`;
     }
 
-    function getBasePoolForFacet(skipFacet) {
+    function getBasePoolForFacet(skipFacet, extraTabs = null) {
       const q = searchQuery.trim().toLowerCase();
+      const tabsSet = extraTabs ?? activeTabs;
+      const filterTabs = [...tabsSet].filter(t => t !== "all");
       return recipes.filter(r => {
+        if (skipFacet !== "tabs" && filterTabs.length) {
+          const ok = pillMode === "all"
+            ? filterTabs.every(t => matchesSingleTab(r, t))
+            : filterTabs.some(t => matchesSingleTab(r, t));
+          if (!ok) return false;
+        }
         if (skipFacet !== "source" && sourceFilter !== "ALL" && r.source !== sourceFilter) return false;
         if (skipFacet !== "nutri" && nutriFilter !== "ALL" && computeNutriScore(r) !== nutriFilter) return false;
         if (skipFacet !== "time" && maxTimeFilter !== "ALL" && Number(r.timeMin) > Number(maxTimeFilter)) return false;
@@ -678,11 +698,7 @@
     }
 
     function getFilteredRecipes() {
-      const filterTabs = [...activeTabs].filter(t => t !== "all");
-      let list = getBasePoolForFacet(null).filter(r => {
-        if (filterTabs.length && !filterTabs.every(t => matchesSingleTab(r, t))) return false;
-        return true;
-      });
+      let list = getBasePoolForFacet(null);
       if (sortMode === "nutriAsc") list = [...list].sort((a, b) => nutriRank(computeNutriScore(a)) - nutriRank(computeNutriScore(b)));
       else if (sortMode === "seasonFirst") list = [...list].sort((a, b) => Number(isSeasonal(b)) - Number(isSeasonal(a)));
       else if (sortMode === "priceAsc") list = [...list].sort((a, b) => a.priceBxlMin - b.priceBxlMin);
@@ -694,20 +710,38 @@
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
-      const facetPool = getBasePoolForFacet(null);
-      box.innerHTML = TABS.map(([k, label]) => {
+      const hasSelectedPills = [...activeTabs].some(t => !["all", "week", "cart"].includes(t));
+
+      const pillsHtml = TABS.map(([k, label]) => {
         let count = 0;
-        if (k === "all") count = facetPool.length;
-        else if (k === "season") count = facetPool.filter(isSeasonal).length;
-        else if (k === "week") count = (weekState.ids || []).length;
+        if (k === "week") count = (weekState.ids || []).length;
         else if (k === "cart") count = Object.keys(cart.items || {}).length;
-        else if (k === "fav") count = facetPool.filter(r => r.favorite).length;
-        else if (k === "high_protein") count = facetPool.filter(isHighProtein).length;
-        else if (FOOD_PATTERNS[k]) count = facetPool.filter(r => matchesFood(r, k)).length;
-        else count = facetPool.filter(r => (r.tags || []).includes(k)).length;
+        else if (k === "all") count = getBasePoolForFacet("tabs", new Set(["all"])).length;
+        else {
+          const simTabs = new Set(activeTabs);
+          simTabs.delete("all");
+          simTabs.delete("week");
+          simTabs.delete("cart");
+          if (pillMode === "all") {
+            simTabs.add(k);
+            count = getBasePoolForFacet("tabs", simTabs).length;
+          } else {
+            const basePool = getBasePoolForFacet("tabs", new Set(["all"]));
+            if (hasSelectedPills && !activeTabs.has(k)) {
+              const inter = basePool.filter(r => matchesSingleTab(r, k) && [...activeTabs].some(t => !["all","week","cart"].includes(t) && matchesSingleTab(r, t)));
+              count = inter.length;
+            } else {
+              count = basePool.filter(r => matchesSingleTab(r, k)).length;
+            }
+          }
+        }
         const isActive = activeTabs.has(k);
-        return `<button type="button" class="tab ${isActive?"active":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
-      }).join("");
+        const isZero = !["week", "cart", "all"].includes(k) && count === 0;
+        return `<button type="button" class="tab ${isActive?"active":""} ${isZero?"zero":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
+      });
+
+      pillsHtml.push(`<button type="button" class="mode-pill" id="btn-pill-mode" title="Basculer entre OU (large) et ET (strict)">${pillMode === "any" ? "OU" : "ET"}</button>`);
+      box.innerHTML = pillsHtml.join("");
 
       box.querySelectorAll(".tab").forEach(btn => {
         btn.onclick = () => {
@@ -730,6 +764,10 @@
           renderAll();
         };
       });
+      document.getElementById("btn-pill-mode").onclick = () => {
+        pillMode = pillMode === "any" ? "all" : "any";
+        renderAll();
+      };
     }
 
     function addToCart(id, delta = 1) {
@@ -1226,6 +1264,7 @@
 
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeTabs = new Set(["all"]);
+      pillMode = "any";
       sourceFilter = "ALL";
       nutriFilter = "ALL";
       maxTimeFilter = "ALL";
