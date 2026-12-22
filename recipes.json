@@ -8,24 +8,9 @@
     "priceBxlMin": 6.2,
     "priceBxlMax": 7.8,
     "favorite": true,
-    "tags": [
-      "poulet",
-      "masse",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 615,
-      "p": 46,
-      "c": 72,
-      "f": 14
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.4 mg",
-      "potassium": "890 mg",
-      "vitC": "95 mg"
-    },
+    "tags": ["poulet", "masse", "seche", "rapide"],
+    "macros": { "kcal": 615, "p": 46, "c": 72, "f": 14 },
+    "micros": { "fibres": "6 g", "fer": "2.4 mg", "potassium": "890 mg", "vitC": "95 mg" },
     "ingredients": [
       "300 g filet de poulet",
       "150 g riz basmati",
@@ -56,23 +41,9 @@
     "priceBxlMin": 6.8,
     "priceBxlMax": 8.6,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 680,
-      "p": 41,
-      "c": 74,
-      "f": 22
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "3.9 mg",
-      "potassium": "760 mg",
-      "vitB12": "3.2 µg"
-    },
+    "tags": ["boeuf", "masse", "rapide"],
+    "macros": { "kcal": 680, "p": 41, "c": 74, "f": 22 },
+    "micros": { "fibres": "5 g", "fer": "3.9 mg", "potassium": "760 mg", "vitB12": "3.2 µg" },
     "ingredients": [
       "250 g bœuf haché",
       "150 g riz jasmin",
@@ -102,23 +73,9 @@
     "priceBxlMin": 5.5,
     "priceBxlMax": 7,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 540,
-      "p": 44,
-      "c": 62,
-      "f": 11
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "3.6 mg",
-      "potassium": "820 mg",
-      "vitK": "310 µg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 540, "p": 44, "c": 62, "f": 11 },
+    "micros": { "fibres": "8 g", "fer": "3.6 mg", "potassium": "820 mg", "vitK": "310 µg" },
     "ingredients": [
       "180 g penne complètes",
       "280 g blanc de poulet",
@@ -146,24 +103,9 @@
     "priceBxlMin": 5.2,
     "priceBxlMax": 6.9,
     "favorite": true,
-    "tags": [
-      "boeuf",
-      "masse",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 590,
-      "p": 42,
-      "c": 64,
-      "f": 15
-    },
-    "micros": {
-      "fibres": "14 g",
-      "fer": "5.4 mg",
-      "potassium": "1120 mg",
-      "vitC": "42 mg"
-    },
+    "tags": ["boeuf", "masse", "seche", "rapide"],
+    "macros": { "kcal": 590, "p": 42, "c": 64, "f": 15 },
+    "micros": { "fibres": "14 g", "fer": "5.4 mg", "potassium": "1120 mg", "vitC": "42 mg" },
     "ingredients": [
       "250 g bœuf haché maigre",
       "250 g haricots rouges cuits",
@@ -192,23 +134,9 @@
     "priceBxlMin": 3.8,
     "priceBxlMax": 5.1,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 470,
-      "p": 24,
-      "c": 68,
-      "f": 10
-    },
-    "micros": {
-      "fibres": "13 g",
-      "fer": "6.1 mg",
-      "potassium": "940 mg",
-      "folate": "220 µg"
-    },
+    "tags": ["vegetarien", "seche", "rapide"],
+    "macros": { "kcal": 470, "p": 24, "c": 68, "f": 10 },
+    "micros": { "fibres": "13 g", "fer": "6.1 mg", "potassium": "940 mg", "folate": "220 µg" },
     "ingredients": [
       "180 g lentilles corail",
       "200 ml lait de coco léger",
@@ -236,22 +164,9 @@
     "priceBxlMin": 6.4,
     "priceBxlMax": 8.2,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche"
-    ],
-    "macros": {
-      "kcal": 465,
-      "p": 43,
-      "c": 28,
-      "f": 18
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.2 mg",
-      "potassium": "910 mg",
-      "vitC": "120 mg"
-    },
+    "tags": ["poulet", "seche"],
+    "macros": { "kcal": 465, "p": 43, "c": 28, "f": 18 },
+    "micros": { "fibres": "6 g", "fer": "2.2 mg", "potassium": "910 mg", "vitC": "120 mg" },
     "ingredients": [
       "300 g hauts de cuisse de poulet",
       "2 poivrons",
@@ -279,24 +194,9 @@
     "priceBxlMin": 5.9,
     "priceBxlMax": 7.9,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "plaisir",
-      "masse",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 760,
-      "p": 24,
-      "c": 78,
-      "f": 38
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "1.9 mg",
-      "potassium": "620 mg",
-      "calcium": "360 mg"
-    },
+    "tags": ["vegetarien", "plaisir", "masse", "rapide"],
+    "macros": { "kcal": 760, "p": 24, "c": 78, "f": 38 },
+    "micros": { "fibres": "5 g", "fer": "1.9 mg", "potassium": "620 mg", "calcium": "360 mg" },
     "ingredients": [
       "400 g gnocchis frais",
       "2 c.s. pesto vert",
@@ -322,23 +222,9 @@
     "priceBxlMin": 7.8,
     "priceBxlMax": 10.2,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "seche"
-    ],
-    "macros": {
-      "kcal": 560,
-      "p": 42,
-      "c": 48,
-      "f": 20
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "4.6 mg",
-      "potassium": "1180 mg",
-      "vitB12": "3.5 µg"
-    },
+    "tags": ["boeuf", "masse", "seche"],
+    "macros": { "kcal": 560, "p": 42, "c": 48, "f": 20 },
+    "micros": { "fibres": "7 g", "fer": "4.6 mg", "potassium": "1180 mg", "vitB12": "3.5 µg" },
     "ingredients": [
       "280 g bavette de bœuf",
       "400 g pommes de terre",
@@ -365,23 +251,9 @@
     "priceBxlMin": 4.8,
     "priceBxlMax": 6.4,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 695,
-      "p": 44,
-      "c": 82,
-      "f": 18
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "4.2 mg",
-      "potassium": "950 mg",
-      "vitA": "480 µg"
-    },
+    "tags": ["boeuf", "plaisir", "masse"],
+    "macros": { "kcal": 695, "p": 44, "c": 82, "f": 18 },
+    "micros": { "fibres": "7 g", "fer": "4.2 mg", "potassium": "950 mg", "vitA": "480 µg" },
     "ingredients": [
       "250 g bœuf haché",
       "200 g spaghettis",
@@ -409,23 +281,9 @@
     "priceBxlMin": 5.4,
     "priceBxlMax": 6.9,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 510,
-      "p": 40,
-      "c": 42,
-      "f": 19
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.1 mg",
-      "potassium": "730 mg",
-      "vitE": "2.3 mg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 510, "p": 40, "c": 42, "f": 19 },
+    "micros": { "fibres": "7 g", "fer": "2.1 mg", "potassium": "730 mg", "vitE": "2.3 mg" },
     "ingredients": [
       "2 tortillas blé complet",
       "250 g blanc de poulet",
@@ -451,23 +309,9 @@
     "priceBxlMin": 2.5,
     "priceBxlMax": 3.4,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 445,
-      "p": 32,
-      "c": 28,
-      "f": 22
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "3.1 mg",
-      "potassium": "540 mg",
-      "calcium": 290
-    },
+    "tags": ["vegetarien", "seche", "rapide"],
+    "macros": { "kcal": 445, "p": 32, "c": 28, "f": 22 },
+    "micros": { "fibres": "5 g", "fer": "3.1 mg", "potassium": "540 mg", "calcium": 290 },
     "ingredients": [
       "3 œufs",
       "60 g épinards frais",
@@ -493,23 +337,9 @@
     "priceBxlMin": 7.2,
     "priceBxlMax": 9.4,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 820,
-      "p": 45,
-      "c": 76,
-      "f": 35
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "4.5 mg",
-      "potassium": "1050 mg",
-      "vitA": "1100 µg"
-    },
+    "tags": ["boeuf", "plaisir", "masse"],
+    "macros": { "kcal": 820, "p": 45, "c": 76, "f": 35 },
+    "micros": { "fibres": "8 g", "fer": "4.5 mg", "potassium": "1050 mg", "vitA": "1100 µg" },
     "ingredients": [
       "2 pains burger",
       "300 g steaks hachés",
@@ -536,22 +366,9 @@
     "priceBxlMin": 8.6,
     "priceBxlMax": 11.2,
     "favorite": false,
-    "tags": [
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 585,
-      "p": 41,
-      "c": 46,
-      "f": 25
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.8 mg",
-      "potassium": "960 mg",
-      "omega3": "2.5 g"
-    },
+    "tags": ["seche", "rapide"],
+    "macros": { "kcal": 585, "p": 41, "c": 46, "f": 25 },
+    "micros": { "fibres": "6 g", "fer": "2.8 mg", "potassium": "960 mg", "omega3": "2.5 g" },
     "ingredients": [
       "280 g pavés de saumon",
       "140 g quinoa",
@@ -578,23 +395,9 @@
     "priceBxlMin": 6.3,
     "priceBxlMax": 8.1,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "masse",
-      "seche"
-    ],
-    "macros": {
-      "kcal": 620,
-      "p": 45,
-      "c": 66,
-      "f": 18
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "3.5 mg",
-      "potassium": "920 mg",
-      "vitK": "290 µg"
-    },
+    "tags": ["poulet", "masse", "seche"],
+    "macros": { "kcal": 620, "p": 45, "c": 66, "f": 18 },
+    "micros": { "fibres": "8 g", "fer": "3.5 mg", "potassium": "920 mg", "vitK": "290 µg" },
     "ingredients": [
       "300 g filet de poulet",
       "150 g riz complet",
@@ -622,23 +425,9 @@
     "priceBxlMin": 5.6,
     "priceBxlMax": 7.4,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 490,
-      "p": 39,
-      "c": 36,
-      "f": 20
-    },
-    "micros": {
-      "fibres": "9 g",
-      "fer": "3.8 mg",
-      "potassium": "780 mg",
-      "calcium": "240 mg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 490, "p": 39, "c": 36, "f": 20 },
+    "micros": { "fibres": "9 g", "fer": "3.8 mg", "potassium": "780 mg", "calcium": "240 mg" },
     "ingredients": [
       "260 g blanc de poulet",
       "200 g pois chiches cuits",
@@ -665,23 +454,9 @@
     "priceBxlMin": 5.3,
     "priceBxlMax": 7,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 640,
-      "p": 40,
-      "c": 76,
-      "f": 18
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "4.1 mg",
-      "potassium": "740 mg",
-      "vitB12": "3.0 µg"
-    },
+    "tags": ["boeuf", "masse", "rapide"],
+    "macros": { "kcal": 640, "p": 40, "c": 76, "f": 18 },
+    "micros": { "fibres": "7 g", "fer": "4.1 mg", "potassium": "740 mg", "vitB12": "3.0 µg" },
     "ingredients": [
       "240 g bœuf haché",
       "160 g riz cuit",
@@ -708,23 +483,9 @@
     "priceBxlMin": 5.8,
     "priceBxlMax": 7.6,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 670,
-      "p": 30,
-      "c": 68,
-      "f": 29
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "3.4 mg",
-      "potassium": "830 mg",
-      "calcium": "420 mg"
-    },
+    "tags": ["vegetarien", "plaisir", "masse"],
+    "macros": { "kcal": 670, "p": 30, "c": 68, "f": 29 },
+    "micros": { "fibres": "7 g", "fer": "3.4 mg", "potassium": "830 mg", "calcium": "420 mg" },
     "ingredients": [
       "150 g plaques lasagnes",
       "200 g ricotta",
@@ -751,23 +512,9 @@
     "priceBxlMin": 5.1,
     "priceBxlMax": 6.7,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 505,
-      "p": 44,
-      "c": 52,
-      "f": 12
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.3 mg",
-      "potassium": "990 mg",
-      "vitB6": "0.8 mg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 505, "p": 44, "c": 52, "f": 12 },
+    "micros": { "fibres": "6 g", "fer": "2.3 mg", "potassium": "990 mg", "vitB6": "0.8 mg" },
     "ingredients": [
       "300 g escalope de dinde",
       "450 g pommes de terre",
@@ -793,23 +540,9 @@
     "priceBxlMin": 6.6,
     "priceBxlMax": 8.5,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "plaisir"
-    ],
-    "macros": {
-      "kcal": 710,
-      "p": 43,
-      "c": 74,
-      "f": 26
-    },
-    "micros": {
-      "fibres": "9 g",
-      "fer": "4.4 mg",
-      "potassium": "980 mg",
-      "vitC": "38 mg"
-    },
+    "tags": ["boeuf", "masse", "plaisir"],
+    "macros": { "kcal": 710, "p": 43, "c": 74, "f": 26 },
+    "micros": { "fibres": "9 g", "fer": "4.4 mg", "potassium": "980 mg", "vitC": "38 mg" },
     "ingredients": [
       "250 g bœuf haché",
       "150 g riz",
@@ -836,23 +569,9 @@
     "priceBxlMin": 4.1,
     "priceBxlMax": 5.5,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 460,
-      "p": 23,
-      "c": 48,
-      "f": 19
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "3.7 mg",
-      "potassium": "860 mg",
-      "vitC": "135 mg"
-    },
+    "tags": ["vegetarien", "seche", "rapide"],
+    "macros": { "kcal": 460, "p": 23, "c": 48, "f": 19 },
+    "micros": { "fibres": "7 g", "fer": "3.7 mg", "potassium": "860 mg", "vitC": "135 mg" },
     "ingredients": [
       "4 œufs",
       "400 g tomates concassées",
@@ -880,22 +599,9 @@
     "priceBxlMin": 6.1,
     "priceBxlMax": 7.9,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche"
-    ],
-    "macros": {
-      "kcal": 575,
-      "p": 43,
-      "c": 62,
-      "f": 16
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.6 mg",
-      "potassium": "790 mg",
-      "vitC": "55 mg"
-    },
+    "tags": ["poulet", "seche"],
+    "macros": { "kcal": 575, "p": 43, "c": 62, "f": 16 },
+    "micros": { "fibres": "6 g", "fer": "2.6 mg", "potassium": "790 mg", "vitC": "55 mg" },
     "ingredients": [
       "300 g hauts de cuisse de poulet",
       "140 g semoule",
@@ -922,23 +628,9 @@
     "priceBxlMin": 5.7,
     "priceBxlMax": 7.4,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 555,
-      "p": 42,
-      "c": 45,
-      "f": 21
-    },
-    "micros": {
-      "fibres": "11 g",
-      "fer": "5.1 mg",
-      "potassium": "1040 mg",
-      "vitA": "520 µg"
-    },
+    "tags": ["boeuf", "seche", "rapide"],
+    "macros": { "kcal": 555, "p": 42, "c": 45, "f": 21 },
+    "micros": { "fibres": "11 g", "fer": "5.1 mg", "potassium": "1040 mg", "vitA": "520 µg" },
     "ingredients": [
       "260 g steaks hachés",
       "200 g haricots blancs cuits",
@@ -964,22 +656,9 @@
     "priceBxlMin": 7.9,
     "priceBxlMax": 10.4,
     "favorite": false,
-    "tags": [
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 590,
-      "p": 36,
-      "c": 68,
-      "f": 19
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.7 mg",
-      "potassium": "770 mg",
-      "omega3": "2.1 g"
-    },
+    "tags": ["seche", "rapide"],
+    "macros": { "kcal": 590, "p": 36, "c": 68, "f": 19 },
+    "micros": { "fibres": "7 g", "fer": "2.7 mg", "potassium": "770 mg", "omega3": "2.1 g" },
     "ingredients": [
       "180 g saumon fumé",
       "160 g riz sushi",
@@ -1006,23 +685,9 @@
     "priceBxlMin": 4.6,
     "priceBxlMax": 6.1,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "plaisir",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 580,
-      "p": 38,
-      "c": 68,
-      "f": 16
-    },
-    "micros": {
-      "fibres": "4 g",
-      "fer": "2.5 mg",
-      "potassium": "560 mg",
-      "vitB12": "1.6 µg"
-    },
+    "tags": ["poulet", "plaisir", "rapide"],
+    "macros": { "kcal": 580, "p": 38, "c": 68, "f": 16 },
+    "micros": { "fibres": "4 g", "fer": "2.5 mg", "potassium": "560 mg", "vitB12": "1.6 µg" },
     "ingredients": [
       "180 g spaghettis",
       "150 g lardons de volaille",
@@ -1047,22 +712,9 @@
     "priceBxlMin": 4.9,
     "priceBxlMax": 6.5,
     "favorite": false,
-    "tags": [
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 540,
-      "p": 31,
-      "c": 54,
-      "f": 21
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "2.4 mg",
-      "potassium": "1080 mg",
-      "calcium": "310 mg"
-    },
+    "tags": ["plaisir", "masse"],
+    "macros": { "kcal": 540, "p": 31, "c": 54, "f": 21 },
+    "micros": { "fibres": "8 g", "fer": "2.4 mg", "potassium": "1080 mg", "calcium": "310 mg" },
     "ingredients": [
       "350 g chou-fleur",
       "300 g pommes de terre",
@@ -1089,23 +741,9 @@
     "priceBxlMin": 6.7,
     "priceBxlMax": 8.6,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 650,
-      "p": 41,
-      "c": 72,
-      "f": 21
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "4.0 mg",
-      "potassium": "840 mg",
-      "vitC": "110 mg"
-    },
+    "tags": ["boeuf", "masse", "rapide"],
+    "macros": { "kcal": 650, "p": 41, "c": 72, "f": 21 },
+    "micros": { "fibres": "6 g", "fer": "4.0 mg", "potassium": "840 mg", "vitC": "110 mg" },
     "ingredients": [
       "250 g rumsteck ou bœuf",
       "180 g nouilles de blé",
@@ -1132,23 +770,9 @@
     "priceBxlMin": 4.7,
     "priceBxlMax": 6.3,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 570,
-      "p": 27,
-      "c": 63,
-      "f": 23
-    },
-    "micros": {
-      "fibres": "11 g",
-      "fer": "4.9 mg",
-      "potassium": "990 mg",
-      "calcium": "340 mg"
-    },
+    "tags": ["vegetarien", "seche", "masse"],
+    "macros": { "kcal": 570, "p": 27, "c": 63, "f": 23 },
+    "micros": { "fibres": "11 g", "fer": "4.9 mg", "potassium": "990 mg", "calcium": "340 mg" },
     "ingredients": [
       "250 g tofu ferme",
       "300 g patate douce",
@@ -1175,22 +799,9 @@
     "priceBxlMin": 6.5,
     "priceBxlMax": 8.5,
     "favorite": false,
-    "tags": [
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 485,
-      "p": 39,
-      "c": 54,
-      "f": 11
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "2.5 mg",
-      "potassium": "940 mg",
-      "iode": "160 µg"
-    },
+    "tags": ["seche", "rapide"],
+    "macros": { "kcal": 485, "p": 39, "c": 54, "f": 11 },
+    "micros": { "fibres": "8 g", "fer": "2.5 mg", "potassium": "940 mg", "iode": "160 µg" },
     "ingredients": [
       "300 g cabillaud",
       "400 g pommes de terre",
@@ -1217,23 +828,9 @@
     "priceBxlMin": 5.9,
     "priceBxlMax": 7.6,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "plaisir",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 610,
-      "p": 44,
-      "c": 62,
-      "f": 19
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.9 mg",
-      "potassium": "860 mg",
-      "vitC": "125 mg"
-    },
+    "tags": ["poulet", "plaisir", "rapide"],
+    "macros": { "kcal": 610, "p": 44, "c": 62, "f": 19 },
+    "micros": { "fibres": "7 g", "fer": "2.9 mg", "potassium": "860 mg", "vitC": "125 mg" },
     "ingredients": [
       "300 g blanc de poulet",
       "3 tortillas complètes",
@@ -1260,23 +857,9 @@
     "priceBxlMin": 4.5,
     "priceBxlMax": 6.1,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 625,
-      "p": 22,
-      "c": 84,
-      "f": 21
-    },
-    "micros": {
-      "fibres": "4 g",
-      "fer": "2.1 mg",
-      "potassium": "690 mg",
-      "calcium": "330 mg"
-    },
+    "tags": ["vegetarien", "plaisir", "masse"],
+    "macros": { "kcal": 625, "p": 22, "c": 84, "f": 21 },
+    "micros": { "fibres": "4 g", "fer": "2.1 mg", "potassium": "690 mg", "calcium": "330 mg" },
     "ingredients": [
       "180 g riz arborio",
       "250 g champignons",
@@ -1303,23 +886,9 @@
     "priceBxlMin": 7.4,
     "priceBxlMax": 9.6,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 595,
-      "p": 43,
-      "c": 64,
-      "f": 17
-    },
-    "micros": {
-      "fibres": "4 g",
-      "fer": "4.3 mg",
-      "potassium": "780 mg",
-      "vitB12": "3.4 µg"
-    },
+    "tags": ["boeuf", "seche", "rapide"],
+    "macros": { "kcal": 595, "p": 43, "c": 64, "f": 17 },
+    "micros": { "fibres": "4 g", "fer": "4.3 mg", "potassium": "780 mg", "vitB12": "3.4 µg" },
     "ingredients": [
       "280 g bœuf à griller",
       "150 g riz",
@@ -1346,23 +915,9 @@
     "priceBxlMin": 5.4,
     "priceBxlMax": 7,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "plaisir",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 615,
-      "p": 43,
-      "c": 66,
-      "f": 19
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "2.7 mg",
-      "potassium": "710 mg",
-      "vitA": "410 µg"
-    },
+    "tags": ["poulet", "plaisir", "rapide"],
+    "macros": { "kcal": 615, "p": 43, "c": 66, "f": 19 },
+    "micros": { "fibres": "5 g", "fer": "2.7 mg", "potassium": "710 mg", "vitA": "410 µg" },
     "ingredients": [
       "180 g fusilli",
       "260 g blanc de poulet",
@@ -1388,22 +943,9 @@
     "priceBxlMin": 3.4,
     "priceBxlMax": 4.6,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche"
-    ],
-    "macros": {
-      "kcal": 440,
-      "p": 22,
-      "c": 67,
-      "f": 8
-    },
-    "micros": {
-      "fibres": "14 g",
-      "fer": "5.8 mg",
-      "potassium": "960 mg",
-      "folate": "210 µg"
-    },
+    "tags": ["vegetarien", "seche"],
+    "macros": { "kcal": 440, "p": 22, "c": 67, "f": 8 },
+    "micros": { "fibres": "14 g", "fer": "5.8 mg", "potassium": "960 mg", "folate": "210 µg" },
     "ingredients": [
       "160 g lentilles blondes",
       "3 carottes",
@@ -1430,22 +972,9 @@
     "priceBxlMin": 4.3,
     "priceBxlMax": 5.8,
     "favorite": false,
-    "tags": [
-      "plaisir",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 570,
-      "p": 33,
-      "c": 48,
-      "f": 26
-    },
-    "micros": {
-      "fibres": "4 g",
-      "fer": "2.1 mg",
-      "potassium": "520 mg",
-      "calcium": "460 mg"
-    },
+    "tags": ["plaisir", "rapide"],
+    "macros": { "kcal": 570, "p": 33, "c": 48, "f": 26 },
+    "micros": { "fibres": "4 g", "fer": "2.1 mg", "potassium": "520 mg", "calcium": "460 mg" },
     "ingredients": [
       "4 tranches pain de mie complet",
       "4 tranches jambon",
@@ -1471,23 +1000,9 @@
     "priceBxlMin": 5.8,
     "priceBxlMax": 7.5,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 495,
-      "p": 45,
-      "c": 36,
-      "f": 16
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.4 mg",
-      "potassium": "830 mg",
-      "vitC": "48 mg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 495, "p": 45, "c": 36, "f": 16 },
+    "micros": { "fibres": "7 g", "fer": "2.4 mg", "potassium": "830 mg", "vitC": "48 mg" },
     "ingredients": [
       "300 g aiguillettes de poulet",
       "300 g haricots verts",
@@ -1513,23 +1028,9 @@
     "priceBxlMin": 5.9,
     "priceBxlMax": 7.7,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "plaisir"
-    ],
-    "macros": {
-      "kcal": 660,
-      "p": 41,
-      "c": 69,
-      "f": 23
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "4.4 mg",
-      "potassium": "1160 mg",
-      "vitA": "1050 µg"
-    },
+    "tags": ["boeuf", "masse", "plaisir"],
+    "macros": { "kcal": 660, "p": 41, "c": 69, "f": 23 },
+    "micros": { "fibres": "8 g", "fer": "4.4 mg", "potassium": "1160 mg", "vitA": "1050 µg" },
     "ingredients": [
       "260 g bœuf haché",
       "450 g patate douce",
@@ -1555,22 +1056,9 @@
     "priceBxlMin": 4.6,
     "priceBxlMax": 6.2,
     "favorite": false,
-    "tags": [
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 515,
-      "p": 39,
-      "c": 44,
-      "f": 18
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "3.2 mg",
-      "potassium": "950 mg",
-      "vitD": "4.2 µg"
-    },
+    "tags": ["seche", "rapide"],
+    "macros": { "kcal": 515, "p": 39, "c": 44, "f": 18 },
+    "micros": { "fibres": "7 g", "fer": "3.2 mg", "potassium": "950 mg", "vitD": "4.2 µg" },
     "ingredients": [
       "200 g thon au naturel",
       "2 œufs",
@@ -1597,23 +1085,9 @@
     "priceBxlMin": 5.7,
     "priceBxlMax": 7.5,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "plaisir",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 650,
-      "p": 42,
-      "c": 52,
-      "f": 29
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "2.6 mg",
-      "potassium": "670 mg",
-      "calcium": "410 mg"
-    },
+    "tags": ["poulet", "plaisir", "rapide"],
+    "macros": { "kcal": 650, "p": 42, "c": 52, "f": 29 },
+    "micros": { "fibres": "5 g", "fer": "2.6 mg", "potassium": "670 mg", "calcium": "410 mg" },
     "ingredients": [
       "4 tortillas blé",
       "240 g poulet cuit effiloché",
@@ -1639,23 +1113,9 @@
     "priceBxlMin": 4.8,
     "priceBxlMax": 6.4,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "masse",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 630,
-      "p": 24,
-      "c": 81,
-      "f": 22
-    },
-    "micros": {
-      "fibres": "12 g",
-      "fer": "5.2 mg",
-      "potassium": "780 mg",
-      "folate": "190 µg"
-    },
+    "tags": ["vegetarien", "masse", "rapide"],
+    "macros": { "kcal": 630, "p": 24, "c": 81, "f": 22 },
+    "micros": { "fibres": "12 g", "fer": "5.2 mg", "potassium": "780 mg", "folate": "190 µg" },
     "ingredients": [
       "240 g falafels",
       "120 g houmous",
@@ -1680,23 +1140,9 @@
     "priceBxlMin": 5.2,
     "priceBxlMax": 6.9,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 475,
-      "p": 44,
-      "c": 46,
-      "f": 11
-    },
-    "micros": {
-      "fibres": "11 g",
-      "fer": "4.7 mg",
-      "potassium": "860 mg",
-      "vitB6": "0.7 mg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 475, "p": 44, "c": 46, "f": 11 },
+    "micros": { "fibres": "11 g", "fer": "4.7 mg", "potassium": "860 mg", "vitB6": "0.7 mg" },
     "ingredients": [
       "240 g rôti de dinde",
       "220 g lentilles cuites",
@@ -1722,23 +1168,9 @@
     "priceBxlMin": 6,
     "priceBxlMax": 7.9,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 685,
-      "p": 43,
-      "c": 78,
-      "f": 21
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "4.3 mg",
-      "potassium": "920 mg",
-      "vitC": "36 mg"
-    },
+    "tags": ["boeuf", "plaisir", "masse"],
+    "macros": { "kcal": 685, "p": 43, "c": 78, "f": 21 },
+    "micros": { "fibres": "7 g", "fer": "4.3 mg", "potassium": "920 mg", "vitC": "36 mg" },
     "ingredients": [
       "260 g bœuf haché",
       "180 g spaghettis",
@@ -1765,23 +1197,9 @@
     "priceBxlMin": 4.9,
     "priceBxlMax": 6.5,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 530,
-      "p": 29,
-      "c": 68,
-      "f": 15
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "4.6 mg",
-      "potassium": "760 mg",
-      "calcium": "320 mg"
-    },
+    "tags": ["vegetarien", "seche", "rapide"],
+    "macros": { "kcal": 530, "p": 29, "c": 68, "f": 15 },
+    "micros": { "fibres": "6 g", "fer": "4.6 mg", "potassium": "760 mg", "calcium": "320 mg" },
     "ingredients": [
       "280 g tofu ferme",
       "150 g riz basmati",
@@ -1808,22 +1226,9 @@
     "priceBxlMin": 5.8,
     "priceBxlMax": 7.6,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "plaisir"
-    ],
-    "macros": {
-      "kcal": 620,
-      "p": 46,
-      "c": 42,
-      "f": 28
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.4 mg",
-      "potassium": "790 mg",
-      "calcium": "310 mg"
-    },
+    "tags": ["poulet", "plaisir"],
+    "macros": { "kcal": 620, "p": 46, "c": 42, "f": 28 },
+    "micros": { "fibres": "6 g", "fer": "2.4 mg", "potassium": "790 mg", "calcium": "310 mg" },
     "ingredients": [
       "2 escalopes de poulet",
       "2 tranches jambon",
@@ -1850,22 +1255,9 @@
     "priceBxlMin": 7.7,
     "priceBxlMax": 10.1,
     "favorite": false,
-    "tags": [
-      "masse",
-      "plaisir"
-    ],
-    "macros": {
-      "kcal": 665,
-      "p": 38,
-      "c": 58,
-      "f": 30
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.9 mg",
-      "potassium": "1060 mg",
-      "omega3": "2.3 g"
-    },
+    "tags": ["masse", "plaisir"],
+    "macros": { "kcal": 665, "p": 38, "c": 58, "f": 30 },
+    "micros": { "fibres": "7 g", "fer": "2.9 mg", "potassium": "1060 mg", "omega3": "2.3 g" },
     "ingredients": [
       "260 g pavés de saumon",
       "2 poireaux",
@@ -1891,23 +1283,9 @@
     "priceBxlMin": 3.9,
     "priceBxlMax": 5.2,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "plaisir",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 520,
-      "p": 21,
-      "c": 54,
-      "f": 24
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "2.6 mg",
-      "potassium": "890 mg",
-      "vitB12": "1.8 µg"
-    },
+    "tags": ["vegetarien", "plaisir", "rapide"],
+    "macros": { "kcal": 520, "p": 21, "c": 54, "f": 24 },
+    "micros": { "fibres": "5 g", "fer": "2.6 mg", "potassium": "890 mg", "vitB12": "1.8 µg" },
     "ingredients": [
       "5 œufs",
       "350 g pommes de terre",
@@ -1933,23 +1311,9 @@
     "priceBxlMin": 5.9,
     "priceBxlMax": 7.8,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "plaisir",
-      "masse"
-    ],
-    "macros": {
-      "kcal": 690,
-      "p": 45,
-      "c": 76,
-      "f": 21
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "2.8 mg",
-      "potassium": "820 mg",
-      "vitC": "40 mg"
-    },
+    "tags": ["poulet", "plaisir", "masse"],
+    "macros": { "kcal": 690, "p": 45, "c": 76, "f": 21 },
+    "micros": { "fibres": "6 g", "fer": "2.8 mg", "potassium": "820 mg", "vitC": "40 mg" },
     "ingredients": [
       "2 escalopes de poulet",
       "180 g spaghettis",
@@ -1976,24 +1340,9 @@
     "priceBxlMin": 5.6,
     "priceBxlMax": 7.3,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "masse",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 645,
-      "p": 43,
-      "c": 74,
-      "f": 18
-    },
-    "micros": {
-      "fibres": "12 g",
-      "fer": "5.2 mg",
-      "potassium": "1010 mg",
-      "vitB12": "3.1 µg"
-    },
+    "tags": ["boeuf", "masse", "seche", "rapide"],
+    "macros": { "kcal": 645, "p": 43, "c": 74, "f": 18 },
+    "micros": { "fibres": "12 g", "fer": "5.2 mg", "potassium": "1010 mg", "vitB12": "3.1 µg" },
     "ingredients": [
       "250 g bœuf haché",
       "150 g riz",
@@ -2020,22 +1369,9 @@
     "priceBxlMin": 4.8,
     "priceBxlMax": 6.4,
     "favorite": false,
-    "tags": [
-      "vegetarien",
-      "seche"
-    ],
-    "macros": {
-      "kcal": 435,
-      "p": 19,
-      "c": 56,
-      "f": 14
-    },
-    "micros": {
-      "fibres": "9 g",
-      "fer": "2.7 mg",
-      "potassium": "980 mg",
-      "vitA": "1400 µg"
-    },
+    "tags": ["vegetarien", "seche"],
+    "macros": { "kcal": 435, "p": 19, "c": 56, "f": 14 },
+    "micros": { "fibres": "9 g", "fer": "2.7 mg", "potassium": "980 mg", "vitA": "1400 µg" },
     "ingredients": [
       "450 g potiron",
       "150 g châtaignes cuites",
@@ -2061,23 +1397,9 @@
     "priceBxlMin": 6.4,
     "priceBxlMax": 8.2,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 590,
-      "p": 44,
-      "c": 66,
-      "f": 16
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.5 mg",
-      "potassium": "840 mg",
-      "vitC": "52 mg"
-    },
+    "tags": ["poulet", "seche", "rapide"],
+    "macros": { "kcal": 590, "p": 44, "c": 66, "f": 16 },
+    "micros": { "fibres": "7 g", "fer": "2.5 mg", "potassium": "840 mg", "vitC": "52 mg" },
     "ingredients": [
       "300 g filet de poulet",
       "150 g riz jasmin",
@@ -2104,23 +1426,9 @@
     "priceBxlMin": 6.9,
     "priceBxlMax": 9.1,
     "favorite": false,
-    "tags": [
-      "boeuf",
-      "seche",
-      "rapide"
-    ],
-    "macros": {
-      "kcal": 550,
-      "p": 46,
-      "c": 44,
-      "f": 19
-    },
-    "micros": {
-      "fibres": "11 g",
-      "fer": "5.7 mg",
-      "potassium": "970 mg",
-      "vitB12": "3.4 µg"
-    },
+    "tags": ["boeuf", "seche", "rapide"],
+    "macros": { "kcal": 550, "p": 46, "c": 44, "f": 19 },
+    "micros": { "fibres": "11 g", "fer": "5.7 mg", "potassium": "970 mg", "vitB12": "3.4 µg" },
     "ingredients": [
       "280 g steak de bœuf",
       "240 g lentilles vertes cuites",
@@ -2144,32 +1452,13 @@
     "difficulty": 1,
     "timeMin": 5,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 3.5,
     "priceBxlMax": 5.5,
     "favorite": false,
-    "tags": [
-      "rapide",
-      "vegetarien",
-      "seche",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 360,
-      "p": 22,
-      "c": 28,
-      "f": 17
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2 mg",
-      "potassium": "520 mg"
-    },
+    "tags": ["rapide", "vegetarien", "seche", "high_protein"],
+    "macros": { "kcal": 360, "p": 22, "c": 28, "f": 17 },
+    "micros": { "fibres": "7 g", "fer": "2 mg", "potassium": "520 mg" },
     "ingredients": [
       "4 tranches pain complet",
       "200 g cottage cheese",
@@ -2191,32 +1480,13 @@
     "difficulty": 1,
     "timeMin": 6,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 3,
     "priceBxlMax": 4.8,
     "favorite": false,
-    "tags": [
-      "rapide",
-      "oeufs_fromage",
-      "seche",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 290,
-      "p": 27,
-      "c": 6,
-      "f": 16
-    },
-    "micros": {
-      "fibres": "0 g",
-      "fer": "3 mg",
-      "potassium": "240 mg"
-    },
+    "tags": ["rapide", "oeufs_fromage", "seche", "high_protein"],
+    "macros": { "kcal": 290, "p": 27, "c": 6, "f": 16 },
+    "micros": { "fibres": "0 g", "fer": "3 mg", "potassium": "240 mg" },
     "ingredients": [
       "4 œufs",
       "4 tranches blanc de dinde",
@@ -2238,32 +1508,13 @@
     "difficulty": 1,
     "timeMin": 7,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 2.8,
     "priceBxlMax": 4.6,
     "favorite": false,
-    "tags": [
-      "rapide",
-      "vegetarien",
-      "masse",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 440,
-      "p": 36,
-      "c": 46,
-      "f": 11
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "3 mg",
-      "potassium": "360 mg"
-    },
+    "tags": ["rapide", "vegetarien", "masse", "high_protein"],
+    "macros": { "kcal": 440, "p": 36, "c": 46, "f": 11 },
+    "micros": { "fibres": "6 g", "fer": "3 mg", "potassium": "360 mg" },
     "ingredients": [
       "120 g flocons d'avoine",
       "400 ml boisson végétale",
@@ -2285,32 +1536,13 @@
     "difficulty": 1,
     "timeMin": 4,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 3.4,
     "priceBxlMax": 5.2,
     "favorite": false,
-    "tags": [
-      "rapide",
-      "vegetarien",
-      "seche",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 340,
-      "p": 31,
-      "c": 36,
-      "f": 7
-    },
-    "micros": {
-      "fibres": "5 g",
-      "fer": "1.5 mg",
-      "potassium": "410 mg"
-    },
+    "tags": ["rapide", "vegetarien", "seche", "high_protein"],
+    "macros": { "kcal": 340, "p": 31, "c": 36, "f": 7 },
+    "micros": { "fibres": "5 g", "fer": "1.5 mg", "potassium": "410 mg" },
     "ingredients": [
       "350 g skyr nature",
       "60 g granola peu sucré",
@@ -2332,32 +1564,13 @@
     "difficulty": 1,
     "timeMin": 8,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 4.2,
     "priceBxlMax": 6.1,
     "favorite": false,
-    "tags": [
-      "rapide",
-      "poisson",
-      "seche",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 470,
-      "p": 38,
-      "c": 41,
-      "f": 16
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "2.8 mg",
-      "potassium": "690 mg"
-    },
+    "tags": ["rapide", "poisson", "seche", "high_protein"],
+    "macros": { "kcal": 470, "p": 38, "c": 41, "f": 16 },
+    "micros": { "fibres": "7 g", "fer": "2.8 mg", "potassium": "690 mg" },
     "ingredients": [
       "2 tortillas complètes",
       "200 g thon au naturel égoutté",
@@ -2381,33 +1594,13 @@
     "difficulty": 1,
     "timeMin": 20,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 5.5,
     "priceBxlMax": 7.4,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "masse",
-      "seche",
-      "riz",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 580,
-      "p": 48,
-      "c": 68,
-      "f": 11
-    },
-    "micros": {
-      "fibres": "8 g",
-      "fer": "3.1 mg",
-      "potassium": "880 mg"
-    },
+    "tags": ["poulet", "masse", "seche", "riz", "high_protein"],
+    "macros": { "kcal": 580, "p": 48, "c": 68, "f": 11 },
+    "micros": { "fibres": "8 g", "fer": "3.1 mg", "potassium": "880 mg" },
     "ingredients": [
       "300 g blanc de poulet",
       "150 g riz basmati",
@@ -2431,33 +1624,13 @@
     "difficulty": 1,
     "timeMin": 12,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 2.9,
     "priceBxlMax": 4.5,
     "favorite": false,
-    "tags": [
-      "rapide",
-      "vegetarien",
-      "masse",
-      "oeufs_fromage",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 490,
-      "p": 34,
-      "c": 54,
-      "f": 14
-    },
-    "micros": {
-      "fibres": "6 g",
-      "fer": "3.2 mg",
-      "potassium": "610 mg"
-    },
+    "tags": ["rapide", "vegetarien", "masse", "oeufs_fromage", "high_protein"],
+    "macros": { "kcal": 490, "p": 34, "c": 54, "f": 14 },
+    "micros": { "fibres": "6 g", "fer": "3.2 mg", "potassium": "610 mg" },
     "ingredients": [
       "1 banane mûre",
       "4 œufs",
@@ -2480,32 +1653,13 @@
     "difficulty": 1,
     "timeMin": 15,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 5.2,
     "priceBxlMax": 7.1,
     "favorite": false,
-    "tags": [
-      "poulet",
-      "seche",
-      "riz",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 515,
-      "p": 42,
-      "c": 44,
-      "f": 17
-    },
-    "micros": {
-      "fibres": "7 g",
-      "fer": "3.4 mg",
-      "potassium": "790 mg"
-    },
+    "tags": ["poulet", "seche", "riz", "high_protein"],
+    "macros": { "kcal": 515, "p": 42, "c": 44, "f": 17 },
+    "micros": { "fibres": "7 g", "fer": "3.4 mg", "potassium": "790 mg" },
     "ingredients": [
       "260 g émincés de poulet",
       "120 g quinoa",
@@ -2529,32 +1683,13 @@
     "difficulty": 1,
     "timeMin": 25,
     "servings": 2,
-    "seasons": [
-      "printemps",
-      "ete",
-      "automne",
-      "hiver"
-    ],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
     "priceBxlMin": 7.6,
     "priceBxlMax": 10.2,
     "favorite": false,
-    "tags": [
-      "poisson",
-      "masse",
-      "seche",
-      "high_protein"
-    ],
-    "macros": {
-      "kcal": 610,
-      "p": 41,
-      "c": 52,
-      "f": 24
-    },
-    "micros": {
-      "fibres": "9 g",
-      "fer": "2.9 mg",
-      "potassium": "1090 mg"
-    },
+    "tags": ["poisson", "masse", "seche", "high_protein"],
+    "macros": { "kcal": 610, "p": 41, "c": 52, "f": 24 },
+    "micros": { "fibres": "9 g", "fer": "2.9 mg", "potassium": "1090 mg" },
     "ingredients": [
       "280 g pavés de saumon",
       "350 g patate douce",
@@ -2571,9 +1706,18 @@
     ]
   },
   {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-63d773bf",
     "title": "Sauté d’émincés de bœuf végétarien en sauce teriyaki légumes asiatiques",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 5.85,
+    "priceBxlMax": 7.9,
+    "favorite": false,
+    "tags": ["hellofresh", "vegetarien"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "160 g Émincés de steak végétarien",
       "400 g Mélange de légumes à l'asiatique",
@@ -2586,209 +1730,38 @@
       "à votre convenance Poivre et sel"
     ],
     "steps": [
-      "<ul>\n<li><span>Écrasez ou émincez l&#39;ail. </span></li>\n<li><span>Coupez l&#39;oignon nouveau en fines rondelles et réservez-en un peu de vert pour la garniture. </span></li>\n<li><span>Faites chauffer 1/4 cs d&#39;huile de tournesol par personne dans la casserole à feu moyen-vif et cuire l&#39;oignon nouveau et l&#39;ail 1 à 2 minutes. </span></li>\n<li><span>Ajoutez ensuite le riz, 250 ml d&#39;eau par personne et 1 pincée de sel. </span></li>\n<li><span>Faites cuire 12 à 15 minutes à feu doux et à couvert. Égouttez si nécessaire et réservez sans couvercle.</span></li>\n</ul>\n<p><strong>Le saviez-vous ?</strong> <em>L’ail contient des substances bioactives appelées dithioléthiones, qui agissent favorablement sur le taux de cholestérol et sont antioxydantes.</em></p>",
-      "<ul>\n<li><span>Faites chauffer 1/2 cs d&#39;huile de tournesol par personne dans la sauteuse à feu moyen-vif. </span></li>\n<li><span>Faites-y cuire le mélange de légumes 5 à 6 minutes et assaisonnez de poivre. </span><span>Ajoutez la sauce soja et faites cuire 1 minute en remuant. </span></li>\n<li><span>Faites chauffer 1/4 cs d&#39;huile de tournesol par personne dans la poêle à feu moyen-vif et cuire les émincés végétariens 5 à 7 minutes. </span></li>\n<li><span>Ajoutez la sauce teriyaki et 2 cs d&#39;eau par personne. Faites chauffer 1 minute.</span></li>\n</ul>",
-      "<ul>\n<li><span>Ajoutez les émincés végétariens en sauce teriyaki à la sauteuse avec les légumes. </span></li>\n<li><span>Mélangez bien. </span></li>\n</ul>",
-      "<ul>\n<li><span>Servez le riz sur les assiettes.</span></li>\n<li><span>Ajoutez-y les légumes et émincés végétariens. </span></li>\n<li><span>Garnissez du vert de l&#39;oignon nouveau.</span></li>\n</ul>"
+      "Écrasez ou émincez l'ail.",
+      "Coupez l'oignon nouveau en fines rondelles et réservez-en un peu de vert pour la garniture.",
+      "Faites chauffer 1/4 cs d'huile de tournesol par personne dans la casserole à feu moyen-vif et cuire l'oignon nouveau et l'ail 1 à 2 minutes.",
+      "Ajoutez ensuite le riz, 250 ml d'eau par personne et 1 pincée de sel.",
+      "Faites cuire 12 à 15 minutes à feu doux et à couvert. Égouttez si nécessaire et réservez sans couvercle.",
+      "Le saviez-vous ? L’ail contient des substances bioactives appelées dithioléthiones, qui agissent favorablement sur le taux de cholestérol et sont antioxydantes.",
+      "Faites chauffer 1/2 cs d'huile de tournesol par personne dans la sauteuse à feu moyen-vif.",
+      "Faites-y cuire le mélange de légumes 5 à 6 minutes et assaisonnez de poivre. Ajoutez la sauce soja et faites cuire 1 minute en remuant.",
+      "Faites chauffer 1/4 cs d'huile de tournesol par personne dans la poêle à feu moyen-vif et cuire les émincés végétariens 5 à 7 minutes.",
+      "Ajoutez la sauce teriyaki et 2 cs d'eau par personne. Faites chauffer 1 minute.",
+      "Ajoutez les émincés végétariens en sauce teriyaki à la sauteuse avec les légumes.",
+      "Mélangez bien.",
+      "Servez le riz sur les assiettes.",
+      "Ajoutez-y les légumes et émincés végétariens.",
+      "Garnissez du vert de l'oignon nouveau."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null,
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 5.85,
-    "priceBxlMax": 7.9
+    "syncError": null
   },
   {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE](https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE)",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE](https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE)",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE](https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE)",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE](https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE)",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE](https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE)",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE](https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE)",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE](https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE)",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE](https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE)",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE](https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE)",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE](https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE)",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE](https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE)",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE](https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE)",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE](https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE)",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE](https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE)",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE](https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE)",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE](https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE)",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE](https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE)",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE](https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE)",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-4oCLW2h0",
-    "title": "​[https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE](https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE",
-    "sourceUrl": "​[https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE](https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE",
-    "ingredients": [],
-    "steps": [],
-    "syncStatus": "needs_manual_paste",
-    "syncError": "Failed to parse URL from ​[https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE](https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE",
-    "source": "hellofresh",
-    "timeMin": 25,
-    "servings": 2,
-    "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
-    },
-    "micros": {
-      "fibres": "—",
-      "fer": "—",
-      "potassium": "—"
-    },
-    "priceBxlMin": 4.2,
-    "priceBxlMax": 6
-  },
-  {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-64650d7f",
     "title": "Gratin d'émincés de poulet végétarien en sauce au fromage brocoli et pommes de terre",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": ["hellofresh", "vegetarien"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "400 g Pomme de terre",
       "360 g Brocoli",
@@ -2810,20 +1783,32 @@
       "à votre convenance Poivre et sel"
     ],
     "steps": [
-      "<p>Préchauffez le four à 200°C. Épluchez les pommes de terre et détaillez-les en dés de 3 cm environ. Faites chauffer l&#39;huile de tournesol dans la poêle à feu vif. Faites-y cuire les dés de pommes de terre 20 à 25 minutes à couvert pour qu&#39;ils soient dorés et croquants, ou jusqu’à utilisation à l’étape 5. Retournez régulièrement.</p>",
-      "<p>Pour le brocoli, portez un bon volume d&#39;eau à ébullition dans la casserole. Coupez le bouquet de brocoli en grosses fleurettes et la tige en dés. Faites cuire le brocoli 5 minutes dans la casserole à couvert. Ensuite, égouttez-le et réservez-le sans couvercle, Pendant ce temps, émincez l&#39;échalote et détaillez l&#39;oignon en fines demi-rondelles.</p>\n<p><strong>Le saviez-vous ? </strong><em>Le brocoli est considéré comme un &#34;super légume&#34;. Et pour cause ! Il est notamment riche en vitamine B, C et E mais aussi en calcium, potassium et fer.</em></p>",
-      "<p>Dans le bol, mélangez l&#39;oignon, le fromage vieux râpé, la panko, du sel et du poivre (voir conseil). Réservez. Écrasez ou émincez l&#39;ail. Râpez environ 1 cc de noix de muscade par personne à la râpe fine.</p>\n<p><strong>Conseil :</strong> <em>Si vous surveillez vos apports caloriques, omettez le fromage vieux râpé et ne mélangez que l&#39;oignon, la panko, du sel et du poivre. À l’étape 5, utilisez 2/3 des dés de pommes de terre seulement. Vous pourrez servir le reste des deux le lendemain dans une salade ou une soupe par exemple.</em></p>",
-      "<p>Faites fondre le beurre dans la petite casserole à feu moyen-vif et revenir l’échalote et l&#39;ail 2 à 3 minutes. Ajoutez la farine et remuez jusqu’à ce qu&#39;elle brunisse. Émiettez-y le bouillon cube. Ajoutez la crème liquide et la quantité d&#39;eau indiquée par personne. Portez à ébullition et remuez sans cesse pour éviter la formation de grumeaux. Une fois à ébullition, portez le feu sur doux. Ajoutez le fromage mi-vieux râpé et la noix de muscade, puis remuez jusqu’à obtention d&#39;une sauce homogène (voir conseil). Salez et poivrez à votre goût.</p>\n<p><strong>Conseil :</strong> <em>Si la sauce est encore un peu trop liquide, ajoutez-y un peu de farine.</em></p>",
-      "<p>Ajoutez le mélange d’épices du Moyen-Orient, les émincés de poulet végétarien et le brocoli <span>aux dés de pommes de terre</span>. Mélangez. Éteignez le feu et mettez le tout dans le plat à four. Versez-y la sauce au fromage et mélangez bien. Appuyez un peu pour que le plat soit joliment rempli. Saupoudrez-le du mélange à base de panko. Enfournez 10 minutes, ou jusqu’à ce que la panko soit dorée.</p>",
-      "<p>Servez le gratin sur les assiettes.</p>"
+      "Préchauffez le four à 200°C. Épluchez les pommes de terre et détaillez-les en dés de 3 cm environ. Faites chauffer l'huile de tournesol dans la poêle à feu vif. Faites-y cuire les dés de pommes de terre 20 à 25 minutes à couvert pour qu'ils soient dorés et croquants, ou jusqu’à utilisation à l’étape 5. Retournez régulièrement.",
+      "Pour le brocoli, portez un bon volume d'eau à ébullition dans la casserole. Coupez le bouquet de brocoli en grosses fleurettes et la tige en dés. Faites cuire le brocoli 5 minutes dans la casserole à couvert. Ensuite, égouttez-le et réservez-le sans couvercle, Pendant ce temps, émincez l'échalote et détaillez l'oignon en fines demi-rondelles.",
+      "Le saviez-vous ? Le brocoli est considéré comme un \"super légume\". Et pour cause ! Il est notamment riche en vitamine B, C et E mais aussi en calcium, potassium et fer.",
+      "Dans le bol, mélangez l'oignon, le fromage vieux râpé, la panko, du sel et du poivre (voir conseil). Réservez. Écrasez ou émincez l'ail. Râpez environ 1 cc de noix de muscade par personne à la râpe fine.",
+      "Conseil : Si vous surveillez vos apports caloriques, omettez le fromage vieux râpé et ne mélangez que l'oignon, la panko, du sel et du poivre. À l’étape 5, utilisez 2/3 des dés de pommes de terre seulement. Vous pourrez servir le reste des deux le lendemain dans une salade ou une soupe par exemple.",
+      "Faites fondre le beurre dans la petite casserole à feu moyen-vif et revenir l’échalote et l'ail 2 à 3 minutes. Ajoutez la farine et remuez jusqu’à ce qu'elle brunisse. Émiettez-y le bouillon cube. Ajoutez la crème liquide et la quantité d'eau indiquée par personne. Portez à ébullition et remuez sans cesse pour éviter la formation de grumeaux. Une fois à ébullition, portez le feu sur doux. Ajoutez le fromage mi-vieux râpé et la noix de muscade, puis remuez jusqu’à obtention d'une sauce homogène (voir conseil). Salez et poivrez à votre goût.",
+      "Conseil : Si la sauce est encore un peu trop liquide, ajoutez-y un peu de farine.",
+      "Ajoutez le mélange d’épices du Moyen-Orient, les émincés de poulet végétarien et le brocoli aux dés de pommes de terre. Mélangez. Éteignez le feu et mettez le tout dans le plat à four. Versez-y la sauce au fromage et mélangez bien. Appuyez un peu pour que le plat soit joliment rempli. Saupoudrez-le du mélange à base de panko. Enfournez 10 minutes, ou jusqu’à ce que la panko soit dorée.",
+      "Servez le gratin sur les assiettes."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
   },
   {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-66b344cb",
     "title": "Nouilles aux émincés de bœuf végétarien laqués légumes sautés et citron vert",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": ["hellofresh", "vegetarien"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "160 g Émincés de steak végétarien",
       "100 g Nouilles plates de riz",
@@ -2840,18 +1825,38 @@
       "à votre convenance Poivre et sel"
     ],
     "steps": [
-      "<ul>\n<li>Dans la casserole, portez un bon volume d&#39;eau à ébullition et émiettez-y le bouillon cube (voir tableau des ingrédients). Faites-y cuire les nouilles 6 à 7 minutes. Prélevez un peu d&#39;eau de cuisson, égouttez et réservez.</li>\n<li>Pendant ce temps, dans le wok ou la sauteuse, faites chauffer la moitié de l&#39;huile de tournesol à feu moyen-vif et cuire le mélange de légumes 5 à 7 minutes.</li>\n<li>Salez et poivrez à votre goût.</li>\n</ul>",
-      "<ul>\n<li>Dans la poêle, faites chauffer le reste d&#39;huile de tournesol à feu moyen-vif, et cuire le bœuf végétarien et la purée de gingembre 3 à 4 minutes.</li>\n<li>Ajoutez-y la sauce au chili sucrée et épicée et 1 filet d&#39;eau de cuisson réservée (voir conseil). Poursuivez la cuisson 1 minute. Gardez au chaud jusqu&#39;au service.</li>\n<li>Pendant ce temps, ciselez finement la menthe et coupez le citron vert en quartiers.</li>\n</ul>\n<p><strong>Conseil : </strong><em>Ajoutez-en plus si le tout vous semble trop sec.</em></p>",
-      "<ul>\n<li>Ajoutez la sauce vietnamienne, le ketjap, le miel et la sauce soja (voir conseil de santé).</li>\n<li>Pressez-y 1 quartier de citron vert par personne puis mélangez bien.</li>\n<li>Augmentez le feu, ajoutez les nouilles au wok et faites-les sauter 1 minute à feu vif.</li>\n<li>Poivrez à votre goût.</li>\n</ul>\n<p><strong>Conseil de santé :</strong><em> Si vous surveillez vos apports en sel, omettez le ketjap. Vous pourrez en rajouter à votre convenance au moment du service.</em></p>",
-      "<ul>\n<li>Servez les nouilles dans des bols et déposez-y le bœuf végétarien.</li>\n<li>Garnissez de la menthe.</li>\n<li>Accompagnez des quartiers de citron vert restants.</li>\n</ul>"
+      "Dans la casserole, portez un bon volume d'eau à ébullition et émiettez-y le bouillon cube (voir tableau des ingrédients). Faites-y cuire les nouilles 6 à 7 minutes. Prélevez un peu d'eau de cuisson, égouttez et réservez.",
+      "Pendant ce temps, dans le wok ou la sauteuse, faites chauffer la moitié de l'huile de tournesol à feu moyen-vif et cuire le mélange de légumes 5 à 7 minutes.",
+      "Salez et poivrez à votre goût.",
+      "Dans la poêle, faites chauffer le reste d'huile de tournesol à feu moyen-vif, et cuire le bœuf végétarien et la purée de gingembre 3 à 4 minutes.",
+      "Ajoutez-y la sauce au chili sucrée et épicée et 1 filet d'eau de cuisson réservée (voir conseil). Poursuivez la cuisson 1 minute. Gardez au chaud jusqu'au service.",
+      "Pendant ce temps, ciselez finement la menthe et coupez le citron vert en quartiers.",
+      "Conseil : Ajoutez-en plus si le tout vous semble trop sec.",
+      "Ajoutez la sauce vietnamienne, le ketjap, le miel et la sauce soja (voir conseil de santé).",
+      "Pressez-y 1 quartier de citron vert par personne puis mélangez bien.",
+      "Augmentez le feu, ajoutez les nouilles au wok et faites-les sauter 1 minute à feu vif.",
+      "Poivrez à votre goût.",
+      "Conseil de santé : Si vous surveillez vos apports en sel, omettez le ketjap. Vous pourrez en rajouter à votre convenance au moment du service.",
+      "Servez les nouilles dans des bols et déposez-y le bœuf végétarien.",
+      "Garnissez de la menthe.",
+      "Accompagnez des quartiers de citron vert restants."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
   },
   {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-6a42834a",
     "title": "Émincés végés façon bœuf, nouilles & pak-choï sautés courgette, piment rouge et gomasio",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": ["hellofresh", "vegetarien"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "1 pièce(s) Gousse d'ail",
       "2 cc Gingembre frais",
@@ -2870,18 +1875,35 @@
       "à votre convenance Poivre et sel"
     ],
     "steps": [
-      "<ul>\n<li>Pour les nouilles, portez un bon volume d’eau à ébullition dans une casserole.</li>\n<li>Écrasez ou émincez l’ail.</li>\n<li>Râpez finement le gingembre. Épépinez et émincez le piment rouge (attention : ça pique ! Dosez à votre goût.).</li>\n</ul>",
-      "<ul>\n<li>Coupez la courgette et la carotte en demi-rondelles.</li>\n<li>Retirez la base du pak-choï, puis coupez-en finement les tiges et feuilles. Émincez l&#39;oignon.</li>\n<li>Faites chauffer 1 bon filet d&#39;huile de tournesol dans un wok ou une sauteuse à feu moyen-vif et cuire les légumes avec le paprika en poudre 2 minutes. </li>\n<li>Ajoutez les émincés végés et poursuivez la cuisson 6 minutes.</li>\n</ul>",
-      "<ul>\n<li>Pendant ce temps, faites cuire les nouilles 3 à 4 minutes dans la casserole, à couvert. Égouttez-les, puis ajoutez-les au wok.</li>\n<li>Ajoutez-y l&#39;ail, le gingembre, le piment rouge, la sauce soja et les épices asiatiques. </li>\n<li>Mélangez bien et poursuivez la cuisson 1 minute à feu vif.</li>\n</ul>",
-      "<ul>\n<li>Servez sur les assiettes.</li>\n<li>Garnissez du gomasio.</li>\n</ul>"
+      "Pour les nouilles, portez un bon volume d’eau à ébullition dans une casserole.",
+      "Écrasez ou émincez l’ail.",
+      "Râpez finement le gingembre. Épépinez et émincez le piment rouge (attention : ça pique ! Dosez à votre goût.).",
+      "Coupez la courgette et la carotte en demi-rondelles.",
+      "Retirez la base du pak-choï, puis coupez-en finement les tiges et feuilles. Émincez l'oignon.",
+      "Faites chauffer 1 bon filet d'huile de tournesol dans un wok ou une sauteuse à feu moyen-vif et cuire les légumes avec le paprika en poudre 2 minutes.",
+      "Ajoutez les émincés végés et poursuivez la cuisson 6 minutes.",
+      "Pendant ce temps, faites cuire les nouilles 3 à 4 minutes dans la casserole, à couvert. Égouttez-les, puis ajoutez-les au wok.",
+      "Ajoutez-y l'ail, le gingembre, le piment rouge, la sauce soja et les épices asiatiques.",
+      "Mélangez bien et poursuivez la cuisson 1 minute à feu vif.",
+      "Servez sur les assiettes.",
+      "Garnissez du gomasio."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
   },
   {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-6685317d",
     "title": "Mijoté de légumes au poulet façon tagine abricots secs, amandes effilées et épices du Moyen-Orient",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": ["hellofresh", "poulet"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "1 pièce(s) Oignon",
       "400 g Pomme de terre",
@@ -2900,20 +1922,29 @@
       "à votre convenance Poivre et sel"
     ],
     "steps": [
-      "<p>Préparez le bouillon. Émincez l&#39;oignon. Épluchez les pommes de terre et taillez-les en gros morceaux. Épluchez la carotte et détaillez-la en dés de 1 cm. Faites chauffer la moitié de l&#39;huile d&#39;olive dans la grande sauteuse. Ajoutez-y l&#39;oignon, une pincée de sel et faites revenir 1 minute à feu moyen-vif.</p>",
-      "<p>Ajoutez les pommes de terre, la carotte et les épices du Moyen-Orient, puis faites cuire 1 minute. Versez-y le bouillon. Portez à ébullition et laissez mijoter 25 minutes à couvert. Remuez régulièrement.</p>",
-      "<p>Pendant ce temps, ciselez grossièrement le persil plat. Coupez la tomate en quartiers. Incorporez le concentré de tomate au mijoté de légumes et laissez le tout cuire doucement encore 4 minutes sans couvercle. Ajoutez les morceaux d&#39;abricots secs, la tomate et le miel, puis poursuivez la cuisson 1 minute. Salez et poivrez à votre goût.</p>",
-      "<p>Pendant ce temps, faites chauffer le reste d&#39;huile d&#39;olive à feu moyen-vif dans la poêle. Frottez le filet de poulet avec du sel et du poivre. Faites-le cuire 2 à 3 minutes de chaque côté. Baissez le feu et poursuivez-en la cuisson, à couvert, encore 4 à 5 minutes, ou jusqu&#39;à ce qu&#39;il soit cuit. Réservez hors de la poêle.</p>",
-      "<p>Dans la même poêle, faites fondre le beurre et dorer les amandes effilées 2 minutes à feu moyen-vif. Placez le filet de poulet dans la poêle <span style=\"color: rgb(85, 85, 85)\">avec les amandes </span>et faites chauffer encore 1 minute.</p>",
-      "<p>Servez le mijoté de légumes sur des assiettes. Disposez le filet de poulet à côté et garnissez du persil plat et des amandes effilées.</p>"
+      "Préparez le bouillon. Émincez l'oignon. Épluchez les pommes de terre et taillez-les en gros morceaux. Épluchez la carotte et détaillez-la en dés de 1 cm. Faites chauffer la moitié de l'huile d'olive dans la grande sauteuse. Ajoutez-y l'oignon, une pincée de sel et faites revenir 1 minute à feu moyen-vif.",
+      "Ajoutez les pommes de terre, la carotte et les épices du Moyen-Orient, puis faites cuire 1 minute. Versez-y le bouillon. Portez à ébullition et laissez mijoter 25 minutes à couvert. Remuez régulièrement.",
+      "Pendant ce temps, ciselez grossièrement le persil plat. Coupez la tomate en quartiers. Incorporez le concentré de tomate au mijoté de légumes et laissez le tout cuire doucement encore 4 minutes sans couvercle. Ajoutez les morceaux d'abricots secs, la tomate et le miel, puis poursuivez la cuisson 1 minute. Salez et poivrez à votre goût.",
+      "Pendant ce temps, faites chauffer le reste d'huile d'olive à feu moyen-vif dans la poêle. Frottez le filet de poulet avec du sel et du poivre. Faites-le cuire 2 à 3 minutes de chaque côté. Baissez le feu et poursuivez-en la cuisson, à couvert, encore 4 à 5 minutes, ou jusqu'à ce qu'il soit cuit. Réservez hors de la poêle.",
+      "Dans la même poêle, faites fondre le beurre et dorer les amandes effilées 2 minutes à feu moyen-vif. Placez le filet de poulet dans la poêle avec les amandes et faites chauffer encore 1 minute.",
+      "Servez le mijoté de légumes sur des assiettes. Disposez le filet de poulet à côté et garnissez du persil plat et des amandes effilées."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
   },
   {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-63c841ff",
     "title": "Gratin d'émincés de poulet végétariens en sauce au fromage courgette et pommes de terre",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": ["hellofresh", "vegetarien"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "400 g Pomme de terre",
       "1 pièce(s) Échalote",
@@ -2935,20 +1966,32 @@
       "½ cs Huile d'olive"
     ],
     "steps": [
-      "<p>Préchauffez le four à 200°C. Épluchez les pommes de terre et détaillez-les en dés de 3 cm environ. Faites chauffer l&#39;huile de tournesol dans la poêle à feu vif. Faites-y cuire les dés de pommes de terre 20 à 25 minutes à couvert pour qu&#39;ils soient dorés et croquants, ou jusqu’à utilisation à l’étape 5. Retournez régulièrement .</p>",
-      "<p><span>Coupez la courgette en dés. Faites chauffer l’huile d’olive dans la poêle à feu moyen-vif et cuire la courgette 5 à 6 minutes.. Pendant ce temps, émincez l’échalote et détaillez l’oignon en fines demi-rondelles.</span></p>\n<p><strong>Le saviez-vous ? </strong><em>Ce plat est pauvre en sel mais riche en potassium grâce à la courgette et aux pommes de terre, ce qui favorise une bonne tension artérielle.</em></p>",
-      "<p>Dans le bol, mélangez l&#39;oignon rouge, le Gouda vieux râpé, la panko, du sel et du poivre (voir conseil). Réservez. Écrasez ou émincez l&#39;ail. Râpez environ 1 cc de noix de muscade par personne à la râpe fine.</p>\n<p><strong>Conseil :</strong> <em>Si vous surveillez vos apports caloriques, omettez le Gouda vieux râpé et ne mélangez que l&#39;oignon, la panko, du sel et du poivre. À l’étape 5, utilisez 2/3 des dés de pommes de terre seulement. Vous pourrez servir le reste des deux le lendemain dans une salade ou une soupe par exemple.</em></p>",
-      "<p>Faites fondre le beurre dans la petite casserole à feu moyen-vif et revenir l’échalote et l&#39;ail 2 à 3 minutes. Ajoutez la farine et remuez jusqu’à ce qu&#39;elle brunisse. Émiettez-y le bouillon cube. Ajoutez la crème liquide et 70 ml d&#39;eau par personne. Portez à ébullition et remuez sans cesse pour éviter la formation de grumeaux. Une fois à ébullition, portez le feu sur doux. Ajoutez le fromage mi-vieux râpé et la noix de muscade, puis remuez jusqu’à obtention d&#39;une sauce homogène (voir conseil). Salez et poivrez.</p>\n<p><strong>Conseil :</strong> <em>Si la sauce est encore un peu trop liquide, ajoutez-y un peu de farine à votre goût.</em></p>",
-      "<p>Ajoutez le mélange d’épices du Moyen-Orient, les émincés de poulet végétarien et la courgette <span>aux dés de pommes de terre</span>. Mélangez. Éteignez le feu et mettez le tout dans le plat à four. Versez-y la sauce au fromage et mélangez bien. Appuyez un peu pour que le plat soit joliment rempli. Saupoudrez-le du mélange à base de panko. Enfournez 10 minutes, ou jusqu’à ce que la panko soit dorée.</p>",
-      "<p>Servez le gratin sur les assiettes.</p>"
+      "Préchauffez le four à 200°C. Épluchez les pommes de terre et détaillez-les en dés de 3 cm environ. Faites chauffer l'huile de tournesol dans la poêle à feu vif. Faites-y cuire les dés de pommes de terre 20 à 25 minutes à couvert pour qu'ils soient dorés et croquants, ou jusqu’à utilisation à l’étape 5. Retournez régulièrement.",
+      "Coupez la courgette en dés. Faites chauffer l’huile d’olive dans la poêle à feu moyen-vif et cuire la courgette 5 à 6 minutes.. Pendant ce temps, émincez l’échalote et détaillez l’oignon en fines demi-rondelles.",
+      "Le saviez-vous ? Ce plat est pauvre en sel mais riche en potassium grâce à la courgette et aux pommes de terre, ce qui favorise une bonne tension artérielle.",
+      "Dans le bol, mélangez l'oignon rouge, le Gouda vieux râpé, la panko, du sel et du poivre (voir conseil). Réservez. Écrasez ou émincez l'ail. Râpez environ 1 cc de noix de muscade par personne à la râpe fine.",
+      "Conseil : Si vous surveillez vos apports caloriques, omettez le Gouda vieux râpé et ne mélangez que l'oignon, la panko, du sel et du poivre. À l’étape 5, utilisez 2/3 des dés de pommes de terre seulement. Vous pourrez servir le reste des deux le lendemain dans une salade ou une soupe par exemple.",
+      "Faites fondre le beurre dans la petite casserole à feu moyen-vif et revenir l’échalote et l'ail 2 à 3 minutes. Ajoutez la farine et remuez jusqu’à ce qu'elle brunisse. Émiettez-y le bouillon cube. Ajoutez la crème liquide et 70 ml d'eau par personne. Portez à ébullition et remuez sans cesse pour éviter la formation de grumeaux. Une fois à ébullition, portez le feu sur doux. Ajoutez le fromage mi-vieux râpé et la noix de muscade, puis remuez jusqu’à obtention d'une sauce homogène (voir conseil). Salez et poivrez.",
+      "Conseil : Si la sauce est encore un peu trop liquide, ajoutez-y un peu de farine à votre goût.",
+      "Ajoutez le mélange d’épices du Moyen-Orient, les émincés de poulet végétarien et la courgette aux dés de pommes de terre. Mélangez. Éteignez le feu et mettez le tout dans le plat à four. Versez-y la sauce au fromage et mélangez bien. Appuyez un peu pour que le plat soit joliment rempli. Saupoudrez-le du mélange à base de panko. Enfournez 10 minutes, ou jusqu’à ce que la panko soit dorée.",
+      "Servez le gratin sur les assiettes."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
   },
   {
-    "id": "r-aHR0cHM6",
+    "id": "r-hf-617913e8",
     "title": "Poulet stroganoff et riz accompagné de poivron et de champignons",
+    "source": "hellofresh",
     "sourceUrl": "https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": ["hellofresh", "poulet"],
+    "macros": { "kcal": 0, "p": 0, "c": 0, "f": 0 },
+    "micros": { "fibres": "—", "fer": "—", "potassium": "—" },
     "ingredients": [
       "1 pièce(s) Oignon",
       "2 pièce(s) Gousse d'ail",
@@ -2967,7 +2010,7 @@
       "½ pièce(s) Cube de bouillon de volaille à faible teneur en sel"
     ],
     "steps": [
-      "Portez 75 ml d&#39;eau par personne à ébullition avec 1/4 de bouillon cube de volaille par personne. Émincez l’oignon. Émincez ou écrasez l’ail. Taillez le poivron rouge en fines lamelles. Coupez les aiguillettes de poulet en morceaux de 2 cm environ.<p>Conseil: Le saviez-vous ? Le poivron est riche en vitamine E, un antioxydant qui protège vos organes, vos yeux et tissus. On retrouve aussi cette vitamine dans les céréales complètes, les cacahuètes, l’huile et les graines de tournesol ainsi que les légumes verts.</p>",
+      "Portez 75 ml d'eau par personne à ébullition avec 1/4 de bouillon cube de volaille par personne. Émincez l’oignon. Émincez ou écrasez l’ail. Taillez le poivron rouge en fines lamelles. Coupez les aiguillettes de poulet en morceaux de 2 cm environ. Conseil: Le saviez-vous ? Le poivron est riche en vitamine E, un antioxydant qui protège vos organes, vos yeux et tissus. On retrouve aussi cette vitamine dans les céréales complètes, les cacahuètes, l’huile et les graines de tournesol ainsi que les légumes verts.",
       "Dans la casserole, portez une bonne quantité d’eau à ébullition pour le riz. Ajoutez une pincée de sel. Faites chauffer 1/2 cs de beurre par personne dans la sauteuse à feu moyen-vif. Frottez les aiguillettes de poulet de sel et de poivre, puis faites-les cuire 2 à 3 minutes. Réservez-les hors de la sauteuse (elles ne doivent pas être encore totalement cuites). Ajoutez l’ail, l’oignon et le poivron à la sauteuse, puis faites-les cuire 3 à 4 minutes.",
       "Ajoutez le concentré de tomates à la sauteuse et faites cuire 2 à 3 minutes. Coupez les champignons en quatre. Ajoutez à nouveau 1/2 cs de beurre par personne et augmentez le feu. Ajoutez les champignons et poursuivez la cuisson 4 à 5 minutes. Ajoutez 1/2 cs de farine par personne, mélangez et faites cuire 1 minute en remuant.",
       "Pendant ce temps, faites cuire le riz 12 à 15 minutes à couvert. Ensuite, égouttez et réservez sans couvercle. Ciselez grossièrement le persil plat.",
