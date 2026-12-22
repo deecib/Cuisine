@@ -34,4 +34,249 @@
   {"id":"r33","title":"Soupe lentilles, carottes & cumin + pain complet","source":"colruyt","difficulty":1,"timeMin":30,"servings":2,"priceBxlMin":3.4,"priceBxlMax":4.6,"favorite":false,"tags":["vegetarien","seche"],"macros":{"kcal":440,"p":22,"c":67,"f":8},"micros":{"fibres":"14 g","fer":"5.8 mg","potassium":"960 mg","folate":"210 µg"},"ingredients":["160 g lentilles blondes","3 carottes","1 oignon","1 c.c. cumin","100 g pain complet"],"steps":["Faire revenir oignon et carottes.","Ajouter lentilles et eau.","Mijoter 22 min, mixer partiellement et servir avec le pain."]},
   {"id":"r34","title":"Croque-monsieur maison au four & salade verte","source":"750g","difficulty":1,"timeMin":18,"servings":2,"priceBxlMin":4.3,"priceBxlMax":5.8,"favorite":false,"tags":["plaisir","rapide"],"macros":{"kcal":570,"p":33,"c":48,"f":26},"micros":{"fibres":"4 g","fer":"2.1 mg","potassium":"520 mg","calcium":"460 mg"},"ingredients":["4 tranches pain de mie complet","4 tranches jambon","120 g emmental râpé","100 g salade verte"],"steps":["Garnir les tranches de jambon et fromage.","Gratiner au four 10 min.","Servir avec la salade."]},
   {"id":"r35","title":"Aiguillettes de poulet miel-moutarde & haricots verts","source":"hellofresh","difficulty":1,"timeMin":22,"servings":2,"priceBxlMin":5.8,"priceBxlMax":7.5,"favorite":false,"tags":["poulet","seche","rapide"],"macros":{"kcal":495,"p":45,"c":36,"f":16},"micros":{"fibres":"7 g","fer":"2.4 mg","potassium":"830 mg","vitC":"48 mg"},"ingredients":["300 g aiguillettes de poulet","300 g haricots verts","1 c.s. miel","1 c.s. moutarde","1 c.s. huile d'olive"],"steps":["Cuire les haricots verts.","Saisir le poulet.","Glacer miel et moutarde en fin de cuisson."]},
-  {"id":"r36","title":"Hachis parmentier bœuf & patate douce","source":"marmiton","difficulty":2,"timeMin":40,"servings":2,"priceBxlMin":5.9,"priceBxlMax":7.7,"favorite":fa
+  {"id":"r36","title":"Hachis parmentier bœuf & patate douce","source":"marmiton","difficulty":2,"timeMin":40,"servings":2,"priceBxlMin":5.9,"priceBxlMax":7.7,"favorite":false,"tags":["boeuf","masse","plaisir"],"macros":{"kcal":640,"p":41,"c":68,"f":21},"micros":{"fibres":"8 g","fer":"4.3 mg","potassium":"1060 mg","vitA":"1050 µg"},"ingredients":["260 g bœuf haché","450 g patate douce","1 oignon","1 c.s. huile d'olive","30 g fromage râpé"],"steps":["Cuire et écraser la patate douce.","Faire revenir l'oignon et le bœuf.","Monter le gratin et enfourner 20 min à 190°C."]},
+  {
+    "id": "bf-tartines-cottage-avocat",
+    "title": "Tartines cottage cheese & avocat (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 5,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 3.5,
+    "priceBxlMax": 5.5,
+    "favorite": false,
+    "tags": ["rapide", "vegetarien", "seche", "high_protein"],
+    "macros": { "kcal": 360, "p": 22, "c": 28, "f": 17 },
+    "micros": { "fibres": "7 g", "fer": "2 mg", "potassium": "520 mg" },
+    "ingredients": [
+      "4 tranches pain complet",
+      "200 g cottage cheese",
+      "1 avocat",
+      "sel",
+      "poivre"
+    ],
+    "steps": [
+      "Faire griller les tranches de pain complet.",
+      "Étendre le cottage cheese encore chaud sur les tartines.",
+      "Trancher l'avocat, disposer dessus, saler et poivrer."
+    ]
+  },
+  {
+    "id": "bf-oeufs-brouilles-dinde",
+    "title": "Œufs brouillés express à la dinde (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 6,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 3.0,
+    "priceBxlMax": 4.8,
+    "favorite": false,
+    "tags": ["rapide", "oeufs_fromage", "seche", "high_protein"],
+    "macros": { "kcal": 290, "p": 27, "c": 6, "f": 16 },
+    "micros": { "fibres": "0 g", "fer": "3 mg", "potassium": "240 mg" },
+    "ingredients": [
+      "4 œufs",
+      "4 tranches blanc de dinde",
+      "40 ml lait",
+      "sel",
+      "poivre"
+    ],
+    "steps": [
+      "Couper les tranches de dinde en petits morceaux.",
+      "Battre les œufs avec le lait, le sel et le poivre dans un bol adapté.",
+      "Ajouter la dinde, cuire 1 min au micro-ondes, mélanger puis relancer 45 s jusqu'à prise."
+    ]
+  },
+  {
+    "id": "bf-porridge-proteine",
+    "title": "Porridge avoine & protéine (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 7,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 2.8,
+    "priceBxlMax": 4.6,
+    "favorite": false,
+    "tags": ["rapide", "vegetarien", "masse", "high_protein"],
+    "macros": { "kcal": 440, "p": 36, "c": 46, "f": 11 },
+    "micros": { "fibres": "6 g", "fer": "3 mg", "potassium": "360 mg" },
+    "ingredients": [
+      "120 g flocons d'avoine",
+      "400 ml boisson végétale",
+      "60 g protéine en poudre",
+      "cannelle"
+    ],
+    "steps": [
+      "Mélanger les flocons d'avoine et la boisson végétale, puis chauffer 2 min au micro-ondes.",
+      "Laisser tiédir 1 min pour éviter les grumeaux.",
+      "Incorporer la protéine en poudre et la cannelle jusqu'à texture lisse."
+    ]
+  },
+  {
+    "id": "bf-bowl-skyr-granola-fruits",
+    "title": "Bowl skyr, granola & fruits rouges (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 4,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 3.4,
+    "priceBxlMax": 5.2,
+    "favorite": false,
+    "tags": ["rapide", "vegetarien", "seche", "high_protein"],
+    "macros": { "kcal": 340, "p": 31, "c": 36, "f": 7 },
+    "micros": { "fibres": "5 g", "fer": "1.5 mg", "potassium": "410 mg" },
+    "ingredients": [
+      "350 g skyr nature",
+      "60 g granola peu sucré",
+      "150 g fruits rouges surgelés",
+      "1 c.c. graines de chia"
+    ],
+    "steps": [
+      "Décongeler légèrement les fruits rouges.",
+      "Répartir le skyr dans deux bols.",
+      "Ajouter les fruits rouges, le granola et les graines de chia juste avant de manger."
+    ]
+  },
+  {
+    "id": "bf-wrap-thon-avocat-maïs",
+    "title": "Wrap thon, avocat & maïs express (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 8,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 4.2,
+    "priceBxlMax": 6.1,
+    "favorite": false,
+    "tags": ["rapide", "poisson", "seche", "high_protein"],
+    "macros": { "kcal": 470, "p": 38, "c": 41, "f": 16 },
+    "micros": { "fibres": "7 g", "fer": "2.8 mg", "potassium": "690 mg" },
+    "ingredients": [
+      "2 tortillas complètes",
+      "200 g thon au naturel égoutté",
+      "1 avocat",
+      "100 g maïs",
+      "1 c.s. yaourt grec",
+      "jus de citron"
+    ],
+    "steps": [
+      "Émietter le thon et le mélanger avec le yaourt grec et le citron.",
+      "Écraser l'avocat et l'étaler sur les tortillas.",
+      "Ajouter le thon et le maïs, puis rouler bien serré."
+    ]
+  },
+  {
+    "id": "bf-poulet-riz-haricots-verts",
+    "title": "Meal prep poulet, riz & haricots verts (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 20,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 5.5,
+    "priceBxlMax": 7.4,
+    "favorite": false,
+    "tags": ["poulet", "masse", "seche", "riz", "high_protein"],
+    "macros": { "kcal": 580, "p": 48, "c": 68, "f": 11 },
+    "micros": { "fibres": "8 g", "fer": "3.1 mg", "potassium": "880 mg" },
+    "ingredients": [
+      "300 g blanc de poulet",
+      "150 g riz basmati",
+      "250 g haricots verts",
+      "1 c.s. huile d'olive",
+      "paprika fumé",
+      "ail en poudre"
+    ],
+    "steps": [
+      "Cuire le riz basmati à l'eau bouillante puis égoutter.",
+      "Cuire les haricots verts 7 min à l'eau ou à la vapeur.",
+      "Saisir les dés de poulet avec l'huile, le paprika et l'ail, puis répartir en boîtes."
+    ]
+  },
+  {
+    "id": "bf-pancakes-avoine-oeufs-banane",
+    "title": "Pancakes protéinés banane & avoine (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 12,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 2.9,
+    "priceBxlMax": 4.5,
+    "favorite": false,
+    "tags": ["rapide", "vegetarien", "masse", "oeufs_fromage", "high_protein"],
+    "macros": { "kcal": 490, "p": 34, "c": 54, "f": 14 },
+    "micros": { "fibres": "6 g", "fer": "3.2 mg", "potassium": "610 mg" },
+    "ingredients": [
+      "1 banane mûre",
+      "4 œufs",
+      "80 g flocons d'avoine",
+      "30 g protéine en poudre",
+      "1 c.c. levure chimique"
+    ],
+    "steps": [
+      "Mixer tous les ingrédients jusqu'à obtenir une pâte homogène.",
+      "Laisser reposer 3 min.",
+      "Cuire des petits pancakes 2 min par face dans une poêle antiadhésive."
+    ]
+  },
+  {
+    "id": "bf-salade-poulet-quinoa-feta",
+    "title": "Salade fraîcheur poulet, quinoa & feta (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 15,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 5.2,
+    "priceBxlMax": 7.1,
+    "favorite": false,
+    "tags": ["poulet", "seche", "riz", "high_protein"],
+    "macros": { "kcal": 515, "p": 42, "c": 44, "f": 17 },
+    "micros": { "fibres": "7 g", "fer": "3.4 mg", "potassium": "790 mg" },
+    "ingredients": [
+      "260 g émincés de poulet",
+      "120 g quinoa",
+      "60 g feta légère",
+      "150 g tomates cerises",
+      "1/2 concombre",
+      "1 c.s. huile d'olive"
+    ],
+    "steps": [
+      "Cuire le quinoa et le laisser tiédir.",
+      "Griller les émincés de poulet à la poêle.",
+      "Mélanger avec les tomates, le concombre, la feta et l'huile d'olive."
+    ]
+  },
+  {
+    "id": "bf-saumon-patate-douce-brocoli",
+    "title": "Assiette saumon, patate douce & brocoli (Basic-Fit)",
+    "source": "basicfit",
+    "difficulty": 1,
+    "timeMin": 25,
+    "servings": 2,
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "priceBxlMin": 7.6,
+    "priceBxlMax": 10.2,
+    "favorite": false,
+    "tags": ["poisson", "masse", "seche", "high_protein"],
+    "macros": { "kcal": 610, "p": 41, "c": 52, "f": 24 },
+    "micros": { "fibres": "9 g", "fer": "2.9 mg", "potassium": "1090 mg" },
+    "ingredients": [
+      "280 g pavés de saumon",
+      "350 g patate douce",
+      "250 g brocoli",
+      "1 c.s. huile d'olive",
+      "citron"
+    ],
+    "steps": [
+      "Couper la patate douce en dés et la cuire 18 min au four ou à la vapeur.",
+      "Ajouter le brocoli sur les 7 dernières minutes.",
+      "Saisir le saumon 3 à 4 min par face et arroser de citron."
+    ]
+  }
+]
