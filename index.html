@@ -127,6 +127,15 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
     }
+    .week-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1;
+    }
+    .tag-check {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: #fff;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; user-select: none;
+    }
+    .tag-check input { width: auto; margin: 0; accent-color: var(--accent); }
     .week-slot {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
@@ -167,6 +176,7 @@
     label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     ul, ol { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.45; }
     .note-box { margin-top: 10px; font-size: 0.8rem; color: var(--muted); background: #f8fafc; border-radius: 10px; padding: 8px 10px; }
+    .warn-box { font-size: 0.82rem; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 9px 12px; }
     .empty { color: var(--muted); text-align: center; padding: 24px 0; grid-column: 1 / -1; }
     .backup-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   </style>
@@ -250,6 +260,16 @@
       ["rapide", "Facile & rapide"]
     ];
 
+    const ENVIES = [
+      ["masse", "Prise de masse"],
+      ["seche", "Sèche"],
+      ["rapide", "Facile & rapide"],
+      ["plaisir", "Plaisir"],
+      ["poulet", "Poulet"],
+      ["boeuf", "Bœuf"],
+      ["vegetarien", "Végétarien"]
+    ];
+
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
     function readJson(key, fallback) {
@@ -259,10 +279,22 @@
       } catch { return fallback; }
     }
 
+    const rawWeek = readJson(WEEK_KEY, { count: 5, tags: [], tagMode: "all", maxPrice: 12, ids: [], history: [] });
+
     let baseRecipes = readJson(CACHE_KEY, []);
     let localState = readJson(LOCAL_KEY, { customRecipes: [], favorites: {}, deletedIds: [] });
     let cart = readJson(CART_KEY, { items: {}, checked: [] });
-    let weekState = readJson(WEEK_KEY, { count: 5, tag: "all", maxPrice: 12, ids: [], history: [] });
+    let weekState = {
+      count: rawWeek.count ?? 5,
+      tags: Array.isArray(rawWeek.tags)
+        ? rawWeek.tags
+        : (rawWeek.tag && rawWeek.tag !== "all" ? [rawWeek.tag] : []),
+      tagMode: rawWeek.tagMode === "any" ? "any" : "all",
+      maxPrice: rawWeek.maxPrice ?? 12,
+      ids: rawWeek.ids || [],
+      history: rawWeek.history || []
+    };
+    let weekFallbackNotice = false;
 
     let recipes = [];
     let activeTab = "all";
@@ -394,15 +426,23 @@
       renderAll();
     }
 
-    function pickCandidate(excludeIds) {
+    function pickCandidate(excludeIds, trackFallback = false) {
+      const selectedTags = weekState.tags || [];
       const pool = recipes.filter(r => {
         if (excludeIds.has(r.id)) return false;
-        if (weekState.tag !== "all" && !(r.tags || []).includes(weekState.tag)) return false;
+        const rTags = r.tags || [];
+        if (selectedTags.length) {
+          const match = weekState.tagMode === "any"
+            ? selectedTags.some(t => rTags.includes(t))
+            : selectedTags.every(t => rTags.includes(t));
+          if (!match) return false;
+        }
         if (Number(r.priceBxlMin) > Number(weekState.maxPrice || 99)) return false;
         return true;
       });
       const fallback = recipes.filter(r => !excludeIds.has(r.id));
       const candidates = pool.length ? pool : fallback;
+      if (trackFallback) weekFallbackNotice = !pool.length && Boolean(fallback.length);
       if (!candidates.length) return null;
       const histSet = new Set(weekState.history || []);
       const scored = candidates.map(r => ({
@@ -416,8 +456,9 @@
       const count = Math.min(7, Math.max(3, Number(weekState.count) || 5));
       const picked = [];
       const used = new Set();
+      weekFallbackNotice = false;
       for (let i = 0; i < count; i++) {
-        const c = pickCandidate(used);
+        const c = pickCandidate(used, true);
         if (!c) break;
         picked.push(c.id);
         used.add(c.id);
@@ -431,7 +472,7 @@
 
     function rerollWeekSlot(index) {
       const used = new Set(weekState.ids || []);
-      const c = pickCandidate(used);
+      const c = pickCandidate(used, false);
       if (!c) return;
       weekState.ids[index] = c.id;
       weekState.history = [c.id, ...(weekState.history || [])].slice(0, 14);
@@ -492,6 +533,7 @@
       const items = (weekState.ids || []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
       const minB = items.reduce((s, r) => s + (Number(r.priceBxlMin) || 0), 0);
       const maxB = items.reduce((s, r) => s + (Number(r.priceBxlMax) || 0), 0);
+      const selectedTags = weekState.tags || [];
 
       box.innerHTML = `
         <div class="week-box">
@@ -503,10 +545,10 @@
               </select>
             </div>
             <div class="field">
-              <label>Envie / objectif</label>
-              <select id="wk-tag">
-                ${[["all","Toutes envies"],["masse","Prise de masse"],["seche","Sèche"],["rapide","Facile & rapide"],["plaisir","Plaisir"],["poulet","Poulet"],["boeuf","Bœuf"],["vegetarien","Végétarien"]]
-                  .map(([k,lbl]) => `<option value="${k}" ${weekState.tag===k?"selected":""}>${lbl}</option>`).join("")}
+              <label>Logique envies</label>
+              <select id="wk-tag-mode">
+                <option value="all" ${weekState.tagMode==="all"?"selected":""}>Toutes cochées (ET)</option>
+                <option value="any" ${weekState.tagMode==="any"?"selected":""}>Au moins une (OU)</option>
               </select>
             </div>
             <div class="field">
@@ -516,7 +558,18 @@
             <div class="field" style="justify-content:flex-end;">
               <button type="button" class="btn btn-primary" id="wk-gen">Proposer ma semaine</button>
             </div>
+            <div class="week-tags" role="group" aria-label="Envies de la semaine">
+              ${ENVIES.map(([k, lbl]) => `
+                <label class="tag-check">
+                  <input type="checkbox" data-wk-tag="${k}" ${selectedTags.includes(k) ? "checked" : ""} />
+                  <span>${esc(lbl)}</span>
+                </label>
+              `).join("")}
+              <button type="button" class="btn-ghost btn-sm" id="wk-clear-tags">Tout décocher</button>
+            </div>
           </div>
+
+          ${weekFallbackNotice ? `<div class="warn-box">Aucune recette ne combinait exactement ces envies et ce budget : proposition complétée avec le reste du catalogue.</div>` : ""}
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <span class="price-tag">Budget semaine estimé : ~${minB.toFixed(2)}–${maxB.toFixed(2)} €</span>
@@ -543,8 +596,23 @@
       `;
 
       document.getElementById("wk-count").onchange = e => { weekState.count = Number(e.target.value); saveState(); };
-      document.getElementById("wk-tag").onchange = e => { weekState.tag = e.target.value; saveState(); };
+      document.getElementById("wk-tag-mode").onchange = e => { weekState.tagMode = e.target.value === "any" ? "any" : "all"; saveState(); };
       document.getElementById("wk-price").onchange = e => { weekState.maxPrice = Number(e.target.value) || 99; saveState(); };
+      box.querySelectorAll("[data-wk-tag]").forEach(chk => {
+        chk.onchange = () => {
+          const set = new Set(weekState.tags || []);
+          if (chk.checked) set.add(chk.dataset.wkTag);
+          else set.delete(chk.dataset.wkTag);
+          weekState.tags = [...set];
+          saveState();
+        };
+      });
+      document.getElementById("wk-clear-tags").onclick = () => {
+        weekState.tags = [];
+        weekFallbackNotice = false;
+        saveState();
+        renderWeek();
+      };
       document.getElementById("wk-gen").onclick = () => { generateWeek(true); renderAll(); };
       document.getElementById("wk-to-cart").onclick = () => {
         for (const r of items) {
