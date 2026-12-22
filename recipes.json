@@ -2592,6 +2592,22 @@
       "<ul>\n<li><span>Servez le riz sur les assiettes.</span></li>\n<li><span>Ajoutez-y les légumes et émincés végétariens. </span></li>\n<li><span>Garnissez du vert de l&#39;oignon nouveau.</span></li>\n</ul>"
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "source": "hellofresh",
+    "timeMin": 25,
+    "servings": 2,
+    "macros": {
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+    },
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "priceBxlMin": 5.85,
+    "priceBxlMax": 7.9
   }
 ]
