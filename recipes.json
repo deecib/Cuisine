@@ -12,7 +12,8 @@
       "poulet",
       "masse",
       "seche",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 615,
@@ -45,7 +46,10 @@
       "Cuire le brocoli 5 min en remuant régulièrement pour une cuisson homogène.",
       "Saisir le poulet avec ail, soja et miel en remuant régulièrement pour une cuisson homogène.",
       "Servir ensemble, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r02",
@@ -59,7 +63,8 @@
     "tags": [
       "boeuf",
       "masse",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 680,
@@ -91,7 +96,10 @@
       "Râper les carottes en remuant régulièrement pour une cuisson homogène.",
       "Saisir le bœuf avec épices et sauce soja en remuant régulièrement pour une cuisson homogène.",
       "Dresser en bowl, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r03",
@@ -105,7 +113,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 540,
@@ -135,7 +144,10 @@
       "Saisir le poulet en remuant régulièrement pour une cuisson homogène.",
       "Ajouter épinards, citron et crème en remuant régulièrement pour une cuisson homogène.",
       "Mélanger avec les pâtes, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r04",
@@ -150,7 +162,8 @@
       "boeuf",
       "masse",
       "seche",
-      "rapide"
+      "rapide",
+      "marmiton"
     ],
     "macros": {
       "kcal": 590,
@@ -181,7 +194,10 @@
       "Saisir le bœuf et les épices en remuant régulièrement pour une cuisson homogène.",
       "Ajouter tomates et haricots en remuant régulièrement pour une cuisson homogène.",
       "Mijoter 15 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r05",
@@ -195,7 +211,8 @@
     "tags": [
       "vegetarien",
       "seche",
-      "rapide"
+      "rapide",
+      "marmiton"
     ],
     "macros": {
       "kcal": 470,
@@ -225,7 +242,10 @@
       "Faire revenir oignon et curry en remuant régulièrement pour une cuisson homogène.",
       "Ajouter lentilles, tomate et coco en remuant régulièrement pour une cuisson homogène.",
       "Cuire 18 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r06",
@@ -238,7 +258,8 @@
     "favorite": false,
     "tags": [
       "poulet",
-      "seche"
+      "seche",
+      "750g"
     ],
     "macros": {
       "kcal": 465,
@@ -268,7 +289,10 @@
       "Revenir oignon, ail et poivrons en remuant régulièrement pour une cuisson homogène.",
       "Ajouter tomates et poulet en remuant régulièrement pour une cuisson homogène.",
       "Mijoter 25 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r07",
@@ -283,7 +307,8 @@
       "vegetarien",
       "plaisir",
       "masse",
-      "rapide"
+      "rapide",
+      "750g"
     ],
     "macros": {
       "kcal": 760,
@@ -311,7 +336,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; poêler les gnocchis 6 min.",
       "Ajouter tomates cerises et pesto en remuant régulièrement pour une cuisson homogène.",
       "Servir avec burrata et roquette, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r08",
@@ -325,7 +353,8 @@
     "tags": [
       "boeuf",
       "masse",
-      "seche"
+      "seche",
+      "delhaize"
     ],
     "macros": {
       "kcal": 560,
@@ -354,7 +383,10 @@
       "Cuire les haricots verts 8 min en remuant régulièrement pour une cuisson homogène.",
       "Saisir la bavette en remuant régulièrement pour une cuisson homogène.",
       "Servir avec l'échalote, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r09",
@@ -368,7 +400,8 @@
     "tags": [
       "boeuf",
       "plaisir",
-      "masse"
+      "masse",
+      "colruyt"
     ],
     "macros": {
       "kcal": 695,
@@ -398,7 +431,10 @@
       "Ajouter le bœuf en remuant régulièrement pour une cuisson homogène.",
       "Verser la passata et mijoter 20 min en remuant régulièrement pour une cuisson homogène.",
       "Servir sur les spaghettis, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r10",
@@ -412,7 +448,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 510,
@@ -440,7 +477,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; griller le poulet.",
       "Écraser l'avocat avec le yaourt en remuant régulièrement pour une cuisson homogène.",
       "Garnir et rouler les tortillas, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r11",
@@ -454,7 +494,8 @@
     "tags": [
       "vegetarien",
       "seche",
-      "rapide"
+      "rapide",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 445,
@@ -482,7 +523,10 @@
       "Faire tomber les épinards en remuant régulièrement pour une cuisson homogène.",
       "Cuire l'omelette avec le fromage en remuant régulièrement pour une cuisson homogène.",
       "Servir avec le pain, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r12",
@@ -496,7 +540,8 @@
     "tags": [
       "boeuf",
       "plaisir",
-      "masse"
+      "masse",
+      "delhaize"
     ],
     "macros": {
       "kcal": 820,
@@ -525,7 +570,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire les frites de patate douce.",
       "Saisir les steaks et fondre le cheddar en remuant régulièrement pour une cuisson homogène.",
       "Assembler les burgers, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r13",
@@ -538,7 +586,8 @@
     "favorite": false,
     "tags": [
       "seche",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 585,
@@ -567,7 +616,10 @@
       "Poêler les courgettes en remuant régulièrement pour une cuisson homogène.",
       "Saisir le saumon 3 min par face en remuant régulièrement pour une cuisson homogène.",
       "Arroser de citron, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r14",
@@ -581,7 +633,8 @@
     "tags": [
       "poulet",
       "masse",
-      "seche"
+      "seche",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 620,
@@ -611,7 +664,10 @@
       "Dorer le poulet et le curry en remuant régulièrement pour une cuisson homogène.",
       "Ajouter coco et épinards en remuant régulièrement pour une cuisson homogène.",
       "Mijoter 10 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r15",
@@ -625,7 +681,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "delhaize"
     ],
     "macros": {
       "kcal": 490,
@@ -654,7 +711,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; griller le poulet.",
       "Couper légumes et feta en remuant régulièrement pour une cuisson homogène.",
       "Mélanger avec pois chiches et huile d'olive, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r16",
@@ -668,7 +728,8 @@
     "tags": [
       "boeuf",
       "masse",
-      "rapide"
+      "rapide",
+      "marmiton"
     ],
     "macros": {
       "kcal": 640,
@@ -697,7 +758,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; saisir le bœuf.",
       "Ajouter petits pois, riz et soja en remuant régulièrement pour une cuisson homogène.",
       "Pousser sur le côté et brouiller les œufs, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r17",
@@ -711,7 +775,8 @@
     "tags": [
       "vegetarien",
       "plaisir",
-      "masse"
+      "masse",
+      "750g"
     ],
     "macros": {
       "kcal": 670,
@@ -740,7 +805,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; mélanger ricotta et épinards.",
       "Alterner couches pâtes, sauce et ricotta en remuant régulièrement pour une cuisson homogène.",
       "Enfourner 30 min à 190°C, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r18",
@@ -754,7 +822,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "colruyt"
     ],
     "macros": {
       "kcal": 505,
@@ -782,7 +851,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire et écraser les pommes de terre.",
       "Saisir la dinde en remuant régulièrement pour une cuisson homogène.",
       "Déglacer moutarde et crème, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r19",
@@ -796,7 +868,8 @@
     "tags": [
       "boeuf",
       "masse",
-      "plaisir"
+      "plaisir",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 710,
@@ -825,7 +898,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire le riz.",
       "Saisir le bœuf aux épices mexicaines en remuant régulièrement pour une cuisson homogène.",
       "Assembler avec maïs, avocat et tomates, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r20",
@@ -839,7 +915,8 @@
     "tags": [
       "vegetarien",
       "seche",
-      "rapide"
+      "rapide",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 460,
@@ -869,7 +946,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; faire revenir oignon et poivrons.",
       "Verser les tomates et mijoter 10 min en remuant régulièrement pour une cuisson homogène.",
       "Casser les œufs dedans et couvrir 6 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r21",
@@ -882,7 +962,8 @@
     "favorite": false,
     "tags": [
       "poulet",
-      "seche"
+      "seche",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 575,
@@ -911,7 +992,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; dorer le poulet avec cumin et citron.",
       "Ajouter les olives et mijoter 15 min en remuant régulièrement pour une cuisson homogène.",
       "Hydrater la semoule et servir, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r22",
@@ -925,7 +1009,8 @@
     "tags": [
       "boeuf",
       "seche",
-      "rapide"
+      "rapide",
+      "colruyt"
     ],
     "macros": {
       "kcal": 555,
@@ -953,7 +1038,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; réchauffer la ratatouille et les haricots.",
       "Saisir les steaks en remuant régulièrement pour une cuisson homogène.",
       "Servir ensemble, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r23",
@@ -966,7 +1054,8 @@
     "favorite": false,
     "tags": [
       "seche",
-      "rapide"
+      "rapide",
+      "delhaize"
     ],
     "macros": {
       "kcal": 590,
@@ -995,7 +1084,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire et assaisonner le riz.",
       "Décongeler les edamame en remuant régulièrement pour une cuisson homogène.",
       "Dresser en bol avec saumon et concombre, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r24",
@@ -1009,7 +1101,8 @@
     "tags": [
       "poulet",
       "plaisir",
-      "rapide"
+      "rapide",
+      "marmiton"
     ],
     "macros": {
       "kcal": 580,
@@ -1036,7 +1129,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire les spaghettis.",
       "Faire rissoler les lardons en remuant régulièrement pour une cuisson homogène.",
       "Mélanger œufs et parmesan hors du feu avec les pâtes, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r25",
@@ -1049,7 +1145,8 @@
     "favorite": false,
     "tags": [
       "plaisir",
-      "masse"
+      "masse",
+      "750g"
     ],
     "macros": {
       "kcal": 540,
@@ -1078,7 +1175,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire légumes à la vapeur.",
       "Disposer dans un plat avec le jambon en remuant régulièrement pour une cuisson homogène.",
       "Naprer lait et fromage, gratiner 20 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r26",
@@ -1092,7 +1192,8 @@
     "tags": [
       "boeuf",
       "masse",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 650,
@@ -1121,7 +1222,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire les nouilles.",
       "Saisir le bœuf à feu vif en remuant régulièrement pour une cuisson homogène.",
       "Ajouter les poivrons puis les nouilles et la sauce soja, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r27",
@@ -1135,7 +1239,8 @@
     "tags": [
       "vegetarien",
       "seche",
-      "masse"
+      "masse",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 570,
@@ -1164,7 +1269,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; rôtir la patate douce.",
       "Dorer le tofu en cubes en remuant régulièrement pour une cuisson homogène.",
       "Assembler avec épinards et sauce tahini-citron, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r28",
@@ -1177,7 +1285,8 @@
     "favorite": false,
     "tags": [
       "seche",
-      "rapide"
+      "rapide",
+      "colruyt"
     ],
     "macros": {
       "kcal": 485,
@@ -1206,7 +1315,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; paner le cabillaud et enfourner 15 min.",
       "Faire la purée en remuant régulièrement pour une cuisson homogène.",
       "Cuire les petits pois et servir, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r29",
@@ -1220,7 +1332,8 @@
     "tags": [
       "poulet",
       "plaisir",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 610,
@@ -1249,7 +1362,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; émincer poulet, oignon et poivrons.",
       "Faire revenir avec les épices en remuant régulièrement pour une cuisson homogène.",
       "Garnir les tortillas chaudes, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r30",
@@ -1263,7 +1379,8 @@
     "tags": [
       "vegetarien",
       "plaisir",
-      "masse"
+      "masse",
+      "marmiton"
     ],
     "macros": {
       "kcal": 625,
@@ -1292,7 +1409,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; faire revenir échalote et champignons.",
       "Nacrer le riz en remuant régulièrement pour une cuisson homogène.",
       "Ajouter le bouillon louche par louche, terminer au parmesan, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r31",
@@ -1306,7 +1426,8 @@
     "tags": [
       "boeuf",
       "seche",
-      "rapide"
+      "rapide",
+      "delhaize"
     ],
     "macros": {
       "kcal": 595,
@@ -1335,7 +1456,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; mariner le bœuf 10 min.",
       "Cuire le riz en remuant régulièrement pour une cuisson homogène.",
       "Griller les brochettes et servir avec le concombre, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r32",
@@ -1349,7 +1473,8 @@
     "tags": [
       "poulet",
       "plaisir",
-      "rapide"
+      "rapide",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 615,
@@ -1377,7 +1502,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire les pâtes.",
       "Saisir le poulet en remuant régulièrement pour une cuisson homogène.",
       "Mélanger pâtes, poulet, pesto et roquette, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r33",
@@ -1390,7 +1518,8 @@
     "favorite": false,
     "tags": [
       "vegetarien",
-      "seche"
+      "seche",
+      "colruyt"
     ],
     "macros": {
       "kcal": 440,
@@ -1419,7 +1548,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; faire revenir oignon et carottes.",
       "Ajouter lentilles et eau en remuant régulièrement pour une cuisson homogène.",
       "Mijoter 22 min, mixer partiellement et servir avec le pain, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r34",
@@ -1432,7 +1564,8 @@
     "favorite": false,
     "tags": [
       "plaisir",
-      "rapide"
+      "rapide",
+      "750g"
     ],
     "macros": {
       "kcal": 570,
@@ -1460,7 +1593,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; garnir les tranches de jambon et fromage.",
       "Gratiner au four 10 min en remuant régulièrement pour une cuisson homogène.",
       "Servir avec la salade, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r35",
@@ -1474,7 +1610,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 495,
@@ -1502,7 +1639,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire les haricots verts.",
       "Saisir le poulet en remuant régulièrement pour une cuisson homogène.",
       "Glacer miel et moutarde en fin de cuisson, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r36",
@@ -1516,7 +1656,8 @@
     "tags": [
       "boeuf",
       "masse",
-      "plaisir"
+      "plaisir",
+      "marmiton"
     ],
     "macros": {
       "kcal": 660,
@@ -1544,7 +1685,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire et écraser la patate douce.",
       "Faire revenir le bœuf et l'oignon en remuant régulièrement pour une cuisson homogène.",
       "Couvrir de purée, gratiner 15 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r37",
@@ -1557,7 +1701,8 @@
     "favorite": false,
     "tags": [
       "seche",
-      "rapide"
+      "rapide",
+      "colruyt"
     ],
     "macros": {
       "kcal": 515,
@@ -1586,7 +1731,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire pommes de terre, œufs et haricots.",
       "Égoutter le thon en remuant régulièrement pour une cuisson homogène.",
       "Assembler et assaisonner, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r38",
@@ -1600,7 +1748,8 @@
     "tags": [
       "poulet",
       "plaisir",
-      "rapide"
+      "rapide",
+      "delhaize"
     ],
     "macros": {
       "kcal": 650,
@@ -1628,7 +1777,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; garnir les tortillas de poulet, poivron et cheddar.",
       "Dorer à la poêle 2 min par face en remuant régulièrement pour une cuisson homogène.",
       "Couper en triangles, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r39",
@@ -1642,7 +1794,8 @@
     "tags": [
       "vegetarien",
       "masse",
-      "rapide"
+      "rapide",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 630,
@@ -1669,7 +1822,10 @@
     "steps": [
       "Préparer et peser tous les ingrédients (2 portions) ; réchauffer les falafels au four.",
       "Servir avec houmous, taboulé et pita, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r40",
@@ -1683,7 +1839,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "750g"
     ],
     "macros": {
       "kcal": 475,
@@ -1711,7 +1868,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; émincer la dinde.",
       "Mélanger avec les lentilles tièdes en remuant régulièrement pour une cuisson homogène.",
       "Ajouter la vinaigrette, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r41",
@@ -1725,7 +1885,8 @@
     "tags": [
       "boeuf",
       "plaisir",
-      "masse"
+      "masse",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 685,
@@ -1754,7 +1915,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; former et dorer les boulettes.",
       "Mijoter dans la sauce tomate 15 min en remuant régulièrement pour une cuisson homogène.",
       "Servir sur les pâtes, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r42",
@@ -1768,7 +1932,8 @@
     "tags": [
       "vegetarien",
       "seche",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 530,
@@ -1797,7 +1962,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire le riz.",
       "Dorer le tofu en remuant régulièrement pour une cuisson homogène.",
       "Ajouter pak choï, soja et gingembre, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r43",
@@ -1810,7 +1978,8 @@
     "favorite": false,
     "tags": [
       "poulet",
-      "plaisir"
+      "plaisir",
+      "marmiton"
     ],
     "macros": {
       "kcal": 620,
@@ -1839,7 +2008,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; garnir et fermer les escalopes.",
       "Paner et cuire au four ou poêle en remuant régulièrement pour une cuisson homogène.",
       "Servir avec les haricots verts, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r44",
@@ -1852,7 +2024,8 @@
     "favorite": false,
     "tags": [
       "masse",
-      "plaisir"
+      "plaisir",
+      "delhaize"
     ],
     "macros": {
       "kcal": 665,
@@ -1880,7 +2053,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; faire la purée.",
       "Faire revenir les poireaux et émietter le saumon en remuant régulièrement pour une cuisson homogène.",
       "Gratiner 15 min, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r45",
@@ -1894,7 +2070,8 @@
     "tags": [
       "vegetarien",
       "plaisir",
-      "rapide"
+      "rapide",
+      "cuisineaz"
     ],
     "macros": {
       "kcal": 520,
@@ -1922,7 +2099,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire pommes de terre et oignon en dés.",
       "Verser les œufs battus et cuire 8 min en remuant régulièrement pour une cuisson homogène.",
       "Retourner et finir la cuisson, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r46",
@@ -1936,7 +2116,8 @@
     "tags": [
       "poulet",
       "plaisir",
-      "masse"
+      "masse",
+      "750g"
     ],
     "macros": {
       "kcal": 690,
@@ -1965,7 +2146,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; paner et dorer les escalopes.",
       "Réchauffer le coulis en remuant régulièrement pour une cuisson homogène.",
       "Servir avec les spaghettis, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r47",
@@ -1980,7 +2164,8 @@
       "boeuf",
       "masse",
       "seche",
-      "rapide"
+      "rapide",
+      "colruyt"
     ],
     "macros": {
       "kcal": 645,
@@ -2009,7 +2194,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire le riz.",
       "Saisir le bœuf avec paprika en remuant régulièrement pour une cuisson homogène.",
       "Mélanger avec haricots noirs et maïs, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r48",
@@ -2022,7 +2210,8 @@
     "favorite": false,
     "tags": [
       "vegetarien",
-      "seche"
+      "seche",
+      "delhaize"
     ],
     "macros": {
       "kcal": 435,
@@ -2050,7 +2239,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire potiron et châtaignes dans le bouillon.",
       "Mixer en remuant régulièrement pour une cuisson homogène.",
       "Servir avec un œuf poché par bol, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r49",
@@ -2064,7 +2256,8 @@
     "tags": [
       "poulet",
       "seche",
-      "rapide"
+      "rapide",
+      "hellofresh"
     ],
     "macros": {
       "kcal": 590,
@@ -2093,7 +2286,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire le riz et les haricots verts.",
       "Saisir le poulet en remuant régulièrement pour une cuisson homogène.",
       "Ajouter pâte de curry et lait de coco, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r50",
@@ -2107,7 +2303,8 @@
     "tags": [
       "boeuf",
       "seche",
-      "rapide"
+      "rapide",
+      "colruyt"
     ],
     "macros": {
       "kcal": 550,
@@ -2135,7 +2332,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; saisir le steak.",
       "Réchauffer les lentilles avec l'échalote et la moutarde en remuant régulièrement pour une cuisson homogène.",
       "Servir ensemble, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-tartines-cottage-avocat",
@@ -2157,7 +2357,8 @@
       "rapide",
       "vegetarien",
       "seche",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 360,
@@ -2182,7 +2383,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; faire griller les tranches de pain complet.",
       "Étendre le cottage cheese encore chaud sur les tartines en remuant régulièrement pour une cuisson homogène.",
       "Trancher l'avocat, disposer dessus, saler et poivrer, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-oeufs-brouilles-dinde",
@@ -2204,7 +2408,8 @@
       "rapide",
       "oeufs_fromage",
       "seche",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 290,
@@ -2229,7 +2434,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; couper les tranches de dinde en petits morceaux.",
       "Battre les œufs avec le lait, le sel et le poivre dans un bol adapté en remuant régulièrement pour une cuisson homogène.",
       "Ajouter la dinde, cuire 1 min au micro-ondes, mélanger puis relancer 45 s jusqu'à prise, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-porridge-proteine",
@@ -2251,7 +2459,8 @@
       "rapide",
       "vegetarien",
       "masse",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 440,
@@ -2276,7 +2485,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; mélanger les flocons d'avoine et la boisson végétale, puis chauffer 2 min au micro-ondes.",
       "Laisser tiédir 1 min pour éviter les grumeaux en remuant régulièrement pour une cuisson homogène.",
       "Incorporer la protéine en poudre et la cannelle jusqu'à texture lisse, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-bowl-skyr-granola-fruits",
@@ -2298,7 +2510,8 @@
       "rapide",
       "vegetarien",
       "seche",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 340,
@@ -2323,7 +2536,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; décongeler légèrement les fruits rouges.",
       "Répartir le skyr dans deux bols en remuant régulièrement pour une cuisson homogène.",
       "Ajouter les fruits rouges, le granola et les graines de chia juste avant de manger, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-wrap-thon-avocat-maïs",
@@ -2345,7 +2561,8 @@
       "rapide",
       "poisson",
       "seche",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 470,
@@ -2372,7 +2589,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; émietter le thon et le mélanger avec le yaourt grec et le citron.",
       "Écraser l'avocat et l'étaler sur les tortillas en remuant régulièrement pour une cuisson homogène.",
       "Ajouter le thon et le maïs, puis rouler bien serré, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-poulet-riz-haricots-verts",
@@ -2395,7 +2615,8 @@
       "masse",
       "seche",
       "riz",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 580,
@@ -2422,7 +2643,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire le riz basmati à l'eau bouillante puis égoutter.",
       "Cuire les haricots verts 7 min à l'eau ou à la vapeur en remuant régulièrement pour une cuisson homogène.",
       "Saisir les dés de poulet avec l'huile, le paprika et l'ail, puis répartir en boîtes, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-pancakes-avoine-oeufs-banane",
@@ -2445,7 +2669,8 @@
       "vegetarien",
       "masse",
       "oeufs_fromage",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 490,
@@ -2471,7 +2696,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; mixer tous les ingrédients jusqu'à obtenir une pâte homogène.",
       "Laisser reposer 3 min en remuant régulièrement pour une cuisson homogène.",
       "Cuire des petits pancakes 2 min par face dans une poêle antiadhésive, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-salade-poulet-quinoa-feta",
@@ -2493,7 +2721,8 @@
       "poulet",
       "seche",
       "riz",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 515,
@@ -2520,7 +2749,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; cuire le quinoa et le laisser tiédir.",
       "Griller les émincés de poulet à la poêle en remuant régulièrement pour une cuisson homogène.",
       "Mélanger avec les tomates, le concombre, la feta et l'huile d'olive, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "bf-saumon-patate-douce-brocoli",
@@ -2542,7 +2774,8 @@
       "poisson",
       "masse",
       "seche",
-      "high_protein"
+      "high_protein",
+      "basicfit"
     ],
     "macros": {
       "kcal": 610,
@@ -2568,7 +2801,10 @@
       "Préparer et peser tous les ingrédients (2 portions) ; couper la patate douce en dés et la cuire 18 min au four ou à la vapeur.",
       "Ajouter le brocoli sur les 7 dernières minutes en remuant régulièrement pour une cuisson homogène.",
       "Saisir le saumon 3 à 4 min par face et arroser de citron, rectifier l'assaisonnement (sel/poivre) et répartir équitablement dans les assiettes."
-    ]
+    ],
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
   },
   {
     "id": "r-hf-63d773bf",
@@ -2582,13 +2818,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "vegetarien"
+      "vegetarien",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
+      "kcal": 528,
+      "p": 30,
+      "c": 54,
+      "f": 21
     },
     "micros": {
       "fibres": "—",
@@ -2624,7 +2861,10 @@
       "Garnissez du vert de l'oignon nouveau."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-hf-64650d7f",
@@ -2638,13 +2878,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "vegetarien"
+      "vegetarien",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
+      "kcal": 1358,
+      "p": 29,
+      "c": 38,
+      "f": 120
     },
     "micros": {
       "fibres": "—",
@@ -2683,7 +2924,10 @@
       "Servez le gratin sur les assiettes."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-hf-66b344cb",
@@ -2697,13 +2941,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "vegetarien"
+      "vegetarien",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
+      "kcal": 440,
+      "p": 27,
+      "c": 36,
+      "f": 21
     },
     "micros": {
       "fibres": "—",
@@ -2743,7 +2988,10 @@
       "Accompagnez des quartiers de citron vert restants."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-hf-6a42834a",
@@ -2757,13 +3005,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "vegetarien"
+      "vegetarien",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
+      "kcal": 265,
+      "p": 21,
       "c": 0,
-      "f": 0
+      "f": 20
     },
     "micros": {
       "fibres": "—",
@@ -2802,7 +3051,10 @@
       "Garnissez du gomasio."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-hf-6685317d",
@@ -2816,13 +3068,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "poulet"
+      "poulet",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
+      "kcal": 597,
+      "p": 8,
+      "c": 38,
+      "f": 45
     },
     "micros": {
       "fibres": "—",
@@ -2855,7 +3108,10 @@
       "Servez le mijoté de légumes sur des assiettes. Disposez le filet de poulet à côté et garnissez du persil plat et des amandes effilées."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-hf-63c841ff",
@@ -2869,13 +3125,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "vegetarien"
+      "vegetarien",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
+      "kcal": 1683,
+      "p": 29,
+      "c": 38,
+      "f": 156
     },
     "micros": {
       "fibres": "—",
@@ -2914,7 +3171,10 @@
       "Servez le gratin sur les assiettes."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce-au-fromage-63c841ff6ab9cacaa3738d0b?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-hf-617913e8",
@@ -2928,13 +3188,14 @@
     "favorite": false,
     "tags": [
       "hellofresh",
-      "poulet"
+      "poulet",
+      "url-validee"
     ],
     "macros": {
-      "kcal": 0,
-      "p": 0,
-      "c": 0,
-      "f": 0
+      "kcal": 951,
+      "p": 57,
+      "c": 61,
+      "f": 52
     },
     "micros": {
       "fibres": "—",
@@ -2967,12 +3228,15 @@
       "Servez le riz sur les assiettes. Versez la sauce aux légumes et au poulet par-dessus et garnissez du reste de persil."
     ],
     "syncStatus": "auto_ldjson",
-    "syncError": null
+    "syncError": null,
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE",
+    "macrosEstimated": true
   },
   {
     "id": "r-a10337422508",
     "title": "Easy chicken stir-fry",
-    "source": "web",
+    "source": "bbcgoodfood",
     "sourceUrl": "https://www.bbcgoodfood.com/recipes/zingy-chicken-stir-fry",
     "timeMin": 20,
     "servings": 2,
@@ -2980,7 +3244,8 @@
     "priceBxlMax": 7.5,
     "favorite": false,
     "tags": [
-      "web"
+      "web",
+      "bbcgoodfood"
     ],
     "macros": {
       "kcal": 610,
@@ -3007,6 +3272,55 @@
     "steps": [
       "Boil the noodles according to pack instructions, then drain and toss with 1 tsp oil.",
       "Heat the remaining oil in a wok and add the chicken and carrots. Stir-fry for a few minutes. Add the honey, soy and lime juice, bubble for 30 secs, then add the noodles and sesame seeds. Mix well, heat through and sprinkle with the coriander to serve."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null,
+    "urlValidated": false,
+    "validatedUrl": "",
+    "macrosEstimated": false
+  },
+  {
+    "id": "r-9147bac302cb",
+    "title": "Poulet au citron & courgettes",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/poulet-citron-courgettes/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/poulet-citron-courgettes/",
+    "timeMin": 25,
+    "servings": 4,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 288,
+      "p": 47,
+      "c": 0,
+      "f": 10
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "600 g de blanc de poulet",
+      "600 g de courgettes",
+      "1 citron",
+      "2 gousses d’ail",
+      "2 c. à soupe d’huile d’olive",
+      "80 ml d’eau",
+      "Sel et poivre"
+    ],
+    "steps": [
+      "Coupez le poulet en petites lanières et les courgettes en fines demi-rondelles. Hachez l’ail. Prélevez le jus du citron.",
+      "Chauffez la moitié de l’huile dans une grande poêle. Faites dorer le poulet 5 à 6 minutes en le retournant. Réservez-le sur une assiette propre.",
+      "Ajoutez le reste d’huile, les courgettes et l’ail. Faites revenir environ 6 minutes, en remuant. Les courgettes doivent commencer à devenir tendres.",
+      "Remettez le poulet, ajoutez l’eau et le jus de citron. Poursuivez quelques minutes à couvert jusqu’à ce que le poulet soit entièrement cuit à cœur. Salez, poivrez et servez. Un accompagnement se prépare à part."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
