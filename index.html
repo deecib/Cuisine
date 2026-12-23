@@ -1755,14 +1755,14 @@
             </div>
             <div class="rcp-actions">
               <span class="price-tag">${formatPriceRange(r)}</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-ghost btn-sm ${cooked ? "is-done" : ""}" data-cooked="${esc(r.id)}">${cooked ? "✓ Fait (annuler)" : "Fait"}</button>
-                <button type="button" class="btn-ghost btn-sm ${isBatch ? "is-done" : ""}" data-batch="${esc(r.id)}">${isBatch ? "×2 (annuler)" : "×2"}</button>
-                <button type="button" class="btn-ghost btn-sm ${inCart ? "is-done" : ""}" data-cart="${esc(r.id)}">${inCart ? `✓ ${cartPortions}p (retirer)` : "+ Courses"}</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;width:100%;align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" data-open="${esc(r.id)}">Voir</button>
                 <button type="button" class="btn-ghost btn-sm ${inWeek ? "is-done" : ""}" data-week-toggle="${esc(r.id)}">${inWeek ? "✓ Semaine (retirer)" : "+ Semaine"}</button>
+                <button type="button" class="btn-ghost btn-sm ${inCart ? "is-done" : ""}" data-cart="${esc(r.id)}">${inCart ? `✓ ${cartPortions}p (retirer)` : "+ Courses"}</button>
+                <button type="button" class="btn-ghost btn-sm ${isBatch ? "is-done" : ""}" data-batch="${esc(r.id)}">${isBatch ? "×2 (annuler)" : "×2"}</button>
+                <button type="button" class="btn-ghost btn-sm ${cooked ? "is-done" : ""}" data-cooked="${esc(r.id)}">${cooked ? "✓ Fait (annuler)" : "Fait"}</button>
                 ${inMeals ? `<button type="button" class="btn-ghost btn-sm is-done" data-rm-meal="${esc(r.id)}">✓ Repas (retirer)</button>` : ""}
-                <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
-                <button type="button" class="btn-ghost btn-sm" data-del="${esc(r.id)}" style="color:var(--danger);">Suppr.</button>
+                <button type="button" class="btn-ghost btn-sm" data-del="${esc(r.id)}" style="color:var(--danger);margin-left:auto;">Suppr.</button>
               </div>
             </div>
           </article>
