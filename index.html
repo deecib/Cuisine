@@ -354,15 +354,16 @@
       }
       .nav-bar::-webkit-scrollbar { display: none; }
       .nav-bar .nav-btn { flex: 0 0 auto; white-space: nowrap; padding: 7px 11px; font-size: 0.82rem; }
-      .tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 4px;
+      details.type-drawer .tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
       }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tabs .tab, .tabs .mode-pill { flex: 0 0 auto; white-space: nowrap; }
+      details.type-drawer .tabs .tab,
+      details.type-drawer .tabs .mode-pill {
+        flex: 0 1 auto;
+        white-space: normal;
+      }
     }
     .tab.tab-url-ok {
       border-color: #16a34a;
@@ -1378,12 +1379,9 @@
         <button type="button" class="nav-btn nav-btn-url ${urlValidatedOnlyFilter?"active":""}" id="nav-url-verified">✓ URL (${urlOkCount})</button>
         <button type="button" class="nav-btn ${activeView==="week"?"active":""}" data-view="week">Semaine (${weekCount})</button>
         <button type="button" class="nav-btn ${activeView==="cart"?"active":""}" data-view="cart">${esc(cartLabel)}</button>
-        <select class="nav-select" id="nav-lists-select" aria-label="Listes rapides">
-          <option value="" ${currentSpecial===""?"selected":""}>Listes (Mes repas, Faits, ★)</option>
-          <option value="my_meals" ${currentSpecial==="my_meals"?"selected":""}>Mes repas (${mealsCount})</option>
-          <option value="cooked" ${currentSpecial==="cooked"?"selected":""}>Déjà faits (${cookedCount})</option>
-          <option value="fav" ${currentSpecial==="fav"?"selected":""}>Favorites ★ (${favCount})</option>
-        </select>
+        <button type="button" class="nav-btn ${currentSpecial==="my_meals"?"active":""}" data-special="my_meals">Mes repas (${mealsCount})</button>
+        <button type="button" class="nav-btn ${currentSpecial==="cooked"?"active":""}" data-special="cooked">Déjà faits (${cookedCount})</button>
+        <button type="button" class="nav-btn ${currentSpecial==="fav"?"active":""}" data-special="fav">Favorites ★ (${favCount})</button>
       `;
       nav.querySelectorAll("[data-view]").forEach(btn => {
         btn.onclick = () => {
@@ -1406,16 +1404,21 @@
         if (activeTabs.has("my_meals") || activeTabs.has("cooked") || activeTabs.has("fav")) activeTabs = new Set(["all"]);
         renderAll();
       };
-      document.getElementById("nav-lists-select").onchange = e => {
-        const val = e.target.value;
-        activeView = "catalog";
-        if (!val) {
-          activeTabs = new Set(["all"]);
-        } else {
-          activeTabs = new Set([val]);
-        }
-        renderAll();
-      };
+      nav.querySelectorAll("[data-special]").forEach(btn => {
+        btn.onclick = () => {
+          const val = btn.dataset.special;
+          activeView = "catalog";
+          urlValidatedOnlyFilter = false;
+          const chk = document.getElementById("url-validated-only-filter");
+          if (chk) chk.checked = false;
+          if (activeTabs.size === 1 && activeTabs.has(val)) {
+            activeTabs = new Set(["all"]);
+          } else {
+            activeTabs = new Set([val]);
+          }
+          renderAll();
+        };
+      });
     }
 
     function renderTabs() {
