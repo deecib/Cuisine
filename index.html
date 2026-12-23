@@ -194,6 +194,7 @@
     .chip-hist { background: #fef3c7; color: #92400e; }
     .chip-pack { background: #ede9fe; color: #5b21b6; }
     .chip-detail { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .chip-url-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .diff-box { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
     .diff-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
     .diff-bar { width: 5px; border-radius: 2px; background: #e2e8f0; }
@@ -354,6 +355,10 @@
             <label class="check-inline">
               <input type="checkbox" id="hide-recent-filter" />
               <span>Masquer vus récemment</span>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="url-validated-only-filter" />
+              <span>Validées URL (✓)</span>
             </label>
             <label class="check-inline">
               <input type="checkbox" id="detailed-only-filter" />
@@ -545,6 +550,13 @@
       return "perso";
     }
 
+    function isUrlValidated(r) {
+      if (typeof r?.urlValidated === "boolean") return r.urlValidated;
+      const tags = Array.isArray(r?.tags) ? r.tags.map(t => String(t).toLowerCase()) : [];
+      if (tags.includes("url-validee")) return true;
+      return Boolean(r?.sourceUrl && r?.syncStatus === "auto_ldjson");
+    }
+
     function readJson(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -595,6 +607,7 @@
     let maxPriceFilter = "ALL";
     let diffFilter = "ALL";
     let hideRecentFilter = false;
+    let urlValidatedOnlyFilter = false;
     let detailedOnlyFilter = false;
     let sortMode = "default";
 
@@ -949,7 +962,8 @@
       const seasonInfo = hasAnySeasonData() ? currentSeason : `${currentSeason} (sans champ seasons)`;
       const cookedCount = Object.keys(historyMap || {}).length;
       const deletedCount = (localState.deletedIds || []).length;
-      setStatus(`Saison : ${seasonInfo} · Supprimées : ${deletedCount} · Mes repas : ${myMeals.length} · Déjà faits : ${cookedCount} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length}.`);
+      const validatedCount = recipes.filter(r => isUrlValidated(r)).length;
+      setStatus(`Saison : ${seasonInfo} · URL validées : ${validatedCount}/${recipes.length} · Supprimées : ${deletedCount} · Mes repas : ${myMeals.length} · Déjà faits : ${cookedCount} · Garde-manger : ${pantrySet.size}/${PANTRY_ITEMS.length}.`);
     }
 
     function renderSourceBadge(sourceKey) {
@@ -994,6 +1008,7 @@
         if (skipFacet !== "price" && maxPriceFilter !== "ALL" && Number(r.priceBxlMin) > Number(maxPriceFilter)) return false;
         if (skipFacet !== "diff" && diffFilter !== "ALL" && getDifficulty(r) !== Number(diffFilter)) return false;
         if (skipFacet !== "recent" && hideRecentFilter && isRecent(r.id, 14)) return false;
+        if (skipFacet !== "urlok" && urlValidatedOnlyFilter && !isUrlValidated(r)) return false;
         if (skipFacet !== "detailed" && detailedOnlyFilter && !isDetailedRecipe(r)) return false;
         if (!q) return true;
         const srcName = (SOURCES[resolveSourceKey(r)]?.name || "").toLowerCase();
@@ -1028,6 +1043,7 @@
         diffFilter !== "ALL",
         sortMode !== "default",
         hideRecentFilter,
+        urlValidatedOnlyFilter,
         detailedOnlyFilter,
         pantrySet.size > 0
       ].filter(Boolean).length;
@@ -1345,6 +1361,7 @@
         const cooked = isAlreadyCooked(r.id);
         const histLabel = formatLastCooked(r.id);
         const seasonal = isSeasonal(r);
+        const urlOk = isUrlValidated(r);
         const detailed = isDetailedRecipe(r);
         const pHits = pantryMatchCount(r);
         const macros = getDisplayMacros(r);
@@ -1355,6 +1372,7 @@
                 <div>
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                     ${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}
+                    ${urlOk ? `<span class="chip chip-url-ok" title="Recette complète validée par URL">✓ URL</span>` : ""}
                     ${detailed ? `<span class="chip chip-detail">HF détaillé</span>` : ""}
                   </div>
                   <div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div>
@@ -1399,7 +1417,7 @@
         };
       });
       grid.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
-      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rmCooked); });
+      grid.querySelectorAll("[data-rm-cooked]").forEach(btn => { btn.onclick = () => removeCookedHistory(btn.dataset.rm-cooked); });
       grid.querySelectorAll("[data-rm-meal]").forEach(btn => { btn.onclick = () => removeFromMyMeals(btn.dataset.rmMeal); });
       grid.querySelectorAll("[data-batch]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.batch, 2); });
       grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
@@ -1488,6 +1506,7 @@
               <div class="week-slot">
                 <div>
                   ${renderSourceBadge(resolveSourceKey(r))} ${renderNutriBadge(r)}
+                  ${isUrlValidated(r) ? `<span class="chip chip-url-ok" style="margin-left:4px;">✓ URL</span>` : ""}
                   <strong style="margin-left:6px;">${esc(r.title)}</strong>
                   <div class="meta-row" style="margin-top:4px;">
                     <span>⏱ ${r.timeMin} min</span>${renderDifficulty(r)}<span>${m.kcal} kcal</span><span>${m.p} g prot.</span>
@@ -1732,11 +1751,15 @@
       const cooked = isAlreadyCooked(id);
       const histLabel = formatLastCooked(id);
       const macros = getDisplayMacros(r);
+      const urlOk = isUrlValidated(r);
 
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
           <div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              ${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}
+              ${urlOk ? `<span class="chip chip-url-ok">✓ URL validée</span>` : ""}
+            </div>
             <h2 style="margin-top:8px;">${esc(r.title)}</h2>
             <p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <span>⏱ ${r.timeMin ?? "—"} min</span><span>🍽 ${r.servings ?? "—"} pers.</span>${renderDifficulty(r)}
@@ -1762,6 +1785,7 @@
           <div><strong>${macros.f} g</strong>Lip.</div>
         </div>
         <div class="note-box"><strong>Micros :</strong> ${Object.entries(r.micros || {}).map(([k,v]) => `${esc(k)} ${esc(v)}`).join(" · ") || "—"}</div>
+        ${r.sourceUrl ? `<div class="note-box"><strong>Source URL :</strong> <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.sourceUrl)}</a></div>` : ""}
         <h2 style="margin-top:14px;">Ingrédients</h2><ul>${(r.ingredients || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul>
         <h2 style="margin-top:14px;">Étapes</h2>${renderRecipeSteps(r.steps)}
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
@@ -1823,6 +1847,7 @@
           <div class="field"><label>Protéines (g)</label><input type="number" name="p" value="35" required /></div>
           <div class="field"><label>Glucides (g)</label><input type="number" name="c" value="55" required /></div>
           <div class="field"><label>Lipides (g)</label><input type="number" name="f" value="18" required /></div>
+          <div class="field full"><label>URL source (optionnel)</label><input type="url" name="sourceUrl" placeholder="https://..." /></div>
           <div class="field full"><label>Tags</label><input name="tags" placeholder="poulet, masse, rapide" /></div>
           <div class="field full"><label>Ingrédients (1 / ligne)</label><textarea name="ingredients"></textarea></div>
           <div class="field full"><label>Étapes (1 / ligne)</label><textarea name="steps"></textarea></div>
@@ -1831,10 +1856,14 @@
       document.getElementById("add-form").onsubmit = e => {
         e.preventDefault();
         const fd = new FormData(e.target);
+        const sourceUrl = String(fd.get("sourceUrl") || "").trim();
+        const hasUrl = /^https?:\/\//i.test(sourceUrl);
         localState.customRecipes.unshift({
           id: "u" + Date.now(),
           title: String(fd.get("title")).trim(),
           source: String(fd.get("source") || "perso"),
+          sourceUrl: hasUrl ? sourceUrl : "",
+          urlValidated: false,
           difficulty: Number(fd.get("difficulty")) || 1,
           timeMin: Math.max(1, Number(fd.get("timeMin")) || 20),
           servings: 2,
@@ -1865,7 +1894,8 @@
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeView = "catalog"; activeTabs = new Set(["all"]); pillMode = "all"; pantrySet.clear();
       sourceFilter = "ALL"; nutriFilter = "ALL"; maxTimeFilter = "ALL"; maxPriceFilter = "ALL";
-      diffFilter = "ALL"; sortMode = "default"; hideRecentFilter = false; detailedOnlyFilter = false; searchQuery = "";
+      diffFilter = "ALL"; sortMode = "default"; hideRecentFilter = false; urlValidatedOnlyFilter = false;
+      detailedOnlyFilter = false; searchQuery = "";
       document.getElementById("search-input").value = "";
       document.getElementById("nutri-filter").value = "ALL";
       document.getElementById("max-time-filter").value = "ALL";
@@ -1873,6 +1903,7 @@
       document.getElementById("diff-filter").value = "ALL";
       document.getElementById("sort-select").value = "default";
       document.getElementById("hide-recent-filter").checked = false;
+      document.getElementById("url-validated-only-filter").checked = false;
       document.getElementById("detailed-only-filter").checked = false;
       renderAll();
     });
@@ -1884,6 +1915,7 @@
     document.getElementById("max-price-filter").addEventListener("change", e => { maxPriceFilter = e.target.value; renderGrid(); });
     document.getElementById("diff-filter").addEventListener("change", e => { diffFilter = e.target.value; renderGrid(); });
     document.getElementById("hide-recent-filter").addEventListener("change", e => { hideRecentFilter = e.target.checked; renderGrid(); });
+    document.getElementById("url-validated-only-filter").addEventListener("change", e => { urlValidatedOnlyFilter = e.target.checked; renderGrid(); });
     document.getElementById("detailed-only-filter").addEventListener("change", e => { detailedOnlyFilter = e.target.checked; renderGrid(); });
     document.getElementById("sort-select").addEventListener("change", e => { sortMode = e.target.value; renderGrid(); });
     document.getElementById("btn-open-add").onclick = openAddModal;
