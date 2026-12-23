@@ -4015,5 +4015,56 @@
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
+  },
+  {
+    "id": "r-7b7103ade645",
+    "title": "Tarte thon, tomate et moutarde : la meilleure recette",
+    "source": "marmiton",
+    "sourceUrl": "https://www.marmiton.org/recettes/recette_tarte-thon-tomate-et-moutarde_17226.aspx",
+    "urlValidated": true,
+    "validatedUrl": "https://www.marmiton.org/recettes/recette_tarte-thon-tomate-et-moutarde_17226.aspx",
+    "timeMin": 55,
+    "servings": 4,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "marmiton",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 578,
+      "p": 33,
+      "c": 283,
+      "f": 362
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "1 pâte feuilletée",
+      "2 boîtes de thon (moyennes)",
+      "2 tomates rondes",
+      "3 cuillères à soupe de moutarde (fine et forte !)",
+      "2 oeufs entiers",
+      "20 cl de crème fraîche semi-liquide ou épaisse",
+      "3 cuillères à soupe de lait",
+      "1 pincée de sel",
+      "2 pincées de poivre + 5 baies"
+    ],
+    "steps": [
+      "Etaler la pâte feuilletée sur un moule à quiche, piquer le fond de la pâte, puis recouvrir le fond avec la moutarde.",
+      "Emietter le thon et le répartir sur le fond de la pâte.",
+      "Laver les tomates et les essuyer, puis les couper en rondelles moyennes, et les disposer sur le thon.",
+      "Battre les oeufs en omelette, ajouter la crème fraîche plus le lait.",
+      "Saler et poivrer.",
+      "Ajouter ce mélange sur la pâte, thon, tomate.",
+      "Mettre au four (pré-chauffé à 200°C/th 6-7), et cuire environ 40 min (jusqu'à ce que la tarte soit dorée sans être trop brunie!)."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
   }
 ]
