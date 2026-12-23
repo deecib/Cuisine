@@ -287,7 +287,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      position: relative; z-101;
+      position: relative; z-index: 101;
       background: #fff; border-radius: 20px; max-width: 640px; width: 100%; padding: 18px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); max-height: 90vh; overflow-y: auto;
     }
@@ -310,7 +310,6 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25); z-index: 200; font-size: 0.88rem;
     }
     .toast.open { display: flex; }
-
 
     .nav-btn-url {
       border-color: #16a34a;
@@ -376,9 +375,10 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         padding-bottom: 4px;
+        gap: 6px;
       }
       .nav-bar::-webkit-scrollbar { display: none; }
-      .nav-bar .nav-btn { flex: 0 0 auto; white-space: nowrap; padding: 7px 11px; font-size: 0.82rem; }
+      .nav-bar .nav-btn { flex: 0 0 auto; white-space: nowrap; padding: 6px 9px; font-size: 0.78rem; }
       details.type-drawer .tabs {
         flex-wrap: wrap;
         overflow-x: visible;
@@ -404,7 +404,6 @@
       border-color: #86efac;
       background: #f0fdf4;
     }
-
   </style>
 </head>
 <body>
@@ -415,7 +414,7 @@
           <h1>Cuisine BXL</h1>
           <p class="sub" id="header-sub">Socle recipes.json · Rayons BXL · Historique</p>
         </div>
-        <button class="btn btn-primary btn-sm" id="btn-open-add" type="button">+ Ajouter</button>
+        <button class="btn btn-primary btn-sm" id="btn-open-add" type="button" style="white-space:nowrap;flex-shrink:0;">+ Ajouter</button>
       </div>
     </header>
 
@@ -1383,9 +1382,6 @@
       const weekCount = (weekState.ids || []).length;
       const cartMetrics = computeCartMetrics();
       const cartCount = cartMetrics.entries.length;
-      const cartLabel = cartCount > 0
-        ? `Courses (${cartCount} · ${cartMetrics.remainingItemsCount}/${cartMetrics.totalItemsCount})`
-        : "Courses (0)";
       const mealsCount = (myMeals || []).length;
       const cookedCount = Object.keys(historyMap || {}).length;
       const favCount = recipes.filter(r => r.favorite).length;
@@ -1402,7 +1398,6 @@
         <button type="button" class="nav-btn ${activeView==="catalog" && !currentSpecial && !urlValidatedOnlyFilter?"active":""}" data-view="catalog">Recettes (${recipes.length})</button>
         <button type="button" class="nav-btn nav-btn-url ${urlValidatedOnlyFilter?"active":""}" id="nav-url-verified">✓ URL (${urlOkCount})</button>
         <button type="button" class="nav-btn ${activeView==="week"?"active":""}" data-view="week">Semaine (${weekCount})</button>
-        <button type="button" class="nav-btn ${activeView==="cart"?"active":""}" data-view="cart">${esc(cartLabel)}</button>
         <button type="button" class="nav-btn ${currentSpecial==="cooked"?"active":""}" data-special="cooked">Déjà faits (${cookedCount})</button>
         <button type="button" class="nav-btn ${currentSpecial==="fav"?"active":""}" data-special="fav">Favorites ★ (${favCount})</button>
       `;
@@ -2082,7 +2077,6 @@
       return `${String(val).replace(".", ",")}${rest ? " " + rest : ""}`;
     }
 
-
     function openRecipeModal(id) {
       const r = recipes.find(x => x.id === id);
       if (!r) return;
@@ -2358,3 +2352,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
