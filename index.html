@@ -286,6 +286,55 @@
     }
     .toast.open { display: flex; }
 
+
+    .nav-btn-url {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .nav-btn-url.active {
+      background: #15803d;
+      border-color: #15803d;
+      color: #fff;
+    }
+    .nav-select {
+      border: 2px solid var(--accent);
+      background: #f0fdfa;
+      color: var(--accent-dark);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      width: auto;
+      min-width: 155px;
+      cursor: pointer;
+    }
+    details.type-drawer {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    details.type-drawer > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.type-drawer > summary::-webkit-details-marker { display: none; }
+    details.type-drawer .tabs {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+    @media (max-width: 640px) {
+      .nav-bar .nav-select { flex: 0 0 auto; white-space: nowrap; }
+    }
+
     /* Mobile UX optimization: keep drawer intact, compact nav & tabs */
     .compact-filters-row {
       display: grid;
@@ -346,7 +395,13 @@
 
     <section class="card">
       <div class="nav-bar" id="main-nav"></div>
-      <div class="tabs" id="cat-tabs"></div>
+      <details class="type-drawer" id="type-drawer">
+        <summary>
+          <span id="type-drawer-label">Type de recette</span>
+          <span style="font-size:0.78rem;color:var(--muted);">▾</span>
+        </summary>
+        <div class="tabs" id="cat-tabs"></div>
+      </details>
 
       <div id="catalog-view">
         <div class="search-row">
@@ -1308,36 +1363,68 @@
         : "Courses (0)";
       const mealsCount = (myMeals || []).length;
       const cookedCount = Object.keys(historyMap || {}).length;
+      const favCount = recipes.filter(r => r.favorite).length;
+      const urlOkCount = recipes.filter(r => isUrlValidated(r)).length;
+      const currentSpecial = (activeView === "catalog" && activeTabs.size === 1 && activeTabs.has("my_meals"))
+        ? "my_meals"
+        : (activeView === "catalog" && activeTabs.size === 1 && activeTabs.has("cooked"))
+          ? "cooked"
+          : (activeView === "catalog" && activeTabs.size === 1 && activeTabs.has("fav"))
+            ? "fav"
+            : "";
+
       nav.innerHTML = `
-        <button type="button" class="nav-btn ${activeView==="catalog" && !activeTabs.has("my_meals") && !activeTabs.has("cooked")?"active":""}" data-view="catalog">Recettes (${recipes.length})</button>
+        <button type="button" class="nav-btn ${activeView==="catalog" && !currentSpecial && !urlValidatedOnlyFilter?"active":""}" data-view="catalog">Recettes (${recipes.length})</button>
+        <button type="button" class="nav-btn nav-btn-url ${urlValidatedOnlyFilter?"active":""}" id="nav-url-verified">✓ URL (${urlOkCount})</button>
         <button type="button" class="nav-btn ${activeView==="week"?"active":""}" data-view="week">Semaine (${weekCount})</button>
         <button type="button" class="nav-btn ${activeView==="cart"?"active":""}" data-view="cart">${esc(cartLabel)}</button>
-        <button type="button" class="nav-btn ${activeView==="catalog" && activeTabs.has("my_meals") && activeTabs.size===1?"active":""}" data-view="my_meals">Mes repas (${mealsCount})</button>
-        <button type="button" class="nav-btn ${activeView==="catalog" && activeTabs.has("cooked") && activeTabs.size===1?"active":""}" data-view="cooked">Déjà faits (${cookedCount})</button>
+        <select class="nav-select" id="nav-lists-select" aria-label="Listes rapides">
+          <option value="" ${currentSpecial===""?"selected":""}>Listes (Mes repas, Faits, ★)</option>
+          <option value="my_meals" ${currentSpecial==="my_meals"?"selected":""}>Mes repas (${mealsCount})</option>
+          <option value="cooked" ${currentSpecial==="cooked"?"selected":""}>Déjà faits (${cookedCount})</option>
+          <option value="fav" ${currentSpecial==="fav"?"selected":""}>Favorites ★ (${favCount})</option>
+        </select>
       `;
       nav.querySelectorAll("[data-view]").forEach(btn => {
         btn.onclick = () => {
           const v = btn.dataset.view;
-          if (v === "my_meals") { activeView = "catalog"; activeTabs = new Set(["my_meals"]); }
-          else if (v === "cooked") { activeView = "catalog"; activeTabs = new Set(["cooked"]); }
-          else {
-            activeView = v;
-            if (v === "catalog" && (activeTabs.has("my_meals") || activeTabs.has("cooked"))) activeTabs = new Set(["all"]);
+          activeView = v;
+          if (v === "catalog") {
+            urlValidatedOnlyFilter = false;
+            const chk = document.getElementById("url-validated-only-filter");
+            if (chk) chk.checked = false;
+            if (activeTabs.has("my_meals") || activeTabs.has("cooked") || activeTabs.has("fav")) activeTabs = new Set(["all"]);
           }
           renderAll();
         };
       });
+      document.getElementById("nav-url-verified").onclick = () => {
+        activeView = "catalog";
+        urlValidatedOnlyFilter = !urlValidatedOnlyFilter;
+        const chk = document.getElementById("url-validated-only-filter");
+        if (chk) chk.checked = urlValidatedOnlyFilter;
+        if (activeTabs.has("my_meals") || activeTabs.has("cooked") || activeTabs.has("fav")) activeTabs = new Set(["all"]);
+        renderAll();
+      };
+      document.getElementById("nav-lists-select").onchange = e => {
+        const val = e.target.value;
+        activeView = "catalog";
+        if (!val) {
+          activeTabs = new Set(["all"]);
+        } else {
+          activeTabs = new Set([val]);
+        }
+        renderAll();
+      };
     }
 
     function renderTabs() {
       const box = document.getElementById("cat-tabs");
       const baseNoTabs = getBasePoolForFacet("tabs", new Set(["all"]));
-      const selected = [...activeTabs].filter(t => t !== "all");
+      const selected = [...activeTabs].filter(t => t !== "all" && !["my_meals", "cooked", "fav"].includes(t));
+      const drawerTabs = TABS.filter(([k]) => !["my_meals", "cooked", "fav"].includes(k));
 
-      const urlOkCount = baseNoTabs.filter(r => isUrlValidated(r)).length;
-      const pillsHtml = [
-        `<button type="button" class="tab tab-url-ok ${urlValidatedOnlyFilter ? "active" : ""}" id="tab-url-verified">✓ URL vérifiées (${urlOkCount})</button>`,
-        ...TABS.map(([k, label]) => {
+      const pillsHtml = drawerTabs.map(([k, label]) => {
         let count = 0;
         if (k === "all") count = baseNoTabs.length;
         else if (!selected.length) count = baseNoTabs.filter(r => matchesSingleTab(r, k)).length;
@@ -1351,11 +1438,20 @@
         const isActive = activeTabs.has(k);
         const isZero = k !== "all" && count === 0;
         return `<button type="button" class="tab ${isActive?"active":""} ${isZero?"zero":""}" data-tab="${k}">${esc(label)} (${count})</button>`;
-      })
-      ];
+      });
 
       pillsHtml.push(`<button type="button" class="mode-pill" id="btn-pill-mode" title="Basculer entre ET (strict) et OU (large)">${pillMode === "all" ? "ET" : "OU"}</button>`);
       box.innerHTML = pillsHtml.join("");
+
+      const lbl = document.getElementById("type-drawer-label");
+      if (lbl) {
+        const activeLabels = drawerTabs
+          .filter(([k]) => k !== "all" && activeTabs.has(k))
+          .map(([, label]) => label);
+        lbl.textContent = activeLabels.length
+          ? `Type de recette (${activeLabels.join(", ")})`
+          : "Type de recette";
+      }
 
       box.querySelectorAll(".tab").forEach(btn => {
         btn.onclick = () => {
@@ -1371,13 +1467,6 @@
           renderAll();
         };
       });
-      document.getElementById("tab-url-verified").onclick = () => {
-        activeView = "catalog";
-        urlValidatedOnlyFilter = !urlValidatedOnlyFilter;
-        const chk = document.getElementById("url-validated-only-filter");
-        if (chk) chk.checked = urlValidatedOnlyFilter;
-        renderAll();
-      };
       document.getElementById("btn-pill-mode").onclick = () => {
         pillMode = pillMode === "all" ? "any" : "all";
         renderAll();
@@ -1534,6 +1623,7 @@
                 ${inMeals ? `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button><button type="button" class="btn-ghost btn-sm" data-rm-meal="${esc(r.id)}" style="color:var(--danger);">Retirer repas</button>` : `<button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>`}
                 <button type="button" class="btn-ghost btn-sm" data-batch="${esc(r.id)}" title="Ajouter en double">×2</button>
                 <button type="button" class="btn-ghost btn-sm" data-cart="${esc(r.id)}">${(inMealsTab || inCookedTab) ? "Remettre en courses" : (inCart ? `✓ ${cart.items[r.id]}p` : "+ Courses")}</button>
+                <button type="button" class="btn-ghost btn-sm" data-week-toggle="${esc(r.id)}">${(weekState.ids || []).includes(r.id) ? "✓ Semaine" : "+ Semaine"}</button>
                 <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
                 <button type="button" class="btn-ghost btn-sm" data-del="${esc(r.id)}" style="color:var(--danger);">Suppr.</button>
               </div>
@@ -1555,6 +1645,18 @@
       grid.querySelectorAll("[data-rm-meal]").forEach(btn => { btn.onclick = () => removeFromMyMeals(btn.dataset.rmMeal); });
       grid.querySelectorAll("[data-batch]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.batch, 2); });
       grid.querySelectorAll("[data-cart]").forEach(btn => { btn.onclick = () => addToCart(btn.dataset.cart, 1); });
+      grid.querySelectorAll("[data-week-toggle]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.weekToggle;
+          const arr = Array.isArray(weekState.ids) ? [...weekState.ids] : [];
+          const idx = arr.indexOf(id);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(id);
+          weekState.ids = arr;
+          saveState();
+          renderAll();
+        };
+      });
       grid.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
       grid.querySelectorAll("[data-del]").forEach(btn => { btn.onclick = () => deleteRecipe(btn.dataset.del); });
     }
@@ -1630,7 +1732,13 @@
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <span class="sub">Envoie la sélection vers Courses, puis ajuste avec ×2 si besoin.</span>
-            <button type="button" class="btn btn-primary btn-sm" id="wk-to-cart">Envoyer la sélection en courses</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <select id="wk-add-select" aria-label="Ajouter une recette à la semaine" style="width:auto;max-width:240px;padding:6px 10px;font-size:0.82rem;">
+                <option value="">+ Ajouter une recette...</option>
+                ${recipes.filter(r => !(weekState.ids || []).includes(r.id)).map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join("")}
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="wk-to-cart">Envoyer la sélection en courses</button>
+            </div>
           </div>
 
           ${items.length ? items.map((r, idx) => {
@@ -1651,6 +1759,7 @@
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button type="button" class="btn-ghost btn-sm" data-cooked="${esc(r.id)}">Fait</button>
                   <button type="button" class="btn-ghost btn-sm" data-reroll="${idx}">Relancer</button>
+                  <button type="button" class="btn-ghost btn-sm" data-wk-rm="${esc(r.id)}" style="color:var(--danger);">Retirer</button>
                   <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
                 </div>
               </div>
@@ -1691,7 +1800,25 @@
         renderAll();
       };
       box.querySelectorAll("[data-cooked]").forEach(btn => { btn.onclick = () => markCooked(btn.dataset.cooked); });
+      const wkAddSel = document.getElementById("wk-add-select");
+      if (wkAddSel) {
+        wkAddSel.onchange = e => {
+          const id = e.target.value;
+          if (!id) return;
+          weekState.ids = [...new Set([...(weekState.ids || []), id])];
+          saveState();
+          renderAll();
+        };
+      }
       box.querySelectorAll("[data-reroll]").forEach(btn => { btn.onclick = () => rerollWeekSlot(Number(btn.dataset.reroll)); });
+      box.querySelectorAll("[data-wk-rm]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.wkRm;
+          weekState.ids = (weekState.ids || []).filter(x => x !== id);
+          saveState();
+          renderAll();
+        };
+      });
       box.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => openRecipeModal(btn.dataset.open); });
     }
 
@@ -1963,6 +2090,7 @@
           <button type="button" class="btn-ghost" id="m-batch">×2 Portions</button>
           <button type="button" class="btn-ghost" id="m-cooked">Marquer fait</button>
           ${cooked ? `<button type="button" class="btn-ghost" id="m-rm-cooked" style="color:var(--danger);">Retirer fait</button>` : ""}
+          <button type="button" class="btn-ghost" id="m-week">${(weekState.ids || []).includes(id) ? "Retirer de la semaine" : "+ Semaine"}</button>
           <button type="button" class="btn-ghost" id="m-fav">${r.favorite ? "Retirer favori" : "Favori ★"}</button>
           <button type="button" class="btn-ghost" id="m-del" style="color:var(--danger);">Supprimer</button>
         </div>
@@ -2017,6 +2145,16 @@
       document.getElementById("m-cooked").onclick = () => { markCooked(id); openRecipeModal(id); };
       const rmCookedBtn = document.getElementById("m-rm-cooked");
       if (rmCookedBtn) rmCookedBtn.onclick = () => { removeCookedHistory(id); openRecipeModal(id); };
+      document.getElementById("m-week").onclick = () => {
+        const arr = Array.isArray(weekState.ids) ? [...weekState.ids] : [];
+        const idx = arr.indexOf(id);
+        if (idx >= 0) arr.splice(idx, 1);
+        else arr.push(id);
+        weekState.ids = arr;
+        saveState();
+        renderAll();
+        openRecipeModal(id);
+      };
       document.getElementById("m-fav").onclick = () => { localState.favorites[id] = !r.favorite; mergeCatalog(); saveState(); renderAll(); openRecipeModal(id); };
       document.getElementById("m-del").onclick = () => deleteRecipe(id);
     }
