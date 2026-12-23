@@ -16,7 +16,7 @@ export function cleanSourceUrl(rawLine) {
   const mdMatch = s.match(/\[[^\]]*\]\((https?:\/\/[^)\s]+)/i);
   if (mdMatch) s = mdMatch[1];
 
-  s = s.replace(/^[<\[\(]+|[>\]\)]+$/g, "").trim();
+  s = s.replace(/^[<\[\(]+\vert{}[>\]\)]+$/g, "").trim();
 
   if (/^https?:\/\//i.test(s)) {
     try {
@@ -148,13 +148,14 @@ export function validateFrenchCompleteRecipe(recipe, ldLanguage = "") {
   return { ok: true, reason: null };
 }
 
-function mergeTags(existingTags, source) {
+function mergeTags(existingTags, source, urlValidated) {
   const set = new Set(
     (Array.isArray(existingTags) ? existingTags : [])
       .map((t) => String(t || "").trim().toLowerCase())
       .filter(Boolean)
   );
   if (source) set.add(source);
+  if (urlValidated) set.add("url-validee");
   return [...set];
 }
 
@@ -288,12 +289,14 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
       title,
       source,
       sourceUrl: url,
+      urlValidated: true,
+      validatedUrl: url,
       timeMin: total,
       servings,
       priceBxlMin: 4.5,
       priceBxlMax: 7.5,
       favorite: false,
-      tags: mergeTags([source], source),
+      tags: mergeTags([source], source, true),
       macros: { kcal, p, c, f },
       macrosEstimated: !(kcal || p || c || f),
       micros: { fibres: "—", fer: "—", potassium: "—" },
@@ -315,34 +318,29 @@ async function fetchRecipeFromUrl(url, timeoutMs = 15000) {
 }
 
 async function readSources() {
-  const raw = await fs.readFile(SOURCES_PATH, "utf8");
-  const lines = raw.split(/\r?\n/);
-  const urls = [];
-  const seen = new Set();
+  try {
+    const raw = await fs.readFile(SOURCES_PATH, "utf8");
+    const lines = raw.split(/\r?\n/);
+    const urls = [];
+    const seen = new Set();
 
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-    const cleaned = cleanSourceUrl(trimmed);
-    if (!cleaned || seen.has(cleaned)) continue;
-    seen.add(cleaned);
-    urls.push(cleaned);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const cleaned = cleanSourceUrl(trimmed);
+      if (!cleaned || seen.has(cleaned)) continue;
+      seen.add(cleaned);
+      urls.push(cleaned);
+    }
+    return urls;
+  } catch {
+    return [];
   }
-
-  return urls;
 }
 
-function isMalformedEntry(entry) {
-  if (!entry || typeof entry !== "object") return true;
-  if (entry.syncStatus === "needs_manual_paste") return true;
-  const hasIngredients = Array.isArray(entry.ingredients) && entry.ingredients.length >= 3;
-  const hasSteps = Array.isArray(entry.steps) && entry.steps.length >= 2;
-  return !hasIngredients || !hasSteps;
-}
-
-function sanitizeExistingEntry(entry) {
-  const cleanedUrl = entry.sourceUrl ? cleanSourceUrl(entry.sourceUrl) : "";
-  const next = { ...entry };
+function sanitizeExistingEntry(entry, sourceUrlSet) {
+  const cleanedUrl = entry?.sourceUrl ? cleanSourceUrl(entry.sourceUrl) : "";
+  const next = { ...(entry && typeof entry === "object" ? entry : {}) };
 
   if (cleanedUrl) {
     next.sourceUrl = cleanedUrl;
@@ -351,8 +349,14 @@ function sanitizeExistingEntry(entry) {
     }
   }
 
+  const inSources = Boolean(cleanedUrl && sourceUrlSet.has(cleanedUrl));
+  const check = validateFrenchCompleteRecipe(next, next.inLanguage || "fr");
+  const isValidated = Boolean(inSources && check.ok);
+
   next.source = detectSource(next);
-  next.tags = mergeTags(next.tags, next.source);
+  next.urlValidated = isValidated;
+  next.validatedUrl = isValidated ? cleanedUrl : "";
+  next.tags = mergeTags(next.tags, next.source, isValidated);
 
   if (Array.isArray(next.steps)) {
     next.steps = next.steps.flatMap((s) => stripHtmlToLines(s));
@@ -366,6 +370,7 @@ function sanitizeExistingEntry(entry) {
 
 async function main() {
   const urls = await readSources();
+  const sourceUrlSet = new Set(urls);
 
   let existing = [];
   try {
@@ -376,19 +381,19 @@ async function main() {
     existing = [];
   }
 
-  const cleanedExisting = [];
+  const merged = [];
   const seenIds = new Set();
   const seenUrls = new Set();
 
   for (const item of existing) {
-    const sanitized = sanitizeExistingEntry(item);
-    if (isMalformedEntry(sanitized)) continue;
+    const sanitized = sanitizeExistingEntry(item, sourceUrlSet);
+    if (!sanitized.id) continue;
     if (seenIds.has(sanitized.id)) continue;
     if (sanitized.sourceUrl && seenUrls.has(sanitized.sourceUrl)) continue;
 
     seenIds.add(sanitized.id);
     if (sanitized.sourceUrl) seenUrls.add(sanitized.sourceUrl);
-    cleanedExisting.push(sanitized);
+    merged.push(sanitized);
   }
 
   const manualFailures = [];
@@ -402,7 +407,7 @@ async function main() {
       const recipe = await fetchRecipeFromUrl(url);
       if (seenIds.has(recipe.id)) continue;
 
-      cleanedExisting.push(recipe);
+      merged.push(recipe);
       seenIds.add(recipe.id);
       seenUrls.add(url);
       addedCount += 1;
@@ -414,14 +419,15 @@ async function main() {
     }
   }
 
-  await fs.writeFile(RECIPES_PATH, `${JSON.stringify(cleanedExisting, null, 2)}\n`, "utf8");
+  await fs.writeFile(RECIPES_PATH, `${JSON.stringify(merged, null, 2)}\n`, "utf8");
 
   if (manualFailures.length > 0) {
     await fs.writeFile(MANUAL_LOG_PATH, `${manualFailures.join("\n")}\n`, "utf8");
   }
 
+  const validatedCount = merged.filter((r) => r.urlValidated).length;
   console.log(
-    `Done. Total recipes: ${cleanedExisting.length} (added: ${addedCount}, failed: ${manualFailures.length})`
+    `Done. Total: ${merged.length} (URL validées: ${validatedCount}, ajoutées: ${addedCount}, échecs: ${manualFailures.length})`
   );
 }
 
