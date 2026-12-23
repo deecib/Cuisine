@@ -88,8 +88,10 @@ function estimateBxlPrice(recipe) {
 
 export function normalizeRecipe(raw) {
   const safeRaw = raw && typeof raw === "object" ? raw : {};
-  const url = String(safeRaw.sourceUrl || safeRaw.url || "").toLowerCase();
+  const rawUrl = String(safeRaw.sourceUrl || safeRaw.url || "").trim();
+  const url = rawUrl.toLowerCase();
   const source = detectSourceFromRaw(safeRaw, url);
+  const urlValidated = Boolean(safeRaw.urlValidated);
 
   const tagsSet = new Set(
     (Array.isArray(safeRaw.tags) ? safeRaw.tags : [])
@@ -97,6 +99,7 @@ export function normalizeRecipe(raw) {
       .filter(Boolean)
   );
   tagsSet.add(source);
+  if (urlValidated) tagsSet.add("url-validee");
 
   const rawTime = Number(safeRaw.timeMin);
   const timeMin = Number.isFinite(rawTime) && rawTime > 0
@@ -131,6 +134,8 @@ export function normalizeRecipe(raw) {
   return {
     ...safeRaw,
     source,
+    urlValidated,
+    validatedUrl: urlValidated ? String(safeRaw.validatedUrl || rawUrl) : "",
     tags: [...tagsSet],
     timeMin,
     servings,
