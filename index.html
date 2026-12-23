@@ -544,11 +544,17 @@
     }
 
     function resolveSourceKey(r) {
-      if (r?.source && SOURCES[r.source]) return r.source;
       const u = String(r?.sourceUrl || "").toLowerCase();
       if (u.includes("mangermaison")) return "mangermaison";
       if (u.includes("bbcgoodfood")) return "bbcgoodfood";
-      if (u.includes("hellofresh") || r?.syncStatus) return "hellofresh";
+      if (u.includes("hellofresh")) return "hellofresh";
+      if (u.includes("marmiton")) return "marmiton";
+      if (u.includes("750g")) return "750g";
+      if (u.includes("cuisineaz")) return "cuisineaz";
+      if (u.includes("delhaize")) return "delhaize";
+      if (u.includes("colruyt")) return "colruyt";
+      if (r?.source && SOURCES[r.source]) return r.source;
+      if (r?.syncStatus) return "hellofresh";
       return "perso";
     }
 
