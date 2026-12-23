@@ -262,7 +262,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      position: relative; z-index: 101;
+      position: relative; z-101;
       background: #fff; border-radius: 20px; max-width: 640px; width: 100%; padding: 18px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); max-height: 90vh; overflow-y: auto;
     }
@@ -431,6 +431,8 @@
       ["cooked", "Déjà faits"],
       ["season", "De saison"],
       ["fav", "Favorites ★"],
+      ["petit_dejeuner", "Petit déjeuner"],
+      ["dessert", "Dessert"],
       ["high_protein", "Riche en protéines"],
       ["boeuf", "Bœuf"],
       ["poulet", "Poulet"],
@@ -448,6 +450,8 @@
     ];
 
     const ENVIES = [
+      ["petit_dejeuner", "Petit déjeuner"],
+      ["dessert", "Dessert"],
       ["masse", "Prise de masse"],
       ["seche", "Sèche"],
       ["rapide", "Facile & rapide"],
@@ -500,6 +504,8 @@
     ];
 
     const FOOD_PATTERNS = {
+      petit_dejeuner: /\b(petit[- ]déjeuner|petit[- ]dejeuner|breakfast|porridge|granola|pancake|pancakes|gaufre|gaufres|brioche|tartine|tartines|avoine|flocons|muesli|overnight|bowl)\b/i,
+      dessert: /\b(dessert|gâteau|gateau|tarte|mousse|fondant|crumble|compote|flan|crème dessert|creme dessert|tiramisu|brownie|cookie|cookies|glace|sorbet|chocolat)\b/i,
       poisson: /\b(saumon|cabillaud|thon|crevette|crevettes|colin|morue|maquereau|sardine|truite|moules|calamar|poisson|fruits de mer)\b/i,
       porc: /\b(porc|filet mignon|travers|jambon|lardons|bacon|chorizo|saucisse)\b/i,
       epice: /\b(piment|harissa|sriracha|cayenne|jalapeno|jalapeño|curry fort|chili|tabasco|épicé|epice)\b/i,
@@ -822,6 +828,8 @@
 
     function matchesFood(r, key) {
       const tags = (r.tags || []).map(t => String(t).toLowerCase());
+      if (key === "petit_dejeuner" && (tags.includes("petit_dejeuner") || tags.includes("petit-dejeuner") || tags.includes("breakfast"))) return true;
+      if (key === "dessert" && (tags.includes("dessert") || tags.includes("desserts"))) return true;
       if (key === "oeufs_fromage" && (tags.includes("oeufs") || tags.includes("fromage") || tags.includes("oeufs_fromage"))) return true;
       if (tags.includes(key)) return true;
       const hay = `${r.title || ""} ${(r.ingredients || []).join(" ")}`;
@@ -841,6 +849,8 @@
 
     function getFamilyKey(r) {
       const tags = new Set((r.tags || []).map(t => String(t).toLowerCase()));
+      if (tags.has("dessert") || tags.has("desserts")) return "dessert";
+      if (tags.has("petit_dejeuner") || tags.has("petit-dejeuner") || tags.has("breakfast")) return "petit_dejeuner";
       if (tags.has("poulet") || /\bpoulet|dinde\b/i.test(r.title || "")) return "poulet";
       if (tags.has("boeuf") || /\bbœuf|boeuf|steak|haché\b/i.test(r.title || "")) return "boeuf";
       if (matchesFood(r, "poisson")) return "poisson";
@@ -1856,7 +1866,7 @@
           <div class="field"><label>Glucides (g)</label><input type="number" name="c" value="55" required /></div>
           <div class="field"><label>Lipides (g)</label><input type="number" name="f" value="18" required /></div>
           <div class="field full"><label>URL source (optionnel)</label><input type="url" name="sourceUrl" placeholder="https://..." /></div>
-          <div class="field full"><label>Tags</label><input name="tags" placeholder="poulet, masse, rapide" /></div>
+          <div class="field full"><label>Tags</label><input name="tags" placeholder="petit_dejeuner, dessert, poulet, masse, rapide" /></div>
           <div class="field full"><label>Ingrédients (1 / ligne)</label><textarea name="ingredients"></textarea></div>
           <div class="field full"><label>Étapes (1 / ligne)</label><textarea name="steps"></textarea></div>
         </div><button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">Enregistrer</button></form>
@@ -1975,7 +1985,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=11").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=12").catch(() => {});
       });
     }
   </script>
