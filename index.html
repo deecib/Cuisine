@@ -244,22 +244,86 @@
     .est-note { font-size: 0.68rem; font-style: italic; color: var(--muted); }
     .price-tag { font-size: 0.82rem; font-weight: 800; color: var(--accent-dark); }
     .rcp-actions { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .week-box { display: flex; flex-direction: column; gap: 12px; }
-    .week-controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
+
+    /* Vue Semaine épurée */
+    .week-box { display: flex; flex-direction: column; gap: 10px; }
+    .week-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
-    .week-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1; }
+    @media (min-width: 640px) {
+      .week-kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .week-kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .week-kpi strong { display: block; font-size: 0.98rem; color: var(--accent-dark); }
+    .week-kpi span { font-size: 0.74rem; color: var(--muted); }
+    .week-action-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .week-action-bar .btn { flex: 1 1 160px; }
+    details.week-config {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+    details.week-config > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.84rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    details.week-config > summary::-webkit-details-marker { display: none; }
+    .week-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
+      margin-top: 10px;
+    }
+    .week-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1; margin-top: 4px; }
     .tag-check {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
       border-radius: 999px; border: 1px solid var(--border); background: #fff;
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; user-select: none;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; user-select: none;
     }
     .tag-check input { width: auto; margin: 0; accent-color: var(--accent); }
     .week-slot {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      display: flex; flex-direction: column; gap: 8px;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
     }
+    .week-slot-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .week-slot-idx {
+      font-size: 0.72rem; font-weight: 800; color: var(--accent-dark);
+      background: var(--accent-soft); padding: 2px 8px; border-radius: 999px;
+    }
+    .week-slot-title { font-weight: 800; font-size: 0.96rem; line-height: 1.25; }
+    .week-slot-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .week-slot-actions {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    }
+    .week-add-row {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+      padding-top: 2px;
+    }
+    .week-add-row select { flex: 1 1 200px; min-width: 0; padding: 7px 10px; font-size: 0.82rem; }
+
     .cart-panel { display: flex; flex-direction: column; gap: 14px; }
     .cart-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
@@ -624,9 +688,17 @@
       oeufs_fromage: /\b(œuf|oeuf|oeufs|omelette|shakshuka|feta|mozzarella|parmesan|cheddar|comté|comte|chèvre|chevre|ricotta|fromage)\b/i
     };
 
-    const CONTEXT_KEYS = ["catalog", "cooked", "fav", "meals", "week", "cart"];
-
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function cleanDisplayTitle(title, sourceKey) {
+      let t = String(title || "").trim();
+      const srcName = SOURCES[sourceKey]?.name;
+      if (srcName) {
+        const escaped = srcName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        t = t.replace(new RegExp(`\\s*\\(${escaped}\\)\\s*$`, "i"), "").trim();
+      }
+      return t || String(title || "");
+    }
 
     function renderStepHtml(step) {
       const raw = String(step ?? "");
@@ -721,12 +793,13 @@
       ids: rawWeek.ids || []
     };
     let weekFallbackNotice = false;
+    let weekConfigOpen = false;
 
     let recipes = [];
     let activeView = "catalog";
     let activeSection = "all"; // "all" | "my_meals" | "cooked" | "fav"
-    const tabsByContext = Object.fromEntries(CONTEXT_KEYS.map(k => [k, new Set(["all"])]));
-    const drawerOpenByContext = Object.fromEntries(CONTEXT_KEYS.map(k => [k, false]));
+    let activeTabs = new Set(["all"]);
+    let typeDrawerOpen = false;
     let pillMode = "all";
     let searchQuery = "";
     let sourceFilter = "ALL";
@@ -741,26 +814,8 @@
     let detailedOnlyFilter = false;
     let sortMode = "default";
 
-    function getActiveContextKey() {
-      if (activeView === "week") return "week";
-      if (activeView === "cart") return "cart";
-      if (activeSection === "cooked") return "cooked";
-      if (activeSection === "fav") return "fav";
-      if (activeSection === "my_meals") return "meals";
-      return "catalog";
-    }
-
-    function getCurrentTabs() {
-      const ctx = getActiveContextKey();
-      return tabsByContext[ctx] || tabsByContext.catalog;
-    }
-
-    function matchesTabsSet(r, tabsSet) {
-      const filterTabs = [...(tabsSet || ["all"])].filter(t => t !== "all");
-      if (!filterTabs.length) return true;
-      return pillMode === "all"
-        ? filterTabs.every(t => matchesSingleTab(r, t))
-        : filterTabs.some(t => matchesSingleTab(r, t));
+    function canShowTypeDrawer() {
+      return activeView === "catalog" && activeSection === "all";
     }
 
     const REGION_PATTERNS = {
@@ -1184,19 +1239,6 @@
       });
     }
 
-    function getContextPool(ctx) {
-      if (ctx === "cooked") return recipes.filter(r => isAlreadyCooked(r.id));
-      if (ctx === "fav") return recipes.filter(r => Boolean(r.favorite));
-      if (ctx === "meals") return recipes.filter(r => isInMyMeals(r.id));
-      if (ctx === "week") return (weekState.ids || []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
-      if (ctx === "cart") {
-        return Object.keys(cart.items || {})
-          .map(id => recipes.find(r => r.id === id))
-          .filter(Boolean);
-      }
-      return recipes;
-    }
-
     function getSectionPool() {
       if (activeSection === "my_meals") return recipes.filter(r => isInMyMeals(r.id));
       if (activeSection === "cooked") return recipes.filter(r => isAlreadyCooked(r.id));
@@ -1204,13 +1246,13 @@
       return recipes;
     }
 
-    function getBasePoolForFacet(skipFacet, tabsOverride = null) {
+    function getBasePoolForFacet(skipFacet) {
       const q = searchQuery.trim().toLowerCase();
-      const tabsSet = tabsOverride ?? getCurrentTabs();
-      const filterTabs = [...tabsSet].filter(t => t !== "all");
+      const applyTabs = canShowTypeDrawer() && skipFacet !== "tabs";
+      const filterTabs = applyTabs ? [...activeTabs].filter(t => t !== "all") : [];
       const basePool = getSectionPool();
       return basePool.filter(r => {
-        if (skipFacet !== "tabs" && filterTabs.length) {
+        if (filterTabs.length) {
           const ok = pillMode === "all"
             ? filterTabs.every(t => matchesSingleTab(r, t))
             : filterTabs.some(t => matchesSingleTab(r, t));
@@ -1251,7 +1293,6 @@
     }
 
     function updateDrawerSummary() {
-      const curTabs = getCurrentTabs();
       const activeCount = [
         sourceFilter !== "ALL",
         typeFilter !== "ALL",
@@ -1269,7 +1310,8 @@
       const lbl = document.getElementById("drawer-summary-label");
       if (lbl) lbl.textContent = activeCount ? `Filtres, garde-manger & tri (${activeCount})` : "Filtres, garde-manger & tri";
       const resetBtn = document.getElementById("btn-reset-filters");
-      const hasAny = activeCount > 0 || Boolean(searchQuery.trim()) || !(curTabs.size === 1 && curTabs.has("all"));
+      const hasTabs = canShowTypeDrawer() && !(activeTabs.size === 1 && activeTabs.has("all"));
+      const hasAny = activeCount > 0 || Boolean(searchQuery.trim()) || hasTabs;
       if (resetBtn) resetBtn.style.display = hasAny ? "" : "none";
     }
 
@@ -1468,36 +1510,24 @@
       });
     }
 
-    function renderScopedTypeDrawer(ctx, containerId, onAfterChange) {
-      const host = document.getElementById(containerId);
+    function renderTypeDrawer() {
+      const host = document.getElementById("scoped-type-drawer-catalog");
       if (!host) return;
 
-      const pool = getContextPool(ctx);
-      if (!pool.length && ctx !== "catalog") {
+      if (!canShowTypeDrawer()) {
         host.innerHTML = "";
         return;
       }
 
-      const selectedSet = tabsByContext[ctx] || tabsByContext.catalog;
-      const selected = [...selectedSet].filter(t => t !== "all");
-      const isOpen = Boolean(drawerOpenByContext[ctx]);
-
-      const prefix = {
-        catalog: "Type de recette",
-        cooked: "Type · Déjà faits",
-        fav: "Type · Favorites",
-        meals: "Type · Mes repas",
-        week: "Type · Semaine",
-        cart: "Type · Courses"
-      }[ctx] || "Type de recette";
-
+      const pool = getBasePoolForFacet("tabs");
+      const selected = [...activeTabs].filter(t => t !== "all");
       const activeLabels = TABS
-        .filter(([k]) => k !== "all" && selectedSet.has(k))
+        .filter(([k]) => k !== "all" && activeTabs.has(k))
         .map(([, label]) => label);
 
       const summaryText = activeLabels.length
-        ? `${prefix} (${activeLabels.join(", ")})`
-        : prefix;
+        ? `Type de recette (${activeLabels.join(", ")})`
+        : "Type de recette";
 
       const pillsHtml = TABS.map(([k, label]) => {
         let count = 0;
@@ -1510,13 +1540,13 @@
           const probe = selected.includes(k) ? selected : [...selected, k];
           count = pool.filter(r => probe.some(t => matchesSingleTab(r, t))).length;
         }
-        const isActive = selectedSet.has(k);
+        const isActive = activeTabs.has(k);
         const isZero = k !== "all" && count === 0;
         return `<button type="button" class="tab ${isActive ? "active" : ""} ${isZero ? "zero" : ""}" data-tab="${k}">${esc(label)} (${count})</button>`;
       }).join("");
 
       host.innerHTML = `
-        <details class="type-drawer" data-ctx="${ctx}" ${isOpen ? "open" : ""}>
+        <details class="type-drawer" ${typeDrawerOpen ? "open" : ""}>
           <summary>
             <span>${esc(summaryText)}</span>
             <span style="font-size:0.78rem;color:var(--muted);">▾</span>
@@ -1530,13 +1560,13 @@
 
       const detailsEl = host.querySelector("details.type-drawer");
       detailsEl.addEventListener("toggle", () => {
-        drawerOpenByContext[ctx] = detailsEl.open;
+        typeDrawerOpen = detailsEl.open;
       });
 
       host.querySelectorAll("[data-tab]").forEach(btn => {
         btn.onclick = () => {
           const k = btn.dataset.tab;
-          const next = new Set(tabsByContext[ctx] || ["all"]);
+          const next = new Set(activeTabs);
           if (k === "all") {
             next.clear();
             next.add("all");
@@ -1546,14 +1576,14 @@
             else next.add(k);
             if (!next.size) next.add("all");
           }
-          tabsByContext[ctx] = next;
-          onAfterChange();
+          activeTabs = next;
+          renderGrid();
         };
       });
 
       host.querySelector("[data-mode-toggle]")?.addEventListener("click", () => {
         pillMode = pillMode === "all" ? "any" : "all";
-        onAfterChange();
+        renderGrid();
       });
     }
 
@@ -1663,14 +1693,13 @@
     function renderGrid() {
       syncDynamicSourceFilter();
       renderMainNav();
-      const ctx = getActiveContextKey();
-      renderScopedTypeDrawer(ctx, "scoped-type-drawer-catalog", () => renderGrid());
+      renderTypeDrawer();
       renderPantryBar();
       updateDrawerSummary();
       const grid = document.getElementById("recipes-grid");
       const list = getFilteredRecipes();
       if (!list.length) {
-        const extra = getCurrentTabs().has("season") && !hasAnySeasonData()
+        const extra = canShowTypeDrawer() && activeTabs.has("season") && !hasAnySeasonData()
           ? " (aucun champ « seasons » n'est renseigné dans recipes.json)"
           : activeSection === "my_meals"
             ? " (confirme une recette dans Courses pour l'ajouter ici)"
@@ -1681,6 +1710,8 @@
         return;
       }
       grid.innerHTML = list.map(r => {
+        const srcKey = resolveSourceKey(r);
+        const displayTitle = cleanDisplayTitle(r.title, srcKey);
         const baseServ = Math.max(1, Number(r.servings) || 2);
         const cartPortions = Number(cart.items[r.id]) || 0;
         const inCart = cartPortions > 0;
@@ -1700,11 +1731,11 @@
               <div class="rcp-head">
                 <div>
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                    ${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}
+                    ${renderSourceBadge(srcKey)}${renderNutriBadge(r)}
                     ${urlOk ? `<span class="chip chip-url-ok" title="Recette complète validée par URL">✓ URL</span>` : ""}
                     ${detailed ? `<span class="chip chip-detail">HF détaillé</span>` : ""}
                   </div>
-                  <div class="rcp-title" style="margin-top:6px;">${esc(r.title)}</div>
+                  <div class="rcp-title" style="margin-top:6px;">${esc(displayTitle)}</div>
                 </div>
                 <button type="button" class="fav-btn ${r.favorite?"on":""}" data-fav="${esc(r.id)}" title="${r.favorite ? "Retirer des favoris" : "Ajouter aux favoris"}">${r.favorite ? "★" : "☆"}</button>
               </div>
@@ -1716,10 +1747,10 @@
                 ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
               </div>
               <div class="macro-bar" style="margin-top:10px;">
-                <div><strong>${macros.kcal}</strong>kcal${macros.estimated ? ` <span class="est-note">~est.</span>` : ""}</div>
-                <div><strong>${macros.p} g</strong>Prot.</div>
-                <div><strong>${macros.c} g</strong>Gluc.</div>
-                <div><strong>${macros.f} g</strong>Lip.</div>
+                <div><strong>${macros.kcal || "—"}</strong>kcal${macros.estimated && macros.kcal ? ` <span class="est-note">~est.</span>` : ""}</div>
+                <div><strong>${macros.p ? `${macros.p} g` : "—"}</strong>Prot.</div>
+                <div><strong>${macros.c ? `${macros.c} g` : "—"}</strong>Gluc.</div>
+                <div><strong>${macros.f ? `${macros.f} g` : "—"}</strong>Lip.</div>
               </div>
             </div>
             <div class="rcp-actions">
@@ -1750,122 +1781,146 @@
     function renderWeek() {
       renderMainNav();
       const box = document.getElementById("week-view");
-      const allItems = (weekState.ids || []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
-      const weekTabs = tabsByContext.week || new Set(["all"]);
-      const items = allItems.filter(r => matchesTabsSet(r, weekTabs));
+      const items = (weekState.ids || []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
 
-      const minB = allItems.reduce((s, r) => s + (Number(r.priceBxlMin) || 0), 0);
-      const maxB = allItems.reduce((s, r) => s + (Number(r.priceBxlMax) || 0), 0);
-      const avgKcal = allItems.length ? Math.round(allItems.reduce((s, r) => s + (Number(getDisplayMacros(r).kcal) || 0), 0) / allItems.length) : 0;
-      const avgProt = allItems.length ? Math.round(allItems.reduce((s, r) => s + (Number(getDisplayMacros(r).p) || 0), 0) / allItems.length) : 0;
-      const nutriSummary = allItems.length
-        ? [...allItems.reduce((m, r) => { const g = computeNutriScore(r); m.set(g, (m.get(g) || 0) + 1); return m; }, new Map())]
+      const minB = items.reduce((s, r) => s + (Number(r.priceBxlMin) || 0), 0);
+      const maxB = items.reduce((s, r) => s + (Number(r.priceBxlMax) || 0), 0);
+      const kcalItems = items.map(r => Number(getDisplayMacros(r).kcal) || 0).filter(v => v > 0);
+      const protItems = items.map(r => Number(getDisplayMacros(r).p) || 0).filter(v => v > 0);
+      const avgKcal = kcalItems.length ? Math.round(kcalItems.reduce((a, b) => a + b, 0) / kcalItems.length) : 0;
+      const avgProt = protItems.length ? Math.round(protItems.reduce((a, b) => a + b, 0) / protItems.length) : 0;
+      const nutriSummary = items.length
+        ? [...items.reduce((m, r) => { const g = computeNutriScore(r); m.set(g, (m.get(g) || 0) + 1); return m; }, new Map())]
             .sort((a, b) => nutriRank(a[0]) - nutriRank(b[0]))
             .map(([g, n]) => `${g}×${n}`).join(" · ")
         : "—";
       const selectedTags = weekState.tags || [];
+      const configSummary = [
+        `${weekState.count} plats`,
+        `≤ ${weekState.maxPrice ?? 12} €`,
+        weekState.maxTime > 0 ? `≤ ${weekState.maxTime} min` : null,
+        selectedTags.length ? `${selectedTags.length} envie(s)` : null,
+        weekState.seasonOnly ? currentSeason : null
+      ].filter(Boolean).join(" · ");
 
       box.innerHTML = `
         <div class="week-box">
-          <div id="scoped-type-drawer-week"></div>
-          <div class="cart-summary">
-            <div class="stat-box"><strong>~${minB.toFixed(2)}–${maxB.toFixed(2)} €</strong><span>Budget estimé</span></div>
-            <div class="stat-box"><strong>${avgKcal} kcal</strong><span>Moyenne / plat</span></div>
-            <div class="stat-box"><strong>${avgProt} g</strong><span>Protéines moy.</span></div>
-            <div class="stat-box"><strong>${esc(nutriSummary)}</strong><span>Nutri-Score</span></div>
+          <div class="week-kpi-strip">
+            <div class="week-kpi"><strong>~${minB.toFixed(2)}–${maxB.toFixed(2)} €</strong><span>Budget</span></div>
+            <div class="week-kpi"><strong>${avgKcal ? `${avgKcal} kcal` : "—"}</strong><span>Moy. / plat</span></div>
+            <div class="week-kpi"><strong>${avgProt ? `${avgProt} g` : "—"}</strong><span>Prot. moy.</span></div>
+            <div class="week-kpi"><strong>${esc(nutriSummary)}</strong><span>Nutri</span></div>
           </div>
 
-          <div class="week-controls">
-            <div class="field">
-              <label>Nombre de plats</label>
-              <select id="wk-count">
-                ${[3,4,5,6,7].map(n => `<option value="${n}" ${Number(weekState.count)===n?"selected":""}>${n} plats</option>`).join("")}
-              </select>
-            </div>
-            <div class="field">
-              <label>Logique envies</label>
-              <select id="wk-tag-mode">
-                <option value="all" ${weekState.tagMode==="all"?"selected":""}>Toutes cochées (ET)</option>
-                <option value="any" ${weekState.tagMode==="any"?"selected":""}>Au moins une (OU)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Prix max / plat BXL (€)</label>
-              <input type="number" step="0.5" id="wk-price" value="${esc(weekState.maxPrice ?? 12)}" />
-            </div>
-            <div class="field">
-              <label>Temps max (min)</label>
-              <select id="wk-time">
-                ${[[0,"Tous"],[15,"≤ 15 min"],[25,"≤ 25 min"],[40,"≤ 40 min"]].map(([v,l]) => `<option value="${v}" ${Number(weekState.maxTime)===v?"selected":""}>${l}</option>`).join("")}
-              </select>
-            </div>
-            <div class="field" style="justify-content:flex-end;">
-              <button type="button" class="btn btn-primary" id="wk-gen">Proposer ma semaine</button>
-            </div>
-            <div class="week-tags" role="group" aria-label="Envies de la semaine">
-              ${ENVIES.map(([k, lbl]) => `
+          <div class="week-action-bar">
+            <button type="button" class="btn btn-primary" id="wk-gen">Proposer ma semaine</button>
+            <button type="button" class="btn btn-ghost" id="wk-to-cart" style="border-color:var(--accent);color:var(--accent-dark);font-weight:800;">Envoyer en courses (${items.length})</button>
+          </div>
+
+          <details class="week-config" ${weekConfigOpen ? "open" : ""}>
+            <summary>
+              <span>Réglages · ${esc(configSummary)}</span>
+              <span style="font-size:0.78rem;color:var(--muted);">▾</span>
+            </summary>
+            <div class="week-controls">
+              <div class="field">
+                <label>Nombre de plats</label>
+                <select id="wk-count">
+                  ${[3,4,5,6,7].map(n => `<option value="${n}" ${Number(weekState.count)===n?"selected":""}>${n} plats</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label>Logique envies</label>
+                <select id="wk-tag-mode">
+                  <option value="all" ${weekState.tagMode==="all"?"selected":""}>Toutes cochées (ET)</option>
+                  <option value="any" ${weekState.tagMode==="any"?"selected":""}>Au moins une (OU)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Prix max / plat (€)</label>
+                <input type="number" step="0.5" id="wk-price" value="${esc(weekState.maxPrice ?? 12)}" />
+              </div>
+              <div class="field">
+                <label>Temps max (min)</label>
+                <select id="wk-time">
+                  ${[[0,"Tous"],[15,"≤ 15 min"],[25,"≤ 25 min"],[40,"≤ 40 min"]].map(([v,l]) => `<option value="${v}" ${Number(weekState.maxTime)===v?"selected":""}>${l}</option>`).join("")}
+                </select>
+              </div>
+              <div class="week-tags" role="group" aria-label="Envies de la semaine">
+                ${ENVIES.map(([k, lbl]) => `
+                  <label class="tag-check">
+                    <input type="checkbox" data-wk-tag="${k}" ${selectedTags.includes(k) ? "checked" : ""} />
+                    <span>${esc(lbl)}</span>
+                  </label>
+                `).join("")}
                 <label class="tag-check">
-                  <input type="checkbox" data-wk-tag="${k}" ${selectedTags.includes(k) ? "checked" : ""} />
-                  <span>${esc(lbl)}</span>
+                  <input type="checkbox" id="wk-season-only" ${weekState.seasonOnly ? "checked" : ""} />
+                  <span>Saison (${esc(currentSeason)})</span>
                 </label>
-              `).join("")}
-              <label class="tag-check">
-                <input type="checkbox" id="wk-season-only" ${weekState.seasonOnly ? "checked" : ""} />
-                <span>Saison (${esc(currentSeason)})</span>
-              </label>
-              <button type="button" class="btn-ghost btn-sm" id="wk-clear-tags">Tout décocher</button>
+                <button type="button" class="btn-ghost btn-sm" id="wk-clear-tags">Tout décocher</button>
+              </div>
             </div>
-          </div>
+          </details>
 
-          ${weekFallbackNotice ? `<div class="warn-box">Aucune recette ne combinait exactement ces envies et contraintes : proposition complétée avec anti-doublon sur le reste du catalogue.</div>` : ""}
+          ${weekFallbackNotice ? `<div class="warn-box">Aucune recette ne combinait exactement ces envies : sélection complétée sans doublon.</div>` : ""}
 
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <span class="sub">Envoie la sélection vers Courses, puis ajuste avec ×2 si besoin.</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <select id="wk-add-select" aria-label="Ajouter une recette à la semaine" style="width:auto;max-width:240px;padding:6px 10px;font-size:0.82rem;">
-                <option value="">+ Ajouter une recette...</option>
-                ${recipes.filter(r => !(weekState.ids || []).includes(r.id)).map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join("")}
-              </select>
-              <button type="button" class="btn btn-primary btn-sm" id="wk-to-cart">Envoyer la sélection en courses</button>
-            </div>
-          </div>
-
-          ${items.length ? items.map(r => {
-            const idx = (weekState.ids || []).indexOf(r.id);
+          ${items.length ? items.map((r, idx) => {
+            const srcKey = resolveSourceKey(r);
+            const displayTitle = cleanDisplayTitle(r.title, srcKey);
             const cooked = isAlreadyCooked(r.id);
             const histLabel = formatLastCooked(r.id);
             const m = getDisplayMacros(r);
+            const kcalTxt = m.kcal ? `${m.kcal} kcal` : "— kcal";
+            const protTxt = m.p ? `${m.p} g P` : "— P";
             return `
               <div class="week-slot">
-                <div>
-                  ${renderSourceBadge(resolveSourceKey(r))} ${renderNutriBadge(r)}
-                  ${isUrlValidated(r) ? `<span class="chip chip-url-ok" style="margin-left:4px;">✓ URL</span>` : ""}
-                  <strong style="margin-left:6px;">${esc(r.title)}</strong>
-                  <div class="meta-row" style="margin-top:4px;">
-                    <span>⏱ ${r.timeMin} min</span>${renderDifficulty(r)}<span>${m.kcal} kcal</span><span>${m.p} g prot.</span>
-                    <span>${formatPriceRange(r)}</span>
+                <div class="week-slot-top">
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <span class="week-slot-idx">Repas ${idx + 1}</span>
+                    ${renderSourceBadge(srcKey)}
+                    ${renderNutriBadge(r)}
+                    ${isUrlValidated(r) ? `<span class="chip chip-url-ok">✓ URL</span>` : ""}
                     ${histLabel ? `<span class="chip chip-hist">${esc(histLabel)}</span>` : ""}
                   </div>
+                  <span class="price-tag">${formatPriceRange(r)}</span>
                 </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <div class="week-slot-title">${esc(displayTitle)}</div>
+                <div class="week-slot-meta">
+                  <span>⏱ ${r.timeMin ?? "—"} min</span>
+                  <span>·</span>
+                  ${renderDifficulty(r)}
+                  <span>·</span>
+                  <span>${kcalTxt}</span>
+                  <span>·</span>
+                  <span>${protTxt}</span>
+                </div>
+                <div class="week-slot-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-open="${esc(r.id)}">Voir</button>
                   <button type="button" class="btn-ghost btn-sm ${cooked ? "is-done" : ""}" data-cooked="${esc(r.id)}">${cooked ? "✓ Fait (annuler)" : "Fait"}</button>
                   <button type="button" class="btn-ghost btn-sm" data-reroll="${idx}">Relancer</button>
                   <button type="button" class="btn-ghost btn-sm" data-wk-rm="${esc(r.id)}" style="color:var(--danger);">Retirer</button>
-                  <button type="button" class="btn-ghost btn-sm" data-open="${esc(r.id)}">Voir</button>
                 </div>
               </div>
             `;
-          }).join("") : `<div class="empty">${allItems.length ? "Aucune recette de la semaine ne correspond à ce type." : "Clique sur « Proposer ma semaine » pour générer une sélection."}</div>`}
+          }).join("") : `<div class="empty">Clique sur « Proposer ma semaine » pour générer une sélection.</div>`}
+
+          <div class="week-add-row">
+            <select id="wk-add-select" aria-label="Ajouter une recette à la semaine">
+              <option value="">+ Ajouter une recette à la semaine...</option>
+              ${recipes.filter(r => !(weekState.ids || []).includes(r.id)).map(r => `<option value="${esc(r.id)}">${esc(cleanDisplayTitle(r.title, resolveSourceKey(r)))}</option>`).join("")}
+            </select>
+          </div>
         </div>
       `;
 
-      renderScopedTypeDrawer("week", "scoped-type-drawer-week", () => renderWeek());
+      const cfgEl = box.querySelector("details.week-config");
+      cfgEl?.addEventListener("toggle", () => { weekConfigOpen = cfgEl.open; });
 
-      document.getElementById("wk-count").onchange = e => { weekState.count = Number(e.target.value); saveState(); };
+      document.getElementById("wk-count").onchange = e => { weekState.count = Number(e.target.value); saveState(); renderWeek(); };
       document.getElementById("wk-tag-mode").onchange = e => { weekState.tagMode = e.target.value === "any" ? "any" : "all"; saveState(); };
-      document.getElementById("wk-price").onchange = e => { weekState.maxPrice = Number(e.target.value) || 99; saveState(); };
-      document.getElementById("wk-time").onchange = e => { weekState.maxTime = Number(e.target.value) || 0; saveState(); };
-      document.getElementById("wk-season-only").onchange = e => { weekState.seasonOnly = e.target.checked; saveState(); };
+      document.getElementById("wk-price").onchange = e => { weekState.maxPrice = Number(e.target.value) || 99; saveState(); renderWeek(); };
+      document.getElementById("wk-time").onchange = e => { weekState.maxTime = Number(e.target.value) || 0; saveState(); renderWeek(); };
+      document.getElementById("wk-season-only").onchange = e => { weekState.seasonOnly = e.target.checked; saveState(); renderWeek(); };
       box.querySelectorAll("[data-wk-tag]").forEach(chk => {
         chk.onchange = () => {
           const set = new Set(weekState.tags || []);
@@ -1873,6 +1928,7 @@
           else set.delete(chk.dataset.wkTag);
           weekState.tags = [...set];
           saveState();
+          renderWeek();
         };
       });
       document.getElementById("wk-clear-tags").onclick = () => {
@@ -1918,17 +1974,10 @@
         return;
       }
 
-      const cartTabs = tabsByContext.cart || new Set(["all"]);
-      const matchingRecipeIds = new Set(
-        entries.filter(({ recipe: r }) => matchesTabsSet(r, cartTabs)).map(({ recipe: r }) => r.id)
-      );
-      const filteredEntries = entries.filter(({ recipe: r }) => matchingRecipeIds.has(r.id));
-      const filteredItems = items.filter(it => matchingRecipeIds.has(it.recipeId));
-
       const checkedSet = new Set(cart.checked || []);
 
       const groupedHtml = AISLE_ORDER.map(aisle => {
-        const rows = filteredItems.filter(it => it.aisle === aisle);
+        const rows = items.filter(it => it.aisle === aisle);
         if (!rows.length) return "";
         const allChecked = rows.every(it => checkedSet.has(it.id));
         return `
@@ -1955,21 +2004,20 @@
 
       box.innerHTML = `
         <div class="cart-panel">
-          <div id="scoped-type-drawer-cart"></div>
           <div class="cart-summary">
             <div class="stat-box"><strong>${entries.length}</strong><span>Recettes</span></div>
             <div class="stat-box"><strong>${totalPortions}</strong><span>Portions totales</span></div>
             <div class="stat-box"><strong>~${remMin.toFixed(2)}–${remMax.toFixed(2)} €</strong><span>Reste à payer (initial : ${initMin.toFixed(2)}–${initMax.toFixed(2)} €)</span></div>
           </div>
           <div class="cart-recipes">
-            ${filteredEntries.length ? filteredEntries.map(({ recipe: r, portions }) => {
+            ${entries.map(({ recipe: r, portions }) => {
               const st = recipeItemStats.get(r.id);
               const remCount = st ? st.keys.filter(k => !checkedSet.has(k)).length : 0;
               const totCount = st ? st.keys.length : 0;
               return `
                 <div class="cart-rcp-row">
                   <div>
-                    ${renderSourceBadge(resolveSourceKey(r))} <strong style="margin-left:6px;">${esc(r.title)}</strong>
+                    ${renderSourceBadge(resolveSourceKey(r))} <strong style="margin-left:6px;">${esc(cleanDisplayTitle(r.title, resolveSourceKey(r)))}</strong>
                     <span class="shop-src" style="margin-left:6px;">(${remCount}/${totCount} restants)</span>
                   </div>
                   <div class="qty-ctrl">
@@ -1981,10 +2029,10 @@
                   </div>
                 </div>
               `;
-            }).join("") : `<div class="empty">Aucune recette du panier ne correspond à ce type.</div>`}
+            }).join("")}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h2 style="margin:0;">Ingrédients par rayons BXL (${filteredItems.length})</h2>
+            <h2 style="margin:0;">Ingrédients par rayons BXL (${items.length})</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
               <label class="tag-check" style="padding:5px 9px;font-size:0.76rem;">
                 <input type="checkbox" id="toggle-pack-pricing" ${packPricingEnabled ? "checked" : ""} />
@@ -2002,14 +2050,12 @@
         </div>
       `;
 
-      renderScopedTypeDrawer("cart", "scoped-type-drawer-cart", () => renderCart());
-
       document.getElementById("toggle-pack-pricing").onchange = e => { packPricingEnabled = e.target.checked; saveState(); renderAll(); };
       box.querySelectorAll("[data-aisle-toggle]").forEach(btn => {
         btn.onclick = () => {
           const aisle = btn.dataset.aisleToggle;
           const allChecked = btn.dataset.checkedAll === "1";
-          const aisleIds = filteredItems.filter(it => it.aisle === aisle).map(it => it.id);
+          const aisleIds = items.filter(it => it.aisle === aisle).map(it => it.id);
           const nextChecked = new Set(cart.checked || []);
           if (allChecked) aisleIds.forEach(id => nextChecked.delete(id));
           else aisleIds.forEach(id => nextChecked.add(id));
@@ -2056,7 +2102,7 @@
       });
       document.getElementById("btn-copy-cart").onclick = async () => {
         const txt = AISLE_ORDER.map(aisle => {
-          const rows = filteredItems.filter(it => it.aisle === aisle);
+          const rows = items.filter(it => it.aisle === aisle);
           if (!rows.length) return "";
           return `[${aisle}]\n` + rows.map(it => `${checkedSet.has(it.id)?"[x]":"[ ]"} ${it.formatted}`).join("\n");
         }).filter(Boolean).join("\n\n");
@@ -2138,6 +2184,8 @@
       const histLabel = formatLastCooked(id);
       const macros = getDisplayMacros(r);
       const urlOk = isUrlValidated(r);
+      const srcKey = resolveSourceKey(r);
+      const displayTitle = cleanDisplayTitle(r.title, srcKey);
 
       const baseServings = Math.max(1, Number(r.servings) || 2);
       let modalServings = baseServings;
@@ -2146,10 +2194,10 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
           <div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              ${renderSourceBadge(resolveSourceKey(r))}${renderNutriBadge(r)}
+              ${renderSourceBadge(srcKey)}${renderNutriBadge(r)}
               ${urlOk ? `<span class="chip chip-url-ok">✓ URL validée</span>` : ""}
             </div>
-            <h2 style="margin-top:8px;">${esc(r.title)}</h2>
+            <h2 style="margin-top:8px;">${esc(displayTitle)}</h2>
             <p class="sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <span>⏱ ${r.timeMin ?? "—"} min</span>
               <span class="qty-ctrl">
@@ -2174,10 +2222,10 @@
         </div>
 
         <div class="macro-bar" style="margin-top:12px;">
-          <div><strong>${macros.kcal}</strong>kcal${macros.estimated ? ` <span class="est-note">~est.</span>` : ""}</div>
-          <div><strong>${macros.p} g</strong>Prot.</div>
-          <div><strong>${macros.c} g</strong>Gluc.</div>
-          <div><strong>${macros.f} g</strong>Lip.</div>
+          <div><strong>${macros.kcal || "—"}</strong>kcal${macros.estimated && macros.kcal ? ` <span class="est-note">~est.</span>` : ""}</div>
+          <div><strong>${macros.p ? `${macros.p} g` : "—"}</strong>Prot.</div>
+          <div><strong>${macros.c ? `${macros.c} g` : "—"}</strong>Gluc.</div>
+          <div><strong>${macros.f ? `${macros.f} g` : "—"}</strong>Lip.</div>
         </div>
         <div class="note-box"><strong>Micros :</strong> ${Object.entries(r.micros || {}).map(([k,v]) => `${esc(k)} ${esc(v)}`).join(" · ") || "—"}</div>
         ${r.sourceUrl ? `<div class="note-box"><strong>Source URL :</strong> <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.sourceUrl)}</a></div>` : ""}
@@ -2313,8 +2361,7 @@
 
     document.getElementById("btn-reset-filters").addEventListener("click", () => {
       activeView = "catalog";
-      const ctx = getActiveContextKey();
-      tabsByContext[ctx] = new Set(["all"]);
+      activeTabs = new Set(["all"]);
       pillMode = "all"; pantrySet.clear();
       sourceFilter = "ALL"; typeFilter = "ALL"; regionFilter = "ALL"; nutriFilter = "ALL"; maxTimeFilter = "ALL"; maxPriceFilter = "ALL";
       diffFilter = "ALL"; sortMode = "default"; hideRecentFilter = false; urlValidatedOnlyFilter = false;
