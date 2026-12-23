@@ -1,5 +1,4 @@
 https://www.hellofresh.be/recipes/saute-deminces-de-boeuf-vegetarien-en-sauce-teriyaki-63d773bfa59440538f6daa71?locale=fr-BE
-https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE
 https://www.hellofresh.be/recipes/nouilles-aux-eminces-de-boeuf-vegetarien-66b344cb1047ce98804587fa?locale=fr-BE
 https://www.hellofresh.be/recipes/eminces-veges-facon-boeuf-nouilles-and-pak-choi-sautes-6a42834af9ed1d2f11d22fdf?locale=fr-BE
 https://www.hellofresh.be/recipes/mijote-de-legumes-doux-and-epice-et-filet-de-poulet-6685317d1839b5db2281c470?locale=fr-BE
@@ -7,3 +6,17 @@ https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetariens-en-sauce
 https://www.hellofresh.be/recipes/poulet-stroganoff-et-riz-617913e8aa846d1c92759fd9?locale=fr-BE
 https://www.bbcgoodfood.com/recipes/zingy-chicken-stir-fry
 https://mangermaison.fr/recettes/poulet-citron-courgettes/
+https://mangermaison.fr/recettes/nougatine-amandes-sans-glucose/
+https://mangermaison.fr/recettes/creme-citron-sans-oeufs-posset/
+https://mangermaison.fr/recettes/mendiants-chocolat-noir-fruits-secs/
+https://mangermaison.fr/recettes/chou-vert-farci-boeuf-riz/
+https://mangermaison.fr/recettes/overnight-oats-banane-cacao/
+https://mangermaison.fr/recettes/muffins-avoine-pomme/
+https://mangermaison.fr/recettes/smoothie-bowl-fruits-rouges/
+https://www.hellofresh.be/recipes/w32-babs-66ace324f113da2c28550816?locale=fr-BE
+https://www.hellofresh.be/recipes/nouilles-fusion-a-la-dinde-tandoori-6a71c8f1e8e5c2a7fd0dd7b8?locale=fr-BE
+https://www.hellofresh.be/recipes/aiguillettes-de-poulet-en-sauce-sucree-et-riz-a-lail-65b10784c53ee87ca20d5a4f?locale=fr-BE
+https://www.hellofresh.be/recipes/cooking-techniques-red-curry-paste-open-ptn-non-veggie-65f46706086e015a8358a82d?locale=fr-BE
+https://www.hellofresh.be/recipes/orzo-au-boeuf-hache-assaisonne-facon-kefta-67111e07c103389963f769ec?locale=fr-BE
+https://www.hellofresh.be/recipes/sandwich-de-fromage-a-griller-au-chutney-de-mangue-65d4c7f16c4f2239898771da?locale=fr-BE
+https://www.hellofresh.be/recipes/mijote-de-chorizo-et-lardons-garni-de-creme-aigre-a-la-ciboulette-67ffc5986553c1ce5ceb940c?locale=fr-BE
