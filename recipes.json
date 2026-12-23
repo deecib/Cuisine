@@ -2925,8 +2925,8 @@
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null,
-    "urlValidated": true,
-    "validatedUrl": "https://www.hellofresh.be/recipes/gratin-deminces-de-poulet-vegetarien-en-sauce-au-fromage-64650d7f6ced9aa0d6353c9d?locale=fr-BE",
+    "urlValidated": false,
+    "validatedUrl": "",
     "macrosEstimated": true
   },
   {
@@ -3321,6 +3321,697 @@
       "Chauffez la moitié de l’huile dans une grande poêle. Faites dorer le poulet 5 à 6 minutes en le retournant. Réservez-le sur une assiette propre.",
       "Ajoutez le reste d’huile, les courgettes et l’ail. Faites revenir environ 6 minutes, en remuant. Les courgettes doivent commencer à devenir tendres.",
       "Remettez le poulet, ajoutez l’eau et le jus de citron. Poursuivez quelques minutes à couvert jusqu’à ce que le poulet soit entièrement cuit à cœur. Salez, poivrez et servez. Un accompagnement se prépare à part."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-b2aad0175670",
+    "title": "Nougatine aux amandes sans glucose",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/nougatine-amandes-sans-glucose/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/nougatine-amandes-sans-glucose/",
+    "timeMin": 55,
+    "servings": 8,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "150 g de sucre blanc en poudre",
+      "90 g d’amandes effilées blanches crues",
+      "50 g d’eau pour le caramel"
+    ],
+    "steps": [
+      "Préchauffez le four à 150 °C en chaleur traditionnelle. Pesez les ingrédients. Posez un tapis sur la seconde plaque, à l’écart de la plaque de cuisson, avec le deuxième tapis et le rouleau à portée de main. Étalez les amandes en une seule couche sur la plaque chemisée. Enfournez 8 à 10 min, en les remuant une fois : elles doivent juste blondir, sans brunir. Éteignez le four et laissez-y les amandes pendant la préparation du caramel pour les garder chaudes. Surveillez leur couleur résiduelle.",
+      "Versez l’eau puis le sucre dans la casserole propre. Mélangez avant de chauffer pour mouiller le sucre. Chauffez à feu moyen, puis laissez bouillir sans remuer à la cuillère. Comptez environ 8 à 12 min ; le repère est la couleur, pas la montre. Lorsque le sirop devient ambré, faites seulement tourner très doucement la casserole par le manche, avec une manique, pour homogénéiser si nécessaire. Retirez du feu avant qu’il ne devienne brun foncé ou fumant. Ne goûtez pas le caramel et n’y ajoutez pas d’eau à ce stade.",
+      "Hors du feu, ajoutez les amandes chaudes. Mélangez brièvement avec la spatule pour les enrober, puis versez aussitôt sur le tapis posé sur la plaque. Couvrez avec le second tapis, sans toucher le caramel, et passez le rouleau sur ce tapis pour obtenir une couche régulière de 2 à 3 mm, environ 30 × 25 cm. Comptez environ 3 min pour ces gestes. Gardez les mains sur les poignées du rouleau, loin des bords exposés. Le sucre et les tapis peuvent brûler : ne pétrissez jamais la nougatine à la main et ne déplacez pas la plaque chargée inutilement.",
+      "Laissez la plaque à plat environ 20 min, jusqu’à refroidissement complet. Retirez doucement le tapis supérieur lorsqu’il se décolle sans tirer la nougatine. La plaque doit être rigide et froide avant de la toucher. Soulevez-la puis cassez-la en éclats irréguliers, au-dessus du tapis pour récupérer les petits morceaux. Servez seule en petites quantités ou ajoutez les éclats sur le dessert au moment du service."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-c0a8b9470f69",
+    "title": "Crème au citron sans œufs, façon lemon posset",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/creme-citron-sans-oeufs-posset/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/creme-citron-sans-oeufs-posset/",
+    "timeMin": 275,
+    "servings": 4,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 650,
+      "p": 0,
+      "c": 0,
+      "f": 72
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "400 g de crème liquide entière UHT à 35 % de matière grasse",
+      "100 g de sucre blanc en poudre",
+      "3 g de zeste fin de citron jaune, dont 1 g pour la finition",
+      "50 g de jus de citron jaune fraîchement pressé et filtré"
+    ],
+    "steps": [
+      "Lavez et séchez les citrons. Râpez la peau jaune en tournant le fruit pour laisser la partie blanche sur l’écorce. Réservez 1 g de zeste dans un petit récipient couvert au frais. Pressez les fruits, filtrez le jus et pesez-en 50 g.",
+      "Versez la crème, le sucre et les 2 g de zeste restants dans la casserole. Chauffez à feu moyen en remuant jusqu’à dissolution du sucre. Dès que de petites bulles couvrent la surface, baissez légèrement le feu et maintenez une ébullition douce pendant 3 min en remuant. Comptez 8 à 10 min au total, montée en température comprise. Si la mousse grimpe, soulevez brièvement la casserole du feu.",
+      "Posez la casserole sur un dessous-de-plat. Dès que les bouillons cessent, versez le jus en filet en mélangeant au fouet, sans faire mousser. Passez la cuillère sur le fond pour bien répartir le jus. La crème doit rester lisse et coulante. Laissez le feu éteint.",
+      "Filtrez la crème au-dessus du pichet pour retenir le zeste. Répartissez-la à parts égales dans les verrines. Laissez tiédir environ 15 min, couvrez et réfrigérez à plat dans la zone froide, entre 0 et 4 °C. Comptez au moins 4 h. Le centre doit trembler légèrement quand vous bougez le verre. Ajoutez le zeste réservé juste avant de servir."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-4a719d2efd5f",
+    "title": "Mendiants au chocolat noir, amandes, noisettes et cranberries",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/mendiants-chocolat-noir-fruits-secs/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/mendiants-chocolat-noir-fruits-secs/",
+    "timeMin": 80,
+    "servings": 18,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "180 g de chocolat noir de couverture en tablette, à 65–70 % de cacao",
+      "24 g d’amandes entières décortiquées, non salées, avec peau",
+      "24 g de noisettes entières décortiquées, non salées, avec peau",
+      "25 g de cranberries séchées sucrées"
+    ],
+    "steps": [
+      "Couvrez la plaque de papier cuisson et posez-la à plat dans une pièce fraîche. Séparez les cranberries collées entre elles et recoupez les plus grosses. Préparez 18 petits lots de fruits à côté de la plaque. Une fois les disques formés, vous pourrez ainsi les garnir avant que la surface ne fige.",
+      "Hachez finement le chocolat et réservez 60 g des plus petits éclats. Mettez les 120 g restants dans le bol. Posez-le sur la casserole contenant un fond d’eau à peine frémissante, sans contact entre le bol et l’eau. Remuez jusqu’à 50–55 °C, puis retirez le bol et essuyez le dessous. Pour les trois températures de la recette, suivez en priorité celles qui figurent sur votre couverture.",
+      "Hors du feu, incorporez les 60 g en plusieurs fois en remuant calmement du centre vers les bords. Continuez à mélanger jusqu’à 28–29 °C. Si des morceaux subsistent à cette température, retirez-les. Reposez le bol sur le bain-marie chaud par passages de quelques secondes. Mélangez et contrôlez après chaque passage, sonde au milieu du chocolat. À 31–32 °C, éloignez le bol de la vapeur.",
+      "Déposez trois petites cuillerées de chocolat espacées sur le papier, environ 10 g par palet. Avec le dos de la seconde cuillère, étalez chacune en un disque de 5 cm. Posez les fruits et appuyez juste assez pour les ancrer. Recommencez par trois, en remuant le bol entre les séries. Laissez prendre 45 à 60 min au frais dans une pièce sèche. Quand la surface est ferme, décollez le papier par-dessous en soutenant le disque."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-7d2459ede2f6",
+    "title": "Feuilles de chou farcies au bœuf et au riz",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/chou-vert-farci-boeuf-riz/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/chou-vert-farci-boeuf-riz/",
+    "timeMin": 104,
+    "servings": 4,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 361,
+      "p": 31,
+      "c": 27,
+      "f": 15
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "320 g de feuilles de chou vert frisé de Milan crues, soit environ 8 grandes feuilles pour 4 personnes",
+      "400 g de bœuf haché cru",
+      "150 g de riz blanc nature déjà cuit",
+      "80 g d’oignon jaune cru pelé",
+      "400 g de coulis de tomate nature lisse",
+      "2100 g d’eau potable pour le blanchiment et la sauce",
+      "6 g de sel fin pour l’eau, la farce et le coulis",
+      "0.5 g de poivre noir moulu"
+    ],
+    "steps": [
+      "Détachez puis rincez les grandes feuilles. Chauffez les 2 000 g d’eau et les 2 g de sel dans la marmite. Plongez quatre feuilles à la fois dans l’eau frémissante pendant 4 à 5 min par fournée. Sortez-les à la pince lorsqu’elles se plient sans casser. Rafraîchissez-les rapidement sous l’eau froide, égouttez-les et amincissez la côte centrale au couteau, à plat sur une planche. Gardez la feuille entière pour pouvoir l’enrouler.",
+      "Préchauffez le four à 180 °C en chaleur traditionnelle. Mélangez dans le plat le coulis, les 100 g d’eau et 1 g de sel. Hachez l’oignon finement. Dans le saladier, mêlez le bœuf froid, le riz cuit, l’oignon, les 3 g de sel restants et le poivre. Séparez les grains avec la spatule et mélangez juste assez pour répartir la viande. Divisez la farce en 8 portions d’environ 79 g.",
+      "Posez une feuille sur la planche, côté de la côte vers vous. Déposez une portion au tiers inférieur. Remontez le bas de la feuille, repliez les côtés et roulez doucement jusqu’à fermer le paquet. Installez-le dans la sauce, fermeture dessous. Serrez les paquets en une seule couche pour qu’ils se tiennent pendant la cuisson. Lavez-vous les mains et nettoyez les ustensiles et la planche après manipulation de la farce crue.",
+      "Couvrez le plat avec son couvercle allant au four ou une feuille d’aluminium. Enfournez 40 à 50 min. Dès 40 min, piquez la sonde au milieu de la farce des plus gros paquets, sans toucher le fond du plat. Visez 74 °C à cœur, le repère de FoodSafety.gov pour les plats composés cuits au four. Si la température est plus basse, prolongez à couvert et vérifiez de nouveau. Les feuilles doivent aussi être tendres. Laissez reposer 5 min hors du four puis servez avec la sauce."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-34a5e4ae42a3",
+    "title": "Overnight oats banane & cacao",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/overnight-oats-banane-cacao/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/overnight-oats-banane-cacao/",
+    "timeMin": 490,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "100 g de flocons d’avoine",
+      "250 ml de lait",
+      "100 g de yaourt nature",
+      "15 g de cacao non sucré",
+      "1 banane",
+      "15 g de miel"
+    ],
+    "steps": [
+      "Mélangez les flocons, le lait, le yaourt, le cacao et le miel dans un saladier. Répartissez dans deux récipients propres avec couvercle.",
+      "Fermez les récipients et placez-les au réfrigérateur pour environ 8 heures. Les flocons absorbent le liquide pendant la nuit.",
+      "Remuez. Si la préparation est trop épaisse à votre goût, ajoutez un peu de lait.",
+      "Épluchez et coupez la banane au moment de servir. Disposez-la sur les flocons et dégustez directement après préparation de la garniture."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-004b3d41dab7",
+    "title": "Muffins à l’avoine & pomme",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/muffins-avoine-pomme/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/muffins-avoine-pomme/",
+    "timeMin": 35,
+    "servings": 8,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 67,
+      "p": 2,
+      "c": 0,
+      "f": 7
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "150 g de farine de blé",
+      "80 g de flocons d’avoine",
+      "2 œufs",
+      "150 ml de lait",
+      "60 ml d’huile neutre",
+      "60 g de sucre",
+      "1 pomme",
+      "8 g de levure chimique",
+      "0.5 c. à café de cannelle"
+    ],
+    "steps": [
+      "Préchauffez le four à 180 °C en chaleur traditionnelle. Préparez huit empreintes à muffins. Coupez la pomme lavée en petits dés.",
+      "Réunissez farine, flocons, levure et cannelle. Dans un autre bol, fouettez les œufs avec le lait, l’huile et le sucre.",
+      "Versez le liquide sur les ingrédients secs et mélangez brièvement. Incorporez les dés de pomme.",
+      "Remplissez les empreintes aux trois quarts environ. Enfournez 20 à 25 minutes. Une pointe plantée au centre doit ressortir sans pâte crue. Laissez tiédir avant de démouler."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-81a72f027438",
+    "title": "Smoothie bowl banane & fruits rouges",
+    "source": "web",
+    "sourceUrl": "https://mangermaison.fr/recettes/smoothie-bowl-fruits-rouges/",
+    "urlValidated": true,
+    "validatedUrl": "https://mangermaison.fr/recettes/smoothie-bowl-fruits-rouges/",
+    "timeMin": 10,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "web",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+    },
+    "macrosEstimated": true,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "2 bananes",
+      "200 g de fruits rouges surgelés",
+      "150 g de yaourt nature",
+      "80 ml de lait",
+      "30 g de flocons d’avoine"
+    ],
+    "steps": [
+      "Épluchez les bananes et gardez quelques rondelles pour le dessus. Utilisez des fruits surgelés prévus pour une consommation sans cuisson et respectez les indications de leur emballage.",
+      "Mixez les bananes restantes avec les fruits rouges, le yaourt et la moitié du lait.",
+      "Ajoutez le reste de lait seulement si nécessaire pour aider le mixeur. La texture doit rester épaisse, à manger à la cuillère.",
+      "Répartissez dans deux bols. Ajoutez les rondelles de banane et les flocons d’avoine. Servez immédiatement."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-23aadb945819",
+    "title": "Filet mignon de porc en sauce au jus de veau gratin de pommes de terre, mesclun et sauce miel-moutarde",
+    "source": "hellofresh",
+    "sourceUrl": "https://www.hellofresh.be/recipes/w32-babs-66ace324f113da2c28550816?locale=fr-BE",
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/w32-babs-66ace324f113da2c28550816?locale=fr-BE",
+    "timeMin": 35,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "hellofresh",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 762,
+      "p": 409,
+      "c": 587,
+      "f": 397
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "60 g Jus de veau",
+      "40 g Chutney d'oignon",
+      "2 pièce(s) Filet mignon de porc",
+      "375 g Gratin de pommes de terre",
+      "1 pièce(s) Oignon rouge",
+      "60 g Mesclun",
+      "1 pièce(s) Pomme",
+      "1 bouquet(s) Radis",
+      "10 g Persil plat et ciboulette frais",
+      "80 g Sauce au miel et moutarde",
+      "20 g Pistaches",
+      "2 cc Miel [ou alternative vegan]",
+      "1 cs Beurre [végétal]",
+      "à votre convenance Poivre et sel"
+    ],
+    "steps": [
+      "Préchauffez le four à 200°C. Hachez grossièrement les pistaches. Faites chauffer la poêle à feu moyen-vif, sans matière grasse, et griller/dorer légèrement les pistaches. Réservez hors de la poêle. Pendant ce temps, coupez les radis en quatre et placez-les dans le plat à four. Arrosez de miel, puis salez et poivrez.",
+      "Retirez le film plastique du gratin de pommes de terre puis enfournez-le, ainsi que les radis, 10 à 15 minutes. Sortez les radis du four et laissez-les refroidir. Poursuivez la cuisson du gratin encore 10 minutes.",
+      "Dans la poêle utilisée pour les pistaches, faites fondre le beurre à feu moyen-vif et cuire le filet mignon de porc 2 à 3 minutes de chaque côté. Salez et poivrez à votre goût. Pendant ce temps, émincez l'oignon et ajoutez-le à la viande. Couvrez et poursuivez la cuisson 5 à 6 minutes.",
+      "Retirez le trognon de la pomme et taillez-la en allumettes. Ciselez finement les herbes fraîches, en veillant à les garder séparées. Dans le saladier, placez le mesclun, la pomme, les radis et le persil. Réservez. Juste avant de servir, ajoutez-y la sauce au miel et moutarde, puis mélangez bien.",
+      "Réservez le porc hors de la poêle, sous une feuille d'aluminium, jusqu'au service. Ajoutez le jus de veau et le chutney d'oignon à la poêle. Mélangez bien et laissez cuire 1 à 2 minutes à feu moyen.",
+      "Le saviez-vous ? L'oignon renferme des bienfaits souvent méconnus ! Il est en effet riche en fibres, vitamines B, mais aussi en antioxydants et vitamine C.",
+      "Servez le filet mignon de porc, le gratin de pommes de terre et la salade sur les assiettes. Arrosez la viande du jus de veau. Garnissez le gratin de la ciboulette et parsemez les pistaches sur la salade."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-0b19a79b9f23",
+    "title": "Nouilles fusion à la dinde tandoori légumes sautés et sauce au ketjap",
+    "source": "hellofresh",
+    "sourceUrl": "https://www.hellofresh.be/recipes/nouilles-fusion-a-la-dinde-tandoori-6a71c8f1e8e5c2a7fd0dd7b8?locale=fr-BE",
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/nouilles-fusion-a-la-dinde-tandoori-6a71c8f1e8e5c2a7fd0dd7b8?locale=fr-BE",
+    "timeMin": 15,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "hellofresh",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 869,
+      "p": 327,
+      "c": 802,
+      "f": 454
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "400 g Mélange de légumes avec chou blanc",
+      "80 g Ketjap",
+      "30 g Oignons frits",
+      "½ sachet(s) Fécule de maïs",
+      "200 g Emincés de dinde aux épices tandoori",
+      "½ pièce(s) Citron vert",
+      "1 pièce(s) Gousse d'ail",
+      "100 g Nouilles complètes",
+      "2 cs Huile de tournesol",
+      "3 cs Beurre [végétal]",
+      "1 cc Vinaigre de vin blanc",
+      "50 ml Bouillon de légumes à faible teneur en sel",
+      "à votre convenance Sauce rouge épicée [de type harissa]",
+      "à votre convenance Poivre et sel"
+    ],
+    "steps": [
+      "Portez un bon volume d'eau à ébullition dans une casserole. Faites-y cuire les nouilles 4 à 5 minutes al dente . Ensuite, égouttez-les et remettez-les dans la casserole.",
+      "Arrosez-les d'1 filet d'huile de tournesol, mélangez bien, puis réservez.",
+      "Pendant ce temps, faites chauffer 1 filet d'huile de tournesol dans un wok ou une sauteuse à feu moyen-vif.",
+      "Faites-y sauter les légumes 6 à 8 minutes. Salez et poivrez.",
+      "Préparez le bouillon dans une casserole en inox à feu moyen-doux.",
+      "Ajoutez-y 1 généreuse noix de beurre, le ketjap, la fécule de maïs, le vinaigre de vin blanc et la sauce rouge épicée (de type harissa).",
+      "Mélangez bien et laissez réduire doucement jusqu'à utilisation.",
+      "Écrasez ou émincez l'ail.",
+      "Faites fondre 1 noix de beurre dans une poêle à feu moyen-vif et cuire la dinde avec l'ail 5 à 6 minutes.",
+      "Transférez les nouilles, la dinde et la sauce au ketjap dans le wok/la sauteuse contenant les légumes.",
+      "Mélangez bien et poursuivez la cuisson 1 minute à feu vif. Salez et poivrez à votre goût.",
+      "Coupez le citron vert en quartiers et pressez-en 1 par personne directement sur les nouilles.",
+      "Servez dans des grands bols ou assiettes creuses.",
+      "Garnissez des oignons frits.",
+      "Accompagnez des éventuels quartiers de citron vert restants."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-252f48114665",
+    "title": "Aiguillettes de poulet en sauce sucrée et riz à l'ail pak-choï, œuf au plat, cacahuètes au miel piquantes et krupuk",
+    "source": "hellofresh",
+    "sourceUrl": "https://www.hellofresh.be/recipes/aiguillettes-de-poulet-en-sauce-sucree-et-riz-a-lail-65b10784c53ee87ca20d5a4f?locale=fr-BE",
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/aiguillettes-de-poulet-en-sauce-sucree-et-riz-a-lail-65b10784c53ee87ca20d5a4f?locale=fr-BE",
+    "timeMin": 30,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "hellofresh",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 903,
+      "p": 422,
+      "c": 924,
+      "f": 385
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "2 pièce(s) Gousse d'ail",
+      "10 ml Huile de sésame",
+      "130 g Riz pour risotto",
+      "1 pièce(s) Pak-choï",
+      "1 pièce(s) Carotte",
+      "2 pièce(s) Aiguillettes de poulet",
+      "20 g Cacahuètes au miel piquantes",
+      "1 sachet(s) Sauce au chili sucrée et épicée",
+      "20 ml Sauce soja",
+      "2 pièce(s) Œuf",
+      "60 g Krupuk aux crevettes grises",
+      "1 pièce(s) Oignon",
+      "¼ pièce(s) Cube de bouillon de volaille à faible teneur en sel",
+      "2 cs Huile de tournesol",
+      "200 ml Eau",
+      "1 cs Sauce soja sucrée",
+      "à votre convenance Poivre et sel"
+    ],
+    "steps": [
+      "Pesez le riz pour risotto. Écrasez ou émincez l'ail. Faites chauffer l'huile de sésame dans la casserole à feu moyen-vif et cuire/dorer l'ail 2 à 3 minutes. Baissez le feu et ajoutez-y le riz pour risotto, l'eau et 1 pincée de sel (voir conseil). Faites cuire 12 à 15 minutes à couvert. Réservez à couvert jusqu'au service.",
+      "Conseil : Ajoutez un peu d'eau si le riz cuit trop vite.",
+      "Retirez la tige dure du pak-choï et coupez le pak-choï en lanières (voir conseil). Détaillez la carotte en fines demi-rondelles et l'oignon en demi-rondelles. Coupez le poulet en morceaux de 1 à 2 cm.",
+      "Conseil : Si vous aimez les légumes croquants, coupez le pak-choï en plus gros morceaux.",
+      "Faites chauffer 1/4 cs d'huile de tournesol par personne dans la poêle à feu moyen-vif et cuire la carotte et l'oignon 3 à 5 minutes en remuant. Ajoutez-y le pak-choï et émiettez-y le cube de bouillon. Faites cuire 2 à 4 minutes à couvert. Assaisonnez éventuellement de sel et de poivre à votre goût.",
+      "Pendant ce temps, faites chauffer 1/2 cs d'huile de tournesol par personne dans la 2e poêle à feu moyen-doux. Faites-y cuire les morceaux de poulet 5 à 7 minutes en remuant. Au cours des 2 dernières minutes, ajoutez-y la sauce au chili sucrée et épicée, la sauce soja et le ketjap.",
+      "Réservez les légumes cuits dans le bol. Faites chauffer 1/4 cs d'huile de tournesol par personne dans la poêle utilisée pour les légumes et faites-y cuire 1 œuf au plat par personne. Pendant ce temps, concassez grossièrement les cacahuètes piquantes au miel.",
+      "Servez le riz et les légumes sur les assiettes. Déposez les morceaux de poulet en sauce sur le riz. Disposez l'œuf au plat sur le riz. Garnissez des cacahuètes piquantes au miel. Accompagnez des krupuk."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-71c03ab25c05",
+    "title": "Crevette en sauce au curry rouge maison riz et garniture croquante à l'ail et noix de coco",
+    "source": "hellofresh",
+    "sourceUrl": "https://www.hellofresh.be/recipes/cooking-techniques-red-curry-paste-open-ptn-non-veggie-65f46706086e015a8358a82d?locale=fr-BE",
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/cooking-techniques-red-curry-paste-open-ptn-non-veggie-65f46706086e015a8358a82d?locale=fr-BE",
+    "timeMin": 30,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "hellofresh",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 777,
+      "p": 232,
+      "c": 788,
+      "f": 391
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "1 sachet(s) Curry en poudre",
+      "10 g Purée de gingembre",
+      "3 pièce(s) Gousse d'ail",
+      "1 pièce(s) Citron vert",
+      "1 pièce(s) Piment rouge",
+      "1 pièce(s) Citronnelle fraîche",
+      "1 pièce(s) Poivron rouge pointu",
+      "10 ml Sauce de poisson",
+      "180 ml Lait de coco",
+      "160 g Crevettes",
+      "1 pièce(s) Courgette",
+      "150 g Riz long grain",
+      "10 g Coriandre fraîche",
+      "1 pièce(s) Échalote",
+      "20 g Noix de coco râpée",
+      "2.5 cs Huile de tournesol",
+      "1 cc Sucre",
+      "à votre convenance Poivre et sel"
+    ],
+    "steps": [
+      "Séparez les feuilles de coriandre des brins réservez-les.",
+      "Prélevez le zeste du citron vert et coupez le en 6 quartiers. Épluchez les 2/3 de l'ail et réservez le reste.",
+      "Équeutez le piment rouge puis roulez-le entre vos mains pour détacher les graines. Laissez-en tomber à votre convenance puis émincez grossièrement le piment rouge.",
+      "Taillez le poivron pointu en lanières et émincez grossièrement l'échalote. Coupez la courgette en demi-rondelles.",
+      "Dans le bol profond, mélangez le curry, la purée de gingembre, le piment rouge (attention : ça pique ! Dosez-le selon votre goût.), l'échalote, la sauce de poisson (attention au sel ! Dosez à votre goût.), les brins de coriandre, l'ail épluché, le sucre et la moitié du poivron pointu.",
+      "Ajoutez, par personne : 1/2 cc de zeste de citron vert et le jus d'un quartier de citron vert.",
+      "Mixez le tout au mixeur plongeant pour obtenir une pâte de curry.",
+      "Dans la casserole, portez un bon volume d'eau salée à ébullition et faites-y cuire le riz 12 à 15 minutes. Égouttez-le et réservez-le.",
+      "Pendant ce temps, ciselez les feuilles de coriandre.",
+      "Coupez le reste d'ail en fines tranches.",
+      "Entaillez ou talez la citronnelle en 3 endroits.",
+      "Dans la sauteuse, faites chauffer 1/2 cs d'huile de tournesol à feu moyen-vif et cuire les crevettes 2 à 3 minutes. Réservez-les hors de la sauteuse.",
+      "Faites à nouveau chauffer 1/2 cs d'huile de tournesol par personne dans la sauteuse et cuire la citronnelle, la courgette et le reste de poivron pointu 3 à 4 minutes.",
+      "Ajoutez la pâte de curry à la sauteuse et poursuivez la cuisson 1 à 2 minutes.",
+      "Ensuite, déglacez avec le lait de coco puis laissez mijoter 4 à 5 minutes à couvert, à feu doux. Salez et poivrez à votre goût.",
+      "Pendant ce temps, faites chauffer 1/4 cs d'huile de tournesol par personne dans la poêle à feu moyen et cuire/dorer l'ail 2 à 3 minutes.",
+      "Ajoutez-y la noix de coco râpée et poursuivez la cuisson 2 minutes.",
+      "Retirez la citronnelle du curry.",
+      "Servez le riz dans des assiettes creuses puis déposez-y le curry et les crevettes.",
+      "Garnissez du mélange ail-coco et des feuilles de coriandre.",
+      "Le saviez-vous ? Les crevettes sont peu caloriques, mais riches en protéines et en calcium."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-ba76dcd762da",
+    "title": "Orzo à la Fata Morgana bœuf haché et épices du Moyen-Orient",
+    "source": "hellofresh",
+    "sourceUrl": "https://www.hellofresh.be/recipes/orzo-au-boeuf-hache-assaisonne-facon-kefta-67111e07c103389963f769ec?locale=fr-BE",
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/orzo-au-boeuf-hache-assaisonne-facon-kefta-67111e07c103389963f769ec?locale=fr-BE",
+    "timeMin": 25,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "hellofresh",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 803,
+      "p": 362,
+      "c": 766,
+      "f": 373
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "½ pièce(s) Piment rouge",
+      "1 pièce(s) Oignon",
+      "1 pièce(s) Gousse d'ail",
+      "1 pièce(s) Poivron",
+      "1 pièce(s) Poireau",
+      "150 g Orzo",
+      "½ sachet(s) Mélange d'épices du Moyen-Orient",
+      "1 Concentré de tomate",
+      "20 g Fromage italien râpé",
+      "50 g Mascarpone",
+      "200 g Bœuf haché aux épices orientales",
+      "350 ml Bouillon de légumes à faible teneur en sel",
+      "2 cc Vinaigre balsamique noir",
+      "1 cs Beurre [végétal]",
+      "à votre convenance Poivre et sel"
+    ],
+    "steps": [
+      "Préparez le bouillon dans la casserole.",
+      "Émincez l’oignon et écrasez ou émincez l’ail.",
+      "Épépinez et émincez le piment rouge (attention : ça pique ! Dosez-le selon votre goût.). Détaillez le poivron en dés.",
+      "Faites cuire l’orzo 10 à 12 minutes dans le bouillon à feu doux et à couvert, en remuant régulièrement (voir conseil).",
+      "Conseil : Ajoutez éventuellement de l'eau si l'orzo devient trop sec.",
+      "Faites fondre 1 noix de beurre dans la grande sauteuse à feu moyen et revenir l’oignon, l'ail, les épices du Moyen-Orient et le piment rouge 2 minutes.",
+      "Ajoutez le concentré de tomate et la viande hachée, puis faites cuire 3 minutes en émiettant la viande.",
+      "Pendant ce temps, coupez le poireau en demi-rondelles.",
+      "Ajoutez le poireau et le poivron à la sauteuse, couvrez et poursuivez la cuisson 5 minutes à feu moyen.",
+      "Ajoutez-y le vinaigre balsamique, l’orzo et faites cuire 1 minute.",
+      "Incorporez-y la moitié du mascarpone, mélangez bien, puis salez et poivrez à votre goût.",
+      "Servez l’orzo sur les assiettes et déposez-y le reste du mascarpone.",
+      "Garnissez du fromage râpé."
+    ],
+    "syncStatus": "auto_ldjson",
+    "syncError": null
+  },
+  {
+    "id": "r-79424829fb12",
+    "title": "Mijoté de chorizo et lard garni de crème aigre à la ciboulette grenailles, poivron et champignons",
+    "source": "hellofresh",
+    "sourceUrl": "https://www.hellofresh.be/recipes/mijote-de-chorizo-et-lardons-garni-de-creme-aigre-a-la-ciboulette-67ffc5986553c1ce5ceb940c?locale=fr-BE",
+    "urlValidated": true,
+    "validatedUrl": "https://www.hellofresh.be/recipes/mijote-de-chorizo-et-lardons-garni-de-creme-aigre-a-la-ciboulette-67ffc5986553c1ce5ceb940c?locale=fr-BE",
+    "timeMin": 45,
+    "servings": 2,
+    "priceBxlMin": 4.5,
+    "priceBxlMax": 7.5,
+    "favorite": false,
+    "tags": [
+      "hellofresh",
+      "url-validee"
+    ],
+    "macros": {
+      "kcal": 539,
+      "p": 214,
+      "c": 538,
+      "f": 238
+    },
+    "macrosEstimated": false,
+    "micros": {
+      "fibres": "—",
+      "fer": "—",
+      "potassium": "—"
+    },
+    "ingredients": [
+      "1 pièce(s) Oignon",
+      "400 g Grenailles",
+      "2 pièce(s) Gousse d'ail",
+      "½ Concentré de tomate",
+      "½ sachet(s) Mélange d’épices péruviennes",
+      "125 g Champignons",
+      "2 pièce(s) Poivron",
+      "60 g Dés de chorizo",
+      "5 g Ciboulette fraîche",
+      "50 g Crème aigre bio",
+      "4 tranche(s) Lard",
+      "1 cs Huile d'olive",
+      "300 ml Bouillon de poulet à faible teneur en sel",
+      "à votre convenance Poivre et sel"
+    ],
+    "steps": [
+      "Émincez l’oignon en demi-rondelles et coupez le lard en lamelles.",
+      "Faites chauffer 1 filet d'huile d'olive dans la marmite à soupe à feu moyen-vif et cuire l’oignon et le lard 4 minutes.",
+      "Préparez le bouillon. Lavez les grenailles et coupez-les en morceaux de taille égale.",
+      "Écrasez ou émincez l'ail.",
+      "Ajoutez l’ail et les grenailles à la marmite à soupe. Faites cuire 2 à 3 minutes en remuant.",
+      "Ajoutez le concentré de tomate et les épices péruviennes, puis poursuivez la cuisson 2 minutes.",
+      "Pendant ce temps, coupez les champignons en quarts et le poivron en fines lanières.",
+      "Ajoutez ensuite le chorizo, les champignons, le poivron et le bouillon à la marmite, puis portez à ébullition à couvert.",
+      "Baissez le feu et laissez cuire 15 minutes en remuant de temps en temps.",
+      "Retirez le couvercle de la casserole et poursuivez la cuisson 10 minutes, ou jusqu'à ce que les pommes de terre soient cuites.",
+      "Ciselez finement la ciboulette.",
+      "Dans le petit bol, mélangez la crème aigre, la ciboulette, du sel et du poivre.",
+      "Servez le mijoté dans des assiettes creuses et garnissez-le de la crème aigre à la ciboulette."
     ],
     "syncStatus": "auto_ldjson",
     "syncError": null
